@@ -38,7 +38,7 @@ The server is listed on Glama: https://glama.ai/mcp/connectors/com.allaiforms/al
 
 Cline users: see [llms-install.md](llms-install.md).
 
-## Tools (78 live)
+## Tools (84 live)
 
 | Group | Credits per successful call |
 |---|---|
@@ -72,6 +72,11 @@ Cline users: see [llms-install.md](llms-install.md).
 | `depreciation_schedule`: book (SL, DB, DDB, SYD) and tax MACRS schedules (IRS Table A-1 half-year, mid-quarter, 27.5/39-year real property) with Section 179 and bonus, CSV and Excel | 10 ($0.01) |
 | `sepa_payment_xml`: SEPA credit transfer (pain.001.001.09/.03) and direct debit (pain.008.001.08/.02) XML that validates against the ISO 20022 schemas; IBAN, BIC, creditor ID and mandate checks; up to 1,000 payments | 20 ($0.02) |
 | `nacha_ach_file`: NACHA ACH files (PPD, CCD, WEB, TEL) with addenda, prenotes, balanced offsets, entry hash and blocking; up to 2,000 entries | 20 ($0.02) |
+| `world_discover`: WORLD DISCOVER, search a dated snapshot of the official MCP Registry plus its live name search for MCP servers and agent APIs by capability, transport, package, price model or max USD per call (publisher-stated prices, not verified); not charged when nothing matches | 10 ($0.01) |
+| `world_verify`: WORLD VERIFY, independent checks before an agent trusts or pays for a result: JSON Schema conformance with error paths, invoice/order arithmetic, sums and expressions, SHA/MD5/CRC32 hash matches, up to 10 URLs live | 10 ($0.01) |
+| `world_proof_issue` / `world_proof_verify`: WORLD PROOF, HMAC-SHA256 signed, timestamped completion receipts (input and output SHA-256, tool, task, agent and job ids), and verification that a receipt is unaltered and matches a given input/output | 10 / 5 |
+| `world_settle`: WORLD SETTLE, reconcile transactions against payments or invoices (CSV or JSON, up to 5,000 rows a side): matched, split payments, amount mismatches, unmatched, possible duplicates | 20 ($0.02) |
+| `world_negotiate`: WORLD NEGOTIATE, rank 2-50 providers from your price and SLA data by total cost (tiers, free units, commitments, downtime cost) under latency, uptime, feature, region and budget limits, with the price each rival needs to beat the leader | 10 ($0.01) |
 | `qr_code`: QR code SVG/PNG from text, URL, Wi-Fi, vCard, email, phone, SMS or geo; ECC L/M/Q/H | 5 ($0.005) |
 | `barcode`: Code 128, EAN-13, EAN-8, UPC-A SVG/PNG with check digits | 5 ($0.005) |
 | 11 calculators (`calculate_*`) | 10 ($0.01) |
