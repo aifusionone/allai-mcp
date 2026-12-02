@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.27 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.28 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -358,3 +358,53 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.27 (Dec 
 | `trend_forecast` | 5 ($0.005) | Forecast the next few values of a numeric series (sales per month, daily signups, weekly traffic) with classic, explainable methods: naiv... |
 | `unicode_inspect` | 5 ($0.005) | Shows exactly what is inside a string: every code point (up to 300 listed) with U+ hex, general category, script, UTF-8 bytes and UTF-16... |
 | `utm_tools` | 5 ($0.005) | Three modes for campaign links. build: add UTM parameters (source, medium, campaign, term, content, id) to a URL, normalized to lowercase... |
+| `ascii_chart` | 5 ($0.005) | Draws a text chart from a list of numbers for terminals, READMEs, commit messages, chat and plain-text email. Types: bar (horizontal, wit... |
+| `availability_calc` | 5 ($0.005) | Uptime math for SLAs, SLOs and architecture reviews. Turn an availability percentage (99.9, 99.99...) into allowed downtime per day, week... |
+| `backoff_calc` | 5 ($0.005) | Plans retry delays for APIs, queues and clients. Choose a strategy (fixed, linear, exponential), base delay, factor, cap, number of retri... |
+| `base_codecs` | 5 ($0.005) | Encode and decode the less common binary-to-text formats. base58 (Bitcoin alphabet, leading zeros preserved), base58check (adds or verifi... |
+| `bond_calc` | 10 ($0.01) | Standard fixed-income arithmetic for a plain bullet bond (face value, annual coupon rate, 1, 2, 4 or 12 payments per year, whole number o... |
+| `calendar_convert` | 5 ($0.005) | Converts one date between calendar systems. Give a date (year-month-day) in the Gregorian calendar, or in another calendar by naming from... |
+| `cbor_msgpack_codec` | 5 ($0.005) | Encodes JSON into CBOR (RFC 8949) or MessagePack and returns hex, base64 and a size comparison against JSON and the other format, or deco... |
+| `chmod_calc` | 5 ($0.005) | Explains and converts Unix file permissions. Give a mode as octal (755, 0644, 4755, 1777) or as an ls -l string (rwxr-xr-x, -rwsr-xr-x, d... |
+| `cidr_aggregate` | 5 ($0.005) | Cleans up and combines lists of network ranges for firewall rules, allow-lists, routing tables and cloud security groups. Pass up to 250... |
+| `complexity_fit` | 5 ($0.005) | Estimates the growth class of an algorithm from measurements. Give pairs of input size n and measured time (any unit) as points [{n, time... |
+| `coord_convert` | 5 ($0.005) | Converts a geographic coordinate between formats. Give either lat and lon numbers, or a coordinate string in almost any common form: deci... |
+| `cors_check` | 5 ($0.005) | Models the browser's CORS decision for one cross-origin request. Give the page origin, method, any custom request headers, content type a... |
+| `critical_path_calc` | 5 ($0.005) | Project scheduling math for up to 300 tasks. Give each task an id, a duration (or optimistic/likely/pessimistic PERT estimates) and the i... |
+| `csp_evaluate` | 5 ($0.005) | Paste a Content-Security-Policy header value to get a prioritised audit with a rough A-F grade. Flags: no script restriction, 'unsafe-inl... |
+| `date_format_convert` | 5 ($0.005) | Translates a date/time format string between strftime (C, Python, Ruby, shell), Moment.js / Day.js, Unicode LDML (Java DateTimeFormatter,... |
+| `diagnostic_test_calc` | 10 ($0.01) | Educational calculator for the arithmetic of screening and diagnostic tests. Give sensitivity, specificity and prevalence (as fractions),... |
+| `geometry_calc` | 5 ($0.005) | Computational geometry in one call. shape: area, perimeter, volume or surface area for circle, ellipse, rectangle, regular polygon, spher... |
+| `graph_tools` | 5 ($0.005) | Analyses a small graph given as an edge list (up to 200 nodes and 700 edges). Edges can be [from, to, weight?] arrays or strings like 'A-... |
+| `grid_pathfind` | 5 ($0.005) | Finds the shortest route across a grid map drawn as text. Characters: . open cell, # (or X) wall, digits 1-9 terrain cost (entering the c... |
+| `hypothesis_tests` | 10 ($0.01) | Runs classical significance tests on your numbers and returns the statistic, degrees of freedom, p-value, effect size, confidence interva... |
+| `ipv6_calc` | 5 ($0.005) | Parses an IPv6 address (any valid notation, including embedded IPv4 like ::ffff:192.0.2.1, brackets and zone IDs) and returns the full ex... |
+| `jsonl_tools` | 5 ($0.005) | Works on JSON Lines / NDJSON text you already have (log exports, BigQuery and OpenAI batch files, data dumps). mode validate (default) ch... |
+| `license_detect` | 10 ($0.01) | Paste a LICENSE file, a source-file header or an SPDX-License-Identifier line and get the detected SPDX license (MIT, MIT-0, ISC, 0BSD, B... |
+| `locale_format` | 5 ($0.005) | Shows how the same value is written in different locales (CLDR data from the runtime's Intl). Pass 1-8 locale tags (en-US, de-DE, fr-FR,... |
+| `log_pattern_miner` | 10 ($0.01) | Turns thousands of repetitive log lines into a short list of message templates, the way Drain and similar log parsers do. Each line is ma... |
+| `mac_tools` | 5 ($0.005) | Works with MAC addresses. Pass up to 100 addresses in any common notation (aa:bb:cc:dd:ee:ff, aa-bb-cc-dd-ee-ff, Cisco aabb.ccdd.eeff, ba... |
+| `markdown_lint` | 5 ($0.005) | Lints Markdown text the way markdownlint does and returns issues with line numbers, rule codes, severity and a message. Checks: heading l... |
+| `media_calc` | 5 ($0.005) | Planning arithmetic for video and audio. file_size: size from video/audio bitrate and duration (with container overhead), or the video bi... |
+| `mime_parse` | 5 ($0.005) | Parses a raw email (RFC 5322 headers, MIME body) and returns its structure. You get the key headers (From, To, Cc, Subject with RFC 2047... |
+| `monte_carlo_sim` | 10 ($0.01) | Runs a seeded Monte Carlo simulation. Define up to 12 named random variables (normal, uniform, triangular, lognormal, exponential, bernou... |
+| `option_pricing` | 10 ($0.01) | Textbook option arithmetic for an equity-style option with a continuous dividend yield. Give spot, strike, time to expiry (years or days)... |
+| `package_json_lint` | 5 ($0.005) | Reviews a package.json (paste the text or send the object) without touching a registry. Checks the name (npm naming rules, reserved names... |
+| `poker_odds` | 10 ($0.01) | Calculates Texas Hold'em hand equity. Give 1-9 hole-card hands (like ['As','Ks']), an optional board of 3, 4 or 5 cards, optional dead ca... |
+| `probabilistic_sizing` | 5 ($0.005) | Sizes the common probabilistic data structures and answers hash-collision questions. kind=bloom: from item count and target false-positiv... |
+| `protobuf_decode_raw` | 5 ($0.005) | Decodes protobuf (or gRPC-framed) bytes given as hex or base64 without needing the .proto file, like protoc --decode_raw but with more hi... |
+| `redirect_rules_convert` | 5 ($0.005) | Converts redirect and rewrite rules between Netlify _redirects, Cloudflare Pages _redirects, Vercel redirects/rewrites JSON, nginx (rewri... |
+| `refinance_breakeven` | 5 ($0.005) | Compares keeping a fixed-rate loan with refinancing it. Enter the current balance, rate and remaining months (or the current payment), th... |
+| `regex_explain` | 5 ($0.005) | Paste a regular expression (without the surrounding slashes) and optional flags and get a plain-English reading, a token-by-token breakdo... |
+| `retirement_projection` | 10 ($0.01) | A simple two-phase projection under constant assumptions you choose. Saving phase: current savings plus an annual contribution (optionall... |
+| `shift_roster` | 5 ($0.005) | Builds a day-by-day shift roster for up to 16 people, 6 shift types and 28 days. Set how many staff each shift needs (and its hours), a m... |
+| `storage_calc` | 5 ($0.005) | Capacity-planning math for storage. RAID: for levels 0, 1, 5, 6, 10, 50 and 60 returns raw and usable capacity (TB and TiB), efficiency,... |
+| `struct_pack` | 5 ($0.005) | Packs values into a binary record, unpacks hex into values, or just describes the layout, using Python struct format strings. Byte order... |
+| `sudoku_solve` | 5 ($0.005) | Validates and solves a standard 9x9 Sudoku. Give the puzzle as an 81-character string (digits 1-9, with 0 or . for blanks; spaces, dashes... |
+| `svg_chart` | 5 ($0.005) | Builds a clean, standalone SVG chart from data, ready to save as a .svg file, embed in HTML or paste into docs. Types: bar (grouped, mult... |
+| `text_layout` | 5 ($0.005) | Lays out plain text for terminals, READMEs, emails and CLI output. Modes: wrap (greedy word wrap with paragraph preservation, indent, han... |
+| `totp_calc` | 5 ($0.005) | Computes one-time passwords with WebCrypto HMAC. generate (default): a TOTP code for a time (ISO or Unix seconds; default now) with perio... |
+| `tournament_bracket` | 5 ($0.005) | Generates tournament structures for 2 to 64 teams or players. Single elimination uses standard seeding (1 vs lowest, top seeds kept apart... |
+| `tsconfig_explain` | 5 ($0.005) | Paste a tsconfig.json (comments and trailing commas are fine) and get each compilerOption explained in one line and grouped (language, mo... |
+| `unified_diff_stat` | 5 ($0.005) | Reads a unified diff (git diff, git show, diff -u or a pull-request .diff) and summarizes it. Returns files changed, insertions, deletion... |
+| `yaml_lint` | 5 ($0.005) | Lints YAML text you already have (Kubernetes, GitHub Actions, docker-compose, OpenAPI, Ansible, CI configs) for the mistakes that cause s... |
