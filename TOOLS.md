@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.25 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.25.1 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -260,3 +260,51 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.25 (Dec 
 | `tracking_carrier_detect` | 6 ($0.006) | Identifies the likely carrier for tracking numbers and checks the format and check digit where one exists (UPS 1Z, USPS 20-22 digit and S... |
 | `utm_url_build` | 5 ($0.005) | Builds clean campaign-tagged URLs. Enter a landing URL and UTM fields (source, medium, campaign, optional term, content and id) or a list... |
 | `working_hours_overlap` | 7 ($0.007) | Finds the hours when people in different time zones are all inside their working hours. Enter each person's IANA time zone (for example A... |
+| `abc_inventory_analysis` | 8 ($0.008) | ABC (Pareto) classification of inventory. Enter SKUs with annual unit sales and unit cost (or annual value) and the cumulative-value cuto... |
+| `allocation_split_calc` | 8 ($0.008) | Cent-exact allocation calculator. Split a total across people, departments, partners or cost centres by weights (percent, headcount, reve... |
+| `bmi_calc` | 5 ($0.005) | Body-mass-index calculator for adults. Enter weight and height in metric or imperial units. Returns BMI, the standard adult category (und... |
+| `catering_quantity_calc` | 6 ($0.006) | Event food-and-drink quantity planner. Enter guest count, event length, meal style (cocktail reception, lunch, dinner or buffet dinner) a... |
+| `concrete_volume_calc` | 6 ($0.006) | Concrete quantity calculator for slabs, footings, walls and round columns. Enter dimensions in feet and inches (or metres), a waste allow... |
+| `csv_pivot_summary` | 9 ($0.009) | Group-by and cross-tab summaries for CSV text, like a quick pivot table. Give CSV with a header row, one to three columns to group by, an... |
+| `defined_terms_check` | 8 ($0.008) | Defined-terms and cross-reference checker for contracts and policy documents (a drafting QA aid, not legal review). Paste the text and it... |
+| `donor_giving_summary` | 8 ($0.008) | Summarises a gift list for a nonprofit or fundraising campaign. Enter gifts (donor, date, amount, optional campaign) and an as-of date. R... |
+| `event_budget_calc` | 7 ($0.007) | Event budget builder. Enter fixed items, per-guest items (catering, favors), percentage items applied to the subtotal (service charge, gr... |
+| `fee_gross_up_calc` | 5 ($0.005) | Fee gross-up calculator. Tell it the net amount you want to receive after percentage and flat fees (card processing, marketplace, platfor... |
+| `fixed_width_table_parse` | 6 ($0.006) | Turn space-aligned, fixed-width text (command output, legacy reports, bank or mainframe exports, pasted tables without delimiters) into r... |
+| `fleet_cost_per_mile_calc` | 8 ($0.008) | Fleet cost-per-mile calculator. For each vehicle enter miles driven and its costs for the period: fuel, maintenance and tires, insurance,... |
+| `flip_profit_calc` | 8 ($0.008) | House-flip profit calculator. Enter after-repair value, purchase price, rehab budget, holding months with monthly carrying costs, buying... |
+| `flooring_estimate_calc` | 6 ($0.006) | Flooring quantity estimator. Enter rooms (or a total area), a waste percentage (default 10%, higher for diagonal or patterned layouts), t... |
+| `fuel_cost_trip_calc` | 5 ($0.005) | Trip fuel cost calculator. Enter distance (miles or km), fuel efficiency (mpg or litres per 100 km), fuel price per gallon or litre, opti... |
+| `gift_range_chart_calc` | 6 ($0.006) | Builds a campaign gift-range (gift pyramid) chart from a fundraising goal. Enter the goal, the top gift as a percentage of goal and your... |
+| `gmroi_calc` | 6 ($0.006) | Gross margin return on inventory investment (GMROI) calculator. Enter net sales, cost of goods sold and either average inventory at cost... |
+| `gpa_calc` | 6 ($0.006) | GPA calculator. Enter courses with credits and letter grades (A+ to F, plus pass/fail and withdrawal which are excluded), choose the grad... |
+| `grade_curve_stats` | 7 ($0.007) | Class score statistics and curving. Paste a list of scores and the maximum points. Returns mean, median, mode, standard deviation, quarti... |
+| `grant_budget_builder` | 7 ($0.007) | Builds a grant budget total. Enter direct cost lines by category (flag lines excluded from the indirect base such as equipment or subawar... |
+| `heart_rate_zones_calc` | 5 ($0.005) | Heart-rate training zone calculator. Enter age (or a measured maximum heart rate) and optionally resting heart rate. Returns five zones a... |
+| `lease_payment_calc` | 6 ($0.006) | Vehicle or equipment lease payment calculator. Enter the capitalised cost, cap-cost reduction (down payment), residual value (amount or p... |
+| `list_set_compare` | 6 ($0.006) | Compare two lists the way a spreadsheet user would: what is only in A, only in B, and in both, plus union size and Jaccard overlap. Items... |
+| `lumber_board_feet_calc` | 6 ($0.006) | Lumber calculator. Part one converts pieces (thickness and width in inches, length in feet, quantity) to board feet with cost at a price... |
+| `markdown_table_convert` | 7 ($0.007) | Convert a table between CSV, TSV, Markdown (pipe) tables and HTML tables. Paste any of the four and pick the output; the input format is... |
+| `menu_price_calc` | 6 ($0.006) | Menu pricing and menu engineering. For each dish enter its food cost and, optionally, current price and units sold. Returns the price nee... |
+| `mileage_log_summary` | 6 ($0.006) | Summarises a mileage log. Enter trips with a date, miles (or km) and a purpose, and the per-mile rates you want to apply for each purpose... |
+| `mortgage_piti_calc` | 6 ($0.006) | Home-loan monthly cost calculator. Enter price, down payment (amount or percent), rate, term, and optional property tax, insurance, HOA a... |
+| `pace_calc` | 5 ($0.005) | Running and cycling pace calculator. Enter any two of distance, time and pace to get the third, in miles or kilometres. Returns pace per... |
+| `paint_coverage_calc` | 6 ($0.006) | Paint estimator. Enter each room's length, width and height, number and size of doors and windows to subtract, whether to paint the ceili... |
+| `pii_pattern_redact` | 9 ($0.009) | Redact personal-data patterns from text before sharing or pasting it elsewhere. Finds email addresses, US-style and international phone n... |
+| `prepaid_amortization_schedule` | 7 ($0.007) | Prepaid-expense (or deferred-revenue) amortization schedule. Enter the amount, service start date and number of months. Choose equal mont... |
+| `prime_cost_calc` | 6 ($0.006) | Restaurant prime-cost and break-even calculator. Enter sales for a period, food and beverage cost of goods, labour (wages plus payroll co... |
+| `queue_staffing_calc` | 7 ($0.007) | Contact-centre staffing calculator using the Erlang C model. Enter contacts per interval, average handle time, interval length, a service... |
+| `recipe_cost_calc` | 8 ($0.008) | Recipe costing for kitchens and food businesses. For each ingredient enter the amount used and what you pay (purchase quantity, unit and... |
+| `recipe_scale_convert` | 6 ($0.006) | Scales a recipe to a new number of servings and converts units. Enter ingredients with amounts and units (including fractions like "1 1/2... |
+| `rental_yield_calc` | 7 ($0.007) | Rental property return calculator. Enter purchase price, closing and rehab costs, monthly rent, vacancy, operating expenses (tax, insuran... |
+| `reorder_point_calc` | 8 ($0.008) | Inventory reorder calculator. From average daily demand (or a demand history list), lead time, optional lead-time and demand variability... |
+| `roofing_materials_calc` | 6 ($0.006) | Roofing materials estimator. Enter the building footprint, overhang, roof pitch (rise per 12 inches of run) and complexity (simple gable... |
+| `seating_table_layout_calc` | 5 ($0.005) | Seating planner. Enter the guest count, seats per table and any groups (families, teams) that should sit together, plus optional seats re... |
+| `sell_through_calc` | 6 ($0.006) | Sell-through analysis for retail and wholesale. Enter beginning inventory, units received and units sold, either for the whole assortment... |
+| `shrink_calc` | 6 ($0.006) | Inventory shrinkage calculator. Enter the book (system) inventory, the physical count, unit cost and sales for the period, plus any cause... |
+| `sla_deadline_calc` | 8 ($0.008) | Support-ticket SLA deadline calculator. Enter tickets with creation times (local time) and SLA targets by priority, choose calendar-hours... |
+| `square_footage_calc` | 5 ($0.005) | Area calculator for floor plans and quotes. List areas as rectangles, circles, triangles or multi-rectangle (L-shaped) rooms, with an opt... |
+| `support_metrics_calc` | 6 ($0.006) | Customer-support performance metrics from a ticket list. Enter tickets with created, first-response and resolved times, optional CSAT sco... |
+| `term_dates_calc` | 6 ($0.006) | Contract term and notice-date calculator (arithmetic, not legal advice). Enter a start date, the term in years, months and/or days, an op... |
+| `ticket_pricing_scenarios` | 7 ($0.007) | Event ticket revenue and break-even planner. Enter capacity, ticket tiers (price and share of capacity), fees (percentage and per-ticket,... |
+| `weighted_grade_calc` | 6 ($0.006) | Weighted course-grade calculator. Enter grade categories with weights (homework 20%, exams 50% and so on) and their scores as earned/poss... |

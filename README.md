@@ -42,7 +42,7 @@ Cline users: see [llms-install.md](llms-install.md).
 
 No key needed for REST: call a paid tool without a key and, when the free trial is used up, the `402` response asks for that tool's listed price in USDC on Base (x402 v2, `PAYMENT-REQUIRED` header; facilitator: PayAI). Sign it with any x402 client and retry with `PAYMENT-SIGNATURE`. The payment is settled only after a successful, non-empty result and is final once a result is delivered; failed calls are never settled ([terms](https://allai-api.allaihq.workers.dev/terms)). Credit keys work as before, and MCP tools use credit keys.
 
-## Tools (254 live)
+## Tools (302 live)
 
 | Group | Credits per successful call |
 |---|---|
@@ -132,6 +132,20 @@ Full list: [TOOLS.md](TOOLS.md).
 | ALL AI Forms small-business tools (ecommerce): `marketplace_title_optimize` | 6 |
 | ALL AI Forms small-business tools (analytics): `nps_survey_calc`, `subscription_metrics_calc` | 6 / 8 |
 | ALL AI Forms small-business tools (messaging): `sms_segment_calc` | 5 |
+| ALL AI Forms business tools (inventory): `abc_inventory_analysis`, `gmroi_calc`, `reorder_point_calc`, `sell_through_calc`, `shrink_calc` | 8 / 6 / 8 / 6 / 6 |
+| ALL AI Forms business tools (finance): `allocation_split_calc`, `fee_gross_up_calc`, `lease_payment_calc` | 8 / 5 / 6 |
+| ALL AI Forms business tools (health): `bmi_calc`, `heart_rate_zones_calc`, `pace_calc` | 5 / 5 / 5 |
+| ALL AI Forms business tools (events): `catering_quantity_calc`, `event_budget_calc`, `seating_table_layout_calc`, `ticket_pricing_scenarios` | 6 / 7 / 5 / 7 |
+| ALL AI Forms business tools (construction): `concrete_volume_calc`, `flooring_estimate_calc`, `lumber_board_feet_calc`, `paint_coverage_calc`, `roofing_materials_calc`, `square_footage_calc` | 6 / 6 / 6 / 6 / 6 / 5 |
+| ALL AI Forms business tools (data): `csv_pivot_summary`, `fixed_width_table_parse`, `list_set_compare`, `markdown_table_convert`, `pii_pattern_redact` | 9 / 6 / 6 / 7 / 9 |
+| ALL AI Forms business tools (legal): `defined_terms_check`, `term_dates_calc` | 8 / 6 |
+| ALL AI Forms business tools (nonprofit): `donor_giving_summary`, `gift_range_chart_calc`, `grant_budget_builder` | 8 / 6 / 7 |
+| ALL AI Forms business tools (fleet): `fleet_cost_per_mile_calc`, `fuel_cost_trip_calc`, `mileage_log_summary` | 8 / 5 / 6 |
+| ALL AI Forms business tools (realestate): `flip_profit_calc`, `mortgage_piti_calc`, `rental_yield_calc` | 8 / 6 / 7 |
+| ALL AI Forms business tools (education): `gpa_calc`, `grade_curve_stats`, `weighted_grade_calc` | 6 / 7 / 6 |
+| ALL AI Forms business tools (food): `menu_price_calc`, `prime_cost_calc`, `recipe_cost_calc`, `recipe_scale_convert` | 6 / 6 / 8 / 6 |
+| ALL AI Forms business tools (accounting): `prepaid_amortization_schedule` | 7 |
+| ALL AI Forms business tools (support): `queue_staffing_calc`, `sla_deadline_calc`, `support_metrics_calc` | 7 / 8 / 6 |
 
 Your API key is shown after checkout and emailed to the checkout address. Buying another pack and calling `POST /v1/keys/topup` adds credits to the same key. Check your balance and usage with `GET /v1/keys/me` and `GET /v1/usage`, or the `get_credit_balance` tool. Lost key: https://allai-api.allaihq.workers.dev/keys/recover
 
