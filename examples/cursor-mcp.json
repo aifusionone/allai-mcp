@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "allai-api": {
+      "url": "https://allai-api.allaihq.workers.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ak_live_YOUR_KEY"
+      }
+    }
+  }
+}

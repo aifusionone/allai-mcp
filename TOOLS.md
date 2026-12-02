@@ -1,0 +1,55 @@
+# Tools
+
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.10.5 (Dec 1, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+
+1 credit = $0.001. Credits are charged only after a successful, non-empty result.
+
+| Tool | Credits | What it does |
+|---|---|---|
+| `search_catalog` | free | Search the live ALL AI Forms catalog of forms, workflows, contracts and $9.99 agent packs by query, type and state |
+| `get_item` | free | Get one catalog item by id, including price, page URL and the existing checkout link |
+| `get_checkout_link` | free | Return the existing Stripe payment link for a catalog item, with client_reference_id set |
+| `navigator_precheck` | free | Free pre-action check that wraps /v1/navigators/precheck |
+| `workflow_search` | free | Search the ALL AI registry of 1,000 machine and business workflows by words and filters (category, gate, status, form) |
+| `workflow_get` | free | Get one workflow record by id (MWF001) or URN |
+| `workflow_registry_lookup` | free | Look up the registry entry (URN, version, sha256 fingerprint, status) for a workflow id or URN |
+| `workflow_verify` | free | Check that a workflow record or sha256 matches the registered version |
+| `workflow_compose` | free | Combine 2 to 10 workflows into one free plan outline |
+| `generate_job_hazard_analysis` | 250 ($0.250) | Break a job into steps, list the hazards of each step, and record the controls, using the task-step-hazard-control method in OSHA Publica... |
+| `generate_emergency_action_plan` | 250 ($0.250) | Write a site-specific emergency action plan organized around the six minimum elements in OSHA 29 CFR 1910.38(c): reporting, evacuation, c... |
+| `generate_fire_prevention_plan` | 250 ($0.250) | A fire prevention plan organized around the elements in OSHA 29 CFR 1910.39, plus a monthly portable fire extinguisher check log and a ho... |
+| `generate_equipment_inspection_checklist` | 250 ($0.250) | A pre-use or periodic inspection checklist with starter items for forklifts, aerial lifts, ladders, compressors, vehicles and general mac... |
+| `generate_hot_work_permit` | 250 ($0.250) | A one-job, one-shift hot-work permit with a precautions checklist, fire watch record and closeout, following the permit approach in OSHA ... |
+| `generate_incident_investigation` | 250 ($0.250) | Document what happened, the timeline, witness accounts, contributing factors, root causes and corrective actions, following the approach ... |
+| `generate_near_miss_report` | 250 ($0.250) | A quick near-miss report (what happened, what could have happened, suggested fix) plus a running log so you can track follow-up and spot ... |
+| `generate_root_cause_analysis` | 250 ($0.250) | Work a problem down to its root causes with 5 whys and a fishbone (6M) breakdown, then record corrective and preventive actions and how y... |
+| `generate_independent_contractor_agreement_organizer` | 250 ($0.250) | Organize the terms of an independent contractor agreement before you sign one: scope, deliverables, fee, payment timing, ownership of wor... |
+| `generate_profit_margin_break_even_calculator` | 250 ($0.250) | Enter your price, costs and expected sales to see your margin, markup, break-even point and the sales you need for a profit goal |
+| `generate_llc_operating_agreement_organizer` | 250 ($0.250) | Record the decisions the owners make about running their LLC (members and ownership, contributions, management, voting, distributions, tr... |
+| `generate_business_plan_generator` | 250 ($0.250) | Write your business plan in the section order the SBA describes and enter your own revenue, cost, payroll and loan assumptions |
+| `generate_employee_onboarding_package` | 250 ($0.250) | A new-hire paperwork and first-90-days package for a small employer: a dated checklist built from the first day of work (Form I-9 and W-4... |
+| `generate_independent_contractor_onboarding_checklist` | 250 ($0.250) | Bring a contractor on board in order: request the W-9 before the first payment, record the agreed scope and payment terms, track the insu... |
+| `generate_business_expense_report_generator` | 250 ($0.250) | Build a clean expense report from your receipts: line items by category, mileage at the IRS business rate for the trip date (or your own ... |
+| `generate_customer_complaint_resolution_workflow` | 250 ($0.250) | A complaint log with deadlines and a written procedure built from your own rules: you set the acknowledgment and resolution targets, cate... |
+| `generate_preventive_maintenance_generator` | 250 ($0.250) | Turn your equipment list and the service tasks and intervals from your manuals into a dated maintenance schedule with overdue and due-soo... |
+| `generate_forklift_inspection_system` | 250 ($0.250) | Paperwork for a powered industrial truck program: a truck roster, a daily pre-use checklist to confirm against each operator manual, an i... |
+| `generate_ppe_assessment_organizer` | 250 ($0.250) | A structured worksheet for the person who performs the workplace PPE hazard assessment: tasks and areas, the hazards the assessor finds, ... |
+| `generate_job_offer_comparison_calculator` | 250 ($0.250) | Compare two to five job offers side by side using your own numbers: pay, bonus, signing and relocation, equity you choose to count, retir... |
+| `calculate_profit_margin_break_even_calculator` | 10 ($0.010) | Runs the calculator from https://allaiforms.com/tools/profit-margin-break-even-calculator/ on your numbers and returns the results as JSO... |
+| `calculate_llc_operating_agreement_organizer` | 10 ($0.010) | Runs the calculator from https://allaiforms.com/tools/llc-operating-agreement-organizer/ on your numbers and returns the results as JSON ... |
+| `calculate_business_plan_generator` | 10 ($0.010) | Runs the calculator from https://allaiforms.com/tools/business-plan-generator/ on your numbers and returns the results as JSON (no files) |
+| `calculate_employee_onboarding_package` | 10 ($0.010) | Runs the calculator from https://allaiforms.com/tools/employee-onboarding-package/ on your numbers and returns the results as JSON (no fi... |
+| `calculate_independent_contractor_onboarding_checklist` | 10 ($0.010) | Runs the calculator from https://allaiforms.com/tools/independent-contractor-onboarding-checklist/ on your numbers and returns the result... |
+| `calculate_business_expense_report_generator` | 10 ($0.010) | Runs the calculator from https://allaiforms.com/tools/business-expense-report-generator/ on your numbers and returns the results as JSON ... |
+| `calculate_customer_complaint_resolution_workflow` | 10 ($0.010) | Runs the calculator from https://allaiforms.com/tools/customer-complaint-resolution-workflow/ on your numbers and returns the results as ... |
+| `calculate_preventive_maintenance_generator` | 10 ($0.010) | Runs the calculator from https://allaiforms.com/tools/preventive-maintenance-generator/ on your numbers and returns the results as JSON (... |
+| `calculate_forklift_inspection_system` | 10 ($0.010) | Runs the calculator from https://allaiforms.com/tools/forklift-inspection-system/ on your numbers and returns the results as JSON (no files) |
+| `calculate_ppe_assessment_organizer` | 10 ($0.010) | Runs the calculator from https://allaiforms.com/tools/ppe-assessment-organizer/ on your numbers and returns the results as JSON (no files) |
+| `calculate_job_offer_comparison_calculator` | 10 ($0.010) | Runs the calculator from https://allaiforms.com/tools/job-offer-comparison-calculator/ on your numbers and returns the results as JSON (n... |
+| `get_credit_balance` | free | Returns the remaining prepaid credits on your key and the last 20 credit events |
+| `list_paid_tools` | free | Lists all tools on this server with their credit price, REST path and trial rules, plus the one-time credit packs and their pay_url |
+| `offer_match` | 10 ($0.010) | Ranks All AI LLC offers (forms, contracts, agent packs, tools) and ALL AI Forms catalog hits for a plain-language request, with checkout ... |
+| `catalog_query` | 5 ($0.005) | Searches owned product metadata by query, brand and kind |
+| `get_offer` | 2 ($0.002) | Returns one offer by id from /offers.json |
+| `invoice_quote_pdf` | 20 ($0.020) | Builds a clean invoice or price quote from structured line items: quantities, unit prices, per-line or default tax percent, discounts, sh... |
+| `fill_template` | 20 ($0.020) | Fills {{placeholders}} in your own template with JSON data and returns a finished document |
