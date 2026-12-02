@@ -37,7 +37,7 @@ The server is listed on Glama: https://glama.ai/mcp/connectors/com.allaiforms/al
 
 Cline users: see [llms-install.md](llms-install.md).
 
-## Tools (54 live)
+## Tools (60 live)
 
 | Group | Credits per successful call |
 |---|---|
@@ -48,6 +48,11 @@ Cline users: see [llms-install.md](llms-install.md).
 | `markdown_to_pdf`: Markdown, text or simple HTML to a paginated PDF and/or Word file | 10 ($0.01) |
 | `csv_to_xlsx`: CSV, row arrays or JSON records to a real Excel .xlsx (multi-sheet, bold frozen header, leading zeros kept, never formulas) | 10 ($0.01) |
 | `pdf_merge` / `pdf_split`: merge 2-20 PDFs with page ranges; split by ranges, every page or chunks | 10 ($0.01) |
+| `pdf_fill_form`: fill the fillable fields of any PDF form (tax, HR, insurance, vendor) from JSON; text, checkboxes, radios, dropdowns; optional flatten. List the fields first with free `pdf_form_fields` | 10 ($0.01) |
+| `pdf_stamp`: watermark, page numbers (Bates style `{n:6}`), header and footer on chosen pages | 10 ($0.01) |
+| `pdf_edit_pages`: rotate and delete PDF pages by range | 5 ($0.005) |
+| `docx_to_markdown`: Word .docx to clean Markdown and plain text (headings, lists, tables, links) for LLM context | 5 ($0.005) |
+| `xlsx_to_csv`: Excel .xlsx to CSV and JSON records per sheet; dates as ISO, leading zeros kept | 5 ($0.005) |
 | `qr_code`: QR code SVG/PNG from text, URL, Wi-Fi, vCard, email, phone, SMS or geo; ECC L/M/Q/H | 5 ($0.005) |
 | `barcode`: Code 128, EAN-13, EAN-8, UPC-A SVG/PNG with check digits | 5 ($0.005) |
 | 11 calculators (`calculate_*`) | 10 ($0.01) |

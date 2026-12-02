@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.11 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.12 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -49,8 +49,8 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.11 (Dec 
 | `get_credit_balance` | free | Returns the remaining prepaid credits on your key and the last 20 credit events. Needs Authorization: Bearer <api_key>. Free. |
 | `list_paid_tools` | free | Lists all tools on this server with their credit price, REST path and trial rules, plus the one-time credit packs and their pay_url. Free. |
 | `offer_match` | 10 ($0.010) | Ranks All AI LLC offers (forms, contracts, agent packs, tools) and ALL AI Forms catalog hits for a plain-language request, with checkout ... |
-| `catalog_query` | 5 ($0.005) | Searches owned product metadata by query, brand and kind. |
-| `get_offer` | 2 ($0.002) | Returns one offer by id from /offers.json. Unknown ids are free (404). |
+| `catalog_query` | 5 ($0.005) | Searches owned product metadata by query, brand and kind. PAID: 5 credits ($0.005) per successful call from one-time prepaid credits; sen... |
+| `get_offer` | 2 ($0.002) | Returns one offer by id from /offers.json. Unknown ids are free (404). PAID: 2 credits ($0.002) per successful call from one-time prepaid... |
 | `invoice_quote_pdf` | 20 ($0.020) | Builds a clean invoice or price quote from structured line items: quantities, unit prices, per-line or default tax percent, discounts, sh... |
 | `fill_template` | 20 ($0.020) | Fills {{placeholders}} in your own template with JSON data and returns a finished document. Templates: Markdown, plain text or HTML (up t... |
 | `qr_code` | 5 ($0.005) | Makes a standard QR code (ISO/IEC 18004, byte mode, versions 1-40) from text or a URL, or from a structured preset: wifi, email, phone, s... |
@@ -60,3 +60,9 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.11 (Dec 
 | `csv_to_xlsx` | 10 ($0.010) | Converts CSV text, a rows array or JSON records (array of objects) into a real Excel .xlsx workbook, with one or more sheets, a bold froz... |
 | `pdf_merge` | 10 ($0.010) | Merges 2 to 20 PDF files (base64) into one PDF, in the order given, optionally taking only some pages of each (ranges like "1-3,5,8-"). R... |
 | `pdf_split` | 10 ($0.010) | Splits one PDF (base64) into several PDFs: by page ranges you give (each range becomes one file, e.g. ["1-2", "3-5"]), into every single ... |
+| `pdf_form_fields` | free | Lists every fillable (AcroForm) field in a PDF: name, type (text, checkbox, radio, dropdown, list, signature, button), options, current v... |
+| `pdf_fill_form` | 10 ($0.010) | Fills the fillable (AcroForm) fields of your PDF (a government, tax, insurance, HR or vendor form) from JSON: text, checkboxes (true/fals... |
+| `pdf_stamp` | 10 ($0.010) | Stamps an existing PDF (base64): a diagonal or straight text watermark (DRAFT, CONFIDENTIAL, COPY, PAID...) with opacity, size, angle and... |
+| `pdf_edit_pages` | 5 ($0.005) | Rotates pages (90, 180 or 270 degrees, added to the current rotation) and/or deletes pages of a PDF (base64), by page ranges like "2,4-6"... |
+| `docx_to_markdown` | 5 ($0.005) | Reads a Word .docx (base64) and returns clean Markdown (headings from Word styles, bold and italic, bullet and numbered lists, tables, hy... |
+| `xlsx_to_csv` | 5 ($0.005) | Reads an Excel .xlsx workbook (base64) and returns each sheet as CSV files and as JSON (rows, or records keyed by the header row), so an ... |
