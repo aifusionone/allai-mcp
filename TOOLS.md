@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.12 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.13 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -24,7 +24,7 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.12 (Dec 
 | `generate_near_miss_report` | 250 ($0.250) | A quick near-miss report (what happened, what could have happened, suggested fix) plus a running log so you can track follow-up and spot ... |
 | `generate_root_cause_analysis` | 250 ($0.250) | Work a problem down to its root causes with 5 whys and a fishbone (6M) breakdown, then record corrective and preventive actions and how y... |
 | `generate_independent_contractor_agreement_organizer` | 250 ($0.250) | Organize the terms of an independent contractor agreement before you sign one: scope, deliverables, fee, payment timing, ownership of wor... |
-| `generate_profit_margin_break_even_calculator` | 250 ($0.250) | Enter your price, costs and expected sales to see your margin, markup, break-even point and the sales you need for a profit goal. The cal... |
+| `generate_profit_margin_break_even_calculator` | 250 ($0.250) | Enter your price, costs and expected sales to see your margin, markup, break-even point and the sales you need for a profit goal. Returns... |
 | `generate_llc_operating_agreement_organizer` | 250 ($0.250) | Record the decisions the owners make about running their LLC (members and ownership, contributions, management, voting, distributions, tr... |
 | `generate_business_plan_generator` | 250 ($0.250) | Write your business plan in the section order the SBA describes and enter your own revenue, cost, payroll and loan assumptions. The tool ... |
 | `generate_employee_onboarding_package` | 250 ($0.250) | A new-hire paperwork and first-90-days package for a small employer: a dated checklist built from the first day of work (Form I-9 and W-4... |
@@ -66,3 +66,9 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.12 (Dec 
 | `pdf_edit_pages` | 5 ($0.005) | Rotates pages (90, 180 or 270 degrees, added to the current rotation) and/or deletes pages of a PDF (base64), by page ranges like "2,4-6"... |
 | `docx_to_markdown` | 5 ($0.005) | Reads a Word .docx (base64) and returns clean Markdown (headings from Word styles, bold and italic, bullet and numbered lists, tables, hy... |
 | `xlsx_to_csv` | 5 ($0.005) | Reads an Excel .xlsx workbook (base64) and returns each sheet as CSV files and as JSON (rows, or records keyed by the header row), so an ... |
+| `labels_pdf` | 20 ($0.020) | Lays out mailing, return-address, shipping or product labels as a print-ready PDF: Avery 5160/8160 (30 per sheet), 5161, 5162, 5163, 5164... |
+| `pdf_add_content` | 10 ($0.010) | Writes onto an existing PDF at exact positions, including flat (non-fillable) forms, scans and contracts: text (font, size, color, wrap w... |
+| `images_to_pdf` | 10 ($0.010) | Combines 1 to 100 JPG or PNG images (photos, scans, receipts, screenshots) into one PDF, one image per page, in the order given. Page siz... |
+| `pdf_metadata` | 5 ($0.005) | Reports a PDF's properties: PDF version, page count, page sizes (Letter, A4...), title, author, subject, keywords, creator, producer, cre... |
+| `document_compare` | 10 ($0.010) | Compares an original and a revised version of a contract, policy, resume or any text, word by word, and returns every change (insertions,... |
+| `email_validate` | 5 ($0.005) | Checks 1 to 10 email addresses before you send, sign someone up or import a list: RFC syntax, whether the domain exists and accepts mail ... |

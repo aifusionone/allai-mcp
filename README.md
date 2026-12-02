@@ -38,7 +38,7 @@ The server is listed on Glama: https://glama.ai/mcp/connectors/com.allaiforms/al
 
 Cline users: see [llms-install.md](llms-install.md).
 
-## Tools (60 live)
+## Tools (66 live)
 
 | Group | Credits per successful call |
 |---|---|
@@ -54,6 +54,12 @@ Cline users: see [llms-install.md](llms-install.md).
 | `pdf_edit_pages`: rotate and delete PDF pages by range | 5 ($0.005) |
 | `docx_to_markdown`: Word .docx to clean Markdown and plain text (headings, lists, tables, links) for LLM context | 5 ($0.005) |
 | `xlsx_to_csv`: Excel .xlsx to CSV and JSON records per sheet; dates as ISO, leading zeros kept | 5 ($0.005) |
+| `labels_pdf`: mailing, shipping and product labels on Avery 5160/5161/5162/5163/5164/5167, A4 L7160/L7163 or 4x6/4x3/2x1 thermal, with optional barcode or QR; up to 1,000 per call | 20 ($0.02) |
+| `pdf_add_content`: write text, signature/logo images, QR codes, barcodes, checkmarks, boxes and lines onto any PDF (flat forms and scans too) | 10 ($0.01) |
+| `images_to_pdf`: JPG/PNG photos, scans and receipts into one PDF (letter, A4, legal, A5 or image size; captions) | 10 ($0.01) |
+| `document_compare`: redline two versions (text or .docx): every change with context, HTML redline and a Word file with real tracked changes | 10 ($0.01) |
+| `pdf_metadata`: read PDF properties (pages, sizes, fields, JavaScript, attachments) and set or strip metadata | 5 ($0.005) |
+| `email_validate`: up to 10 addresses per call: syntax, domain and MX, disposable, role and free-provider flags, typo suggestions (no SMTP probe) | 5 ($0.005) |
 | `qr_code`: QR code SVG/PNG from text, URL, Wi-Fi, vCard, email, phone, SMS or geo; ECC L/M/Q/H | 5 ($0.005) |
 | `barcode`: Code 128, EAN-13, EAN-8, UPC-A SVG/PNG with check digits | 5 ($0.005) |
 | 11 calculators (`calculate_*`) | 10 ($0.01) |
