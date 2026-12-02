@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.14 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.16 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -76,4 +76,11 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.14 (Dec 
 | `einvoice_validate` | 10 ($0.010) | Reads a received or generated e-invoice XML (UBL 2.1 Invoice or CreditNote, including Peppol BIS 3.0 and XRechnung, or UN/CEFACT CII as e... |
 | `iban_validate` | 5 ($0.005) | Checks 1 to 50 IBANs before you pay a supplier, set up a direct debit or put an IBAN on an invoice: country format and length from the SW... |
 | `vat_validate` | 5 ($0.005) | Checks 1 to 10 VAT numbers before you zero-rate or reverse-charge an EU B2B sale, onboard a supplier or issue an e-invoice: format for al... |
+| `amount_to_words` | 5 ($0.005) | Turns 1 to 100 money amounts into the written 'legal amount' used on checks, promissory notes, invoices and contracts: 'One Thousand Two ... |
+| `business_days` | 5 ($0.005) | Payment, settlement and deadline dates that skip weekends and public holidays: add or subtract N business days (T+2 settlement, net-30 bu... |
+| `fin_id_validate` | 5 ($0.005) | Checks 1 to 100 financial and compliance identifiers before you pay, onboard a counterparty or file a report: US ABA routing numbers (3-7... |
+| `loan_schedule` | 10 ($0.01) | Builds a full amortization schedule for a loan, mortgage, equipment lease-to-own or seller-financing note: the periodic payment (or the t... |
+| `depreciation_schedule` | 10 ($0.01) | Builds year-by-year depreciation schedules for 1 to 100 fixed assets for bookkeeping, tax prep and fixed-asset registers. Book methods: s... |
+| `sepa_payment_xml` | 20 ($0.02) | Generates the XML file you upload to online banking to pay many suppliers or staff at once (SEPA Credit Transfer, pain.001.001.09 or the ... |
+| `nacha_ach_file` | 20 ($0.02) | Builds a bank-ready NACHA ACH file (94-character fixed-width records) for US direct deposit payroll, vendor/contractor payments and custo... |
 | `swiss_qr_bill` | 20 ($0.020) | Creates a Swiss QR-bill, the payment part every invoice to Switzerland or Liechtenstein carries: the 'Swiss QR Code' (SPC 0200 payload, e... |

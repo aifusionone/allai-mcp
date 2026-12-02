@@ -38,7 +38,7 @@ The server is listed on Glama: https://glama.ai/mcp/connectors/com.allaiforms/al
 
 Cline users: see [llms-install.md](llms-install.md).
 
-## Tools (71 live)
+## Tools (78 live)
 
 | Group | Credits per successful call |
 |---|---|
@@ -65,6 +65,13 @@ Cline users: see [llms-install.md](llms-install.md).
 | `swiss_qr_bill`: Swiss QR-bill payment part + receipt (PDF A4 or slip, SVG, PNG), QR-IBAN with QR reference or IBAN with RF reference, EN/DE/FR/IT | 20 ($0.02) |
 | `iban_validate`: up to 50 IBANs per call: check digits, country format, bank name and BIC from national bank directories, optional BIC check | 5 ($0.005) |
 | `vat_validate`: up to 10 EU VAT numbers per call against VIES with company name and address (format and check digit for GB, CH, NO); not charged if VIES cannot answer any | 5 ($0.005) |
+| `amount_to_words`: amounts to legal words for checks, invoices and contracts (US check NN/100, UK, Indian lakh/crore, 45+ currencies), exact decimals | 5 ($0.005) |
+| `business_days`: add or count business days, roll dates, list holidays for US (OPM), NYSE, England, Canada, Germany, France, Ireland and TARGET2, plus custom holidays | 5 ($0.005) |
+| `fin_id_validate`: check-digit validation of ABA routing numbers, ISIN, CUSIP, SEDOL, LEI, EIN prefixes, card numbers (masked, Luhn and brand) and IMEI | 5 ($0.005) |
+| `loan_schedule`: loan amortization with extra and lump-sum payments, interest-only periods and balloons, as JSON, CSV and Excel (up to 1,200 payments) | 10 ($0.01) |
+| `depreciation_schedule`: book (SL, DB, DDB, SYD) and tax MACRS schedules (IRS Table A-1 half-year, mid-quarter, 27.5/39-year real property) with Section 179 and bonus, CSV and Excel | 10 ($0.01) |
+| `sepa_payment_xml`: SEPA credit transfer (pain.001.001.09/.03) and direct debit (pain.008.001.08/.02) XML that validates against the ISO 20022 schemas; IBAN, BIC, creditor ID and mandate checks; up to 1,000 payments | 20 ($0.02) |
+| `nacha_ach_file`: NACHA ACH files (PPD, CCD, WEB, TEL) with addenda, prenotes, balanced offsets, entry hash and blocking; up to 2,000 entries | 20 ($0.02) |
 | `qr_code`: QR code SVG/PNG from text, URL, Wi-Fi, vCard, email, phone, SMS or geo; ECC L/M/Q/H | 5 ($0.005) |
 | `barcode`: Code 128, EAN-13, EAN-8, UPC-A SVG/PNG with check digits | 5 ($0.005) |
 | 11 calculators (`calculate_*`) | 10 ($0.01) |
