@@ -3,7 +3,7 @@
   "name": "com.allaiforms/allai-api",
   "title": "All AI LLC API: documents, PDFs, codes and data",
   "description": "Pay-per-call MCP: PDF/Word docs, invoices, PDF forms, QR, Excel, e-invoices, agent verify/discover",
-  "version": "0.1.18",
+  "version": "0.1.18.1",
   "repository": {
     "url": "https://github.com/aifusionone/allai-mcp",
     "source": "github"

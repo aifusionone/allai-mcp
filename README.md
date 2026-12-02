@@ -38,7 +38,7 @@ The server is listed on Glama: https://glama.ai/mcp/connectors/com.allaiforms/al
 
 Cline users: see [llms-install.md](llms-install.md).
 
-## Tools (97 live)
+## Tools (168 live)
 
 | Group | Credits per successful call |
 |---|---|
@@ -86,6 +86,8 @@ Cline users: see [llms-install.md](llms-install.md).
 | `bacs_std18_file` / `cpa005_eft_file` / `aba_cemtex_file`: UK Bacs Standard 18, Canadian CPA-005 and Australian ABA (Cemtex) bulk payment files with field validation and totals | 20 ($0.02) |
 | `npv_irr_xirr_calc`: NPV, IRR, XNPV/XIRR (Excel-compatible), MIRR, payback, discounted payback and profitability index; flags multiple IRRs | 5 ($0.005) |
 | `invoice_aging_report`: AR or AP aging (Current, 1-30, 31-60, 61-90, 90+ or custom) by customer/vendor with partials, credit notes and currencies, Excel and CSV | 10 ($0.01) |
+| Store and small-business tools: `shopify_csv_converter`, `etsy_listing_csv_converter`, `amazon_flatfile_converter` (current template columns), `csv_dedupe`, `inventory_low_stock_report`, `inventory_valuation_report`, `sku_generator`, `slug_generator`, `price_list_pdf`, `landed_cost_calc`, `dimensional_weight_calc`, `sales_tax_line_calc`, `pricing_tiers_table`, `margin_markup_discount_calc`, `currency_round_format`, `late_fee_calc`, `invoice_number_sequencer`, `hours_overtime_calc`, `tip_split_calc`, `unit_price_compare`, `us_address_normalize`, `product_description_generator` | 5-15 |
+| Developer and data tools: JSON (`json_format_validate`, `json_path_query`, `json_schema_validate`, `json_diff_patch`, `json_flatten`, `json_to_types`, `json_to_sql`), conversions (`csv_json_convert`, `yaml_json_convert`, `toml_json_convert`, `xml_json_convert`, `markdown_to_html`, `html_to_markdown`, `html_sanitize`, `encode_decode`, `base_convert`, `case_convert`, `querystring_convert`, `unit_convert`, `number_notation`), text and diff (`text_stats`, `line_diff`, `line_tools`, `csv_clean`, `sql_format`, `log_parse`), web and security (`url_parse`, `user_agent_parse`, `http_header_parse`, `http_status_lookup`, `mime_type_lookup`, `jwt_decode`, `hash_digest`, `password_strength`, `env_parse`, `glob_match`, `ip_cidr_calc`), dates (`timezone_convert`, `date_diff`, `duration_convert`, `iso_week_date`, `cron_explain`), and `semver_compare`, `id_generate`, `color_convert`, `geo_calc`, `phone_format_check`, `product_code_check`, `fake_data` (synthetic data only) | 5-10 |
 | `qr_code`: QR code SVG/PNG from text, URL, Wi-Fi, vCard, email, phone, SMS or geo; ECC L/M/Q/H | 5 ($0.005) |
 | `barcode`: Code 128, EAN-13, EAN-8, UPC-A SVG/PNG with check digits | 5 ($0.005) |
 | 11 calculators (`calculate_*`) | 10 ($0.01) |

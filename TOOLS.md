@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.18 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.18.1 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -103,3 +103,74 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.18 (Dec 
 | `aba_cemtex_file` | 20 ($0.02) | Generates the ABA / Cemtex Direct Entry file (APCA BECS, 120-character records) that Australian banks (CBA, NAB, Westpac, ANZ and others)... |
 | `npv_irr_xirr_calc` | 5 ($0.005) | Evaluates an investment or project from its cash flows: periodic NPV and IRR (like Excel NPV/IRR, with the period-0 outlay handled correc... |
 | `invoice_aging_report` | 10 ($0.01) | Turns an open-invoice list (CSV export from your accounting tool or JSON rows, up to 50,000 invoices) into an aged receivables or payable... |
+| `amazon_flatfile_converter` | 12 ($0.012) | Converts a simple inventory spreadsheet (SKU, UPC/EAN/ISBN/ASIN, price, min/max allowed price, quantity, condition, note, shipping group, ta... |
+| `csv_dedupe` | 8 ($0.008) | Removes duplicate rows from CSV text (or JSON records) by whole row or by the key columns you choose, such as email or SKU. Optional case-in... |
+| `currency_round_format` | 6 ($0.006) | Rounds and formats money amounts without floating-point errors. Rounding modes: half up, half down, banker's (half even), floor, ceiling, tr... |
+| `dimensional_weight_calc` | 8 ($0.008) | Calculates dimensional (volumetric) weight, compares it with actual weight and returns the billable weight for one or many packages, in lb a... |
+| `etsy_listing_csv_converter` | 10 ($0.01) | Converts a simple product spreadsheet into the column layout of Etsy's own listings CSV export (TITLE, DESCRIPTION, PRICE, CURRENCY_CODE, QU... |
+| `hours_overtime_calc` | 8 ($0.008) | Totals timesheet hours from clock-in/clock-out entries (with unpaid break minutes and overnight shifts) or plain hours, splits them into reg... |
+| `inventory_low_stock_report` | 8 ($0.008) | Reads an inventory CSV (or JSON records) and reports items that are out of stock or at or below their reorder point, sorted by urgency, with... |
+| `inventory_valuation_report` | 8 ($0.008) | Values an inventory CSV (or JSON records): quantity times unit cost per item, totals at cost and at retail, potential gross profit, a breakd... |
+| `invoice_number_sequencer` | 5 ($0.005) | Produces the next invoice, quote or order numbers from a pattern like INV-{YYYY}-{SEQ:5}. Reads the last number you used, increments it, can... |
+| `landed_cost_calc` | 10 ($0.01) | Works out the true landed cost per unit of imported or purchased goods by spreading freight, insurance, other fees and duty (rates you enter... |
+| `late_fee_calc` | 7 ($0.007) | Works out a late fee and the new balance from payment terms you enter: days past due after a grace period, a flat fee, a one-time percentage... |
+| `margin_markup_discount_calc` | 6 ($0.006) | Solves margin, markup, cost and selling price from any workable pair (cost+price, cost+margin %, cost+markup %, price+margin %, price+markup... |
+| `price_list_pdf` | 15 ($0.015) | Creates a clean, printable price list PDF from your items (name, optional SKU, description, unit, price, compare-at price, category). Groups... |
+| `pricing_tiers_table` | 8 ($0.008) | Builds a quantity-break (volume discount) price table from a base price and tiers given as a discount percent or a fixed unit price. Support... |
+| `product_description_generator` | 8 ($0.008) | Builds a product title, short and long description, bullet list, SEO title, meta description and HTML from a product name and its attributes... |
+| `sales_tax_line_calc` | 6 ($0.006) | Adds up an order or invoice with tax from the rate YOU supply: quantities, unit prices, per-line discounts (percent or amount), taxable/non-... |
+| `shopify_csv_converter` | 12 ($0.012) | Converts a simple product spreadsheet (title, description, vendor, product category, type, tags, SKU, price, compare-at price, cost, quantit... |
+| `sku_generator` | 5 ($0.005) | Generates consistent SKUs for a list of products from a pattern such as {CAT}-{PRD}-{COL}-{SIZ}-{SEQ}. Tokens: BRD, CAT, PRD, COL, SIZ, VAR,... |
+| `slug_generator` | 5 ($0.005) | Turns product names, titles or headings into clean URL slugs. Strips accents (Crème Brûlée becomes creme-brulee), handles & and @, optional... |
+| `tip_split_calc` | 5 ($0.005) | Calculates a tip and splits a bill. Choose a tip percent or fixed tip, tip on the pre-tax or post-tax amount, and split evenly between N peo... |
+| `unit_price_compare` | 5 ($0.005) | Finds the best value between product sizes by converting each to a price per common unit. Handles pack counts (6 x 12 oz), mixed units in th... |
+| `us_address_normalize` | 8 ($0.008) | Cleans US addresses into a consistent USPS-style format: uppercase, street suffixes and directionals abbreviated (Street to ST, North to N),... |
+| `color_convert` | 5 ($0.005) | Converts a CSS color (hex, rgb(), hsl(), hwb() or one of the 148 CSS named colors) to hex, RGB, HSL, HSV, HWB, CMYK and OKLCH, finds the nea... |
+| `cron_explain` | 10 ($0.01) | Validates a cron expression (standard 5-field minute hour day-of-month month day-of-week, optional 6-field with seconds, names like MON-FRI... |
+| `csv_json_convert` | 5 ($0.005) | Converts CSV/TSV text to JSON (array of objects keyed by the header row, or array of arrays) and JSON back to CSV. Follows RFC 4180 (quoted... |
+| `encode_decode` | 5 ($0.005) | Converts text between encodings in one call: Base64, Base64URL (no padding), hex, URL percent-encoding (component or full URL), HTML entitie... |
+| `hash_digest` | 5 ($0.005) | Computes message digests of text or base64 data with MD5, SHA-1, SHA-256, SHA-384 and SHA-512, in hex and base64, or an HMAC with your key (... |
+| `id_generate` | 5 ($0.005) | Generates 1 to 100 unique IDs using the Workers cryptographic random source: UUID v4 (random), UUID v7 (time-ordered, RFC 9562), ULID (sorta... |
+| `ip_cidr_calc` | 5 ($0.005) | Works out a subnet from CIDR notation (10.0.0.0/22, 2001:db8::/48) or an address plus netmask: network and broadcast address, first and last... |
+| `json_format_validate` | 5 ($0.005) | Checks that a JSON document parses and, if not, returns the exact line, column and a snippet around the error. Pretty-prints with 0-8 space... |
+| `json_path_query` | 10 ($0.01) | Selects values from a JSON document with a JSONPath expression (RFC 9535 syntax): $ root, .name and ['name'] members, [0] and [-1] indexes,... |
+| `json_schema_validate` | 10 ($0.01) | Checks a JSON document (up to 25,000 characters, or up to 20 documents of up to 20,000 characters each, 25,000 in total) against a JSON Sche... |
+| `jwt_decode` | 5 ($0.005) | Decodes a JSON Web Token (JWS compact form) into its header and payload, explains the registered claims (iss, sub, aud, exp, nbf, iat, jti)... |
+| `log_parse` | 10 ($0.01) | Turns raw log lines into structured JSON and a summary. Auto-detects (per line) Apache/Nginx Common and Combined log format, JSON lines, RFC... |
+| `markdown_to_html` | 10 ($0.01) | Converts Markdown to clean, safe HTML for emails, web pages and CMS fields: headings (with id anchors and a table of contents), paragraphs,... |
+| `password_strength` | 5 ($0.005) | Estimates how hard a password or passphrase is to guess: length, character classes, an entropy estimate that penalizes common passwords, dic... |
+| `semver_compare` | 5 ($0.005) | Parses and compares Semantic Versioning 2.0.0 versions (including pre-release and build metadata), sorts up to 500 versions, and checks whic... |
+| `sql_format` | 10 ($0.01) | Pretty-prints SQL for reading and code review: one clause per line (SELECT, FROM, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT, UNION, INS... |
+| `text_stats` | 5 ($0.005) | Counts characters (with and without spaces), words, sentences, paragraphs, syllables and unique words, estimates reading and speaking time,... |
+| `timezone_convert` | 5 ($0.005) | Converts one moment into up to 20 IANA time zones (America/Chicago, Europe/Berlin, Asia/Tokyo...) with the correct daylight-saving offset fo... |
+| `toml_json_convert` | 10 ($0.01) | Converts TOML (pyproject.toml, Cargo.toml, wrangler.toml, Hugo and app config) to JSON and JSON back to TOML, or validates TOML and reports... |
+| `unit_convert` | 5 ($0.005) | Converts a value between units in 13 categories: length, mass, volume, area, temperature, speed, time, data (SI kB/MB and binary KiB/MiB, bi... |
+| `url_parse` | 5 ($0.005) | Splits a URL into scheme, user, host, port, path segments, query parameters (as a list and an object, repeated keys kept) and fragment, usin... |
+| `user_agent_parse` | 5 ($0.005) | Parses up to 100 HTTP User-Agent strings into browser name and version, rendering engine, operating system and version, device type (desktop... |
+| `xml_json_convert` | 10 ($0.01) | Converts XML (RSS/Atom feeds, SOAP responses, sitemaps, config and data exports) to JSON and JSON back to XML, or checks that XML is well-fo... |
+| `yaml_json_convert` | 10 ($0.01) | Converts YAML (Kubernetes manifests, GitHub Actions, docker-compose, OpenAPI, config files) to JSON and JSON back to YAML, or just validates... |
+| `base_convert` | 5 ($0.005) | Converts arbitrarily large integers between any bases from 2 to 62 (binary, octal, decimal, hex, base32 digits, base36, base62), accepting 0... |
+| `case_convert` | 5 ($0.005) | Converts identifiers, labels or headings between camelCase, PascalCase, snake_case, SCREAMING_SNAKE_CASE, kebab-case, Train-Case, dot.case,... |
+| `csv_clean` | 10 ($0.01) | Cleans a CSV or TSV file of up to 25,000 characters and 1,200 rows and returns the cleaned CSV with a report of every change. Auto-detects t... |
+| `date_diff` | 5 ($0.005) | Computes the difference between two dates or date-times, or between one date and up to 100 others: a calendar breakdown (2 years 3 months 4... |
+| `duration_convert` | 5 ($0.005) | Parses 1 to 200 durations written as ISO 8601 (P1Y2M10DT2H30M, PT0.5S, P2W), Go/Prometheus style (1h30m, 1.5h, 250ms, 2d), clock form (1:30:... |
+| `env_parse` | 5 ($0.005) | Parses a .env / dotenv file the way dotenv and docker compose read it (export prefixes, single, double and backtick quotes, multi-line quote... |
+| `fake_data` | 10 ($0.01) | Generates up to 1,000 rows (a work budget applies: paragraph fields count 20 per row, sentences 3, other fields 1, up to 4,000 in total) of... |
+| `geo_calc` | 5 ($0.005) | Geographic math on latitude/longitude, with no map service: great-circle distance by haversine and the more exact Vincenty ellipsoid (WGS-84... |
+| `glob_match` | 5 ($0.005) | Tests up to 600 file paths (at most 5,000 pattern x path checks in glob mode, 8,000 rule x path checks for gitignore) against glob patterns... |
+| `html_sanitize` | 10 ($0.01) | Cleans untrusted HTML (user comments, rich-text editors, emails, scraped pages) up to 6,000 characters. Sanitize mode rebuilds the document... |
+| `html_to_markdown` | 10 ($0.01) | Converts HTML (web pages, CMS exports, emails, rich-text editor output) of up to 6,000 characters into clean GitHub-flavored Markdown: headi... |
+| `http_header_parse` | 5 ($0.005) | Parses up to 100 HTTP headers, given as a raw header block (curl -i output, browser copy) or name/value pairs, into structured JSON and expl... |
+| `http_status_lookup` | 5 ($0.005) | Explains 1 to 50 HTTP status codes, or searches them by words ("rate limit", "too large"): the official name and RFC section (RFC 9110, 9111... |
+| `iso_week_date` | 5 ($0.005) | Parses and explains 1 to 366 dates in any ISO 8601 calendar form: 2026-12-02, 20261202, week dates (2026-W49-3, 2026W493, 2026-W49), ordinal... |
+| `json_diff_patch` | 10 ($0.01) | Compares two JSON documents and produces an RFC 6902 JSON Patch (add, remove, replace, plus move for array items that only changed position)... |
+| `json_flatten` | 5 ($0.005) | Flattens nested JSON into a single-level object of path keys (a.b.c, a.items[0].id, or a.items.0.id; custom separator), ready for CSV column... |
+| `json_to_sql` | 10 ($0.01) | Converts an array of JSON objects (an API export, fixtures, a CSV-to-JSON result) of up to 70,000 characters and 2,500 rows into SQL for Pos... |
+| `json_to_types` | 10 ($0.01) | Infers types from one or more sample JSON documents (an API response, a config, an array of records) of up to 150,000 characters and generat... |
+| `line_diff` | 10 ($0.01) | Computes a line-by-line diff of two texts (source code, configs, logs, SQL, CSV) with the Myers algorithm used by git and GNU diff, and retu... |
+| `line_tools` | 5 ($0.005) | Runs a pipeline of line operations over up to 35,000 characters (3,500 lines): trim, drop blank lines, sort (alphabetical, natural so file10... |
+| `mime_type_lookup` | 5 ($0.005) | Looks up 1 to 200 file names or extensions and returns the MIME type (Content-Type), whether it is text or binary, whether it is worth gzip/... |
+| `number_notation` | 5 ($0.005) | Converts 1 to 200 numbers between notations: Roman numerals both ways (1 to 3,999, or up to 3,999,999 with vinculum overlines; strict valida... |
+| `phone_format_check` | 5 ($0.005) | Normalizes 1 to 500 phone numbers to E.164 (+13125550123) and checks their syntax only, with no network lookup: strips punctuation, spaces,... |
+| `product_code_check` | 5 ($0.005) | Checks 1 to 500 product and publication codes, or computes the missing check digit: EAN-8, EAN-13, UPC-A, UPC-E (expanded to UPC-A), GTIN-14... |
+| `querystring_convert` | 5 ($0.005) | Parses a query string or form body (application/x-www-form-urlencoded) into JSON and builds one from JSON. Handles the nesting styles used b... |
