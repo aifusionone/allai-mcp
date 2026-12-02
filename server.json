@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.allaiforms/allai-api",
-  "title": "All AI LLC API: documents and calculators",
-  "description": "Paid MCP tools: business and safety PDF/Word documents and calculators. One-time prepaid credits.",
-  "version": "0.1.10.7",
+  "title": "All AI LLC API: documents, PDFs, codes and data",
+  "description": "Pay-per-call MCP: PDF/Word docs, invoices, receipts, QR/barcodes, PDF merge/split, CSV to Excel.",
+  "version": "0.1.11",
   "repository": {
     "url": "https://github.com/aifusionone/allai-mcp",
     "source": "github"

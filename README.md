@@ -1,6 +1,6 @@
 # allai-api MCP server
 
-Remote MCP server and REST API from ALL AI Forms (All AI LLC): finished business and safety documents (fillable PDF + Word), invoice and quote PDFs, fill-your-own-template documents, and small-business calculators. Paid with **one-time prepaid credits**. No subscriptions.
+Remote MCP server and REST API from ALL AI Forms (All AI LLC): finished business and safety documents (fillable PDF + Word), invoice, quote, receipt, purchase order and packing slip PDFs, fill-your-own-template documents, Markdown to PDF, PDF merge and split, CSV/JSON to Excel, QR codes and barcodes, and small-business calculators. Paid with **one-time prepaid credits**. No subscriptions.
 
 - MCP endpoint (streamable HTTP): `https://allai-api.allaihq.workers.dev/mcp`
 - Docs: https://allai-api.allaihq.workers.dev/
@@ -29,7 +29,7 @@ Claude Desktop, Cursor and other clients that support remote MCP servers:
 }
 ```
 
-More client examples: [examples/](examples/). The key is optional: catalog and workflow tools are free without one, and document and calculator tools include a few free trial calls a day (results marked PREVIEW).
+More client examples: [examples/](examples/). The key is optional: catalog and workflow tools are free without one, and paid tools include a few free trial calls a day (results marked PREVIEW).
 
 ## Try it on Glama
 
@@ -37,13 +37,19 @@ The server is listed on Glama: https://glama.ai/mcp/connectors/com.allaiforms/al
 
 Cline users: see [llms-install.md](llms-install.md).
 
-## Tools (47 live)
+## Tools (54 live)
 
 | Group | Credits per successful call |
 |---|---|
 | 20 finished document tools (`generate_*`): safety plans, permits, inspections, incident and near-miss reports, onboarding, LLC and contractor organizers, business plan, expense report and more | 250 ($0.25) |
 | `invoice_quote_pdf`: invoice or quote PDF/DOCX from line items, tax, discount and branding; math checked server-side | 20 ($0.02) |
 | `fill_template`: your Markdown, text, HTML or Word .docx template with `{{placeholders}}` + JSON data, returned as PDF or DOCX (PDF files are not accepted as templates) | 20 ($0.02) |
+| `order_document_pdf`: receipt, purchase order, packing slip or credit note PDF/DOCX from line items; math checked server-side | 20 ($0.02) |
+| `markdown_to_pdf`: Markdown, text or simple HTML to a paginated PDF and/or Word file | 10 ($0.01) |
+| `csv_to_xlsx`: CSV, row arrays or JSON records to a real Excel .xlsx (multi-sheet, bold frozen header, leading zeros kept, never formulas) | 10 ($0.01) |
+| `pdf_merge` / `pdf_split`: merge 2-20 PDFs with page ranges; split by ranges, every page or chunks | 10 ($0.01) |
+| `qr_code`: QR code SVG/PNG from text, URL, Wi-Fi, vCard, email, phone, SMS or geo; ECC L/M/Q/H | 5 ($0.005) |
+| `barcode`: Code 128, EAN-13, EAN-8, UPC-A SVG/PNG with check digits | 5 ($0.005) |
 | 11 calculators (`calculate_*`) | 10 ($0.01) |
 | Data lookups: `offer_match` 10, `catalog_query` 5, `get_offer` 2 | 2-10 |
 | Catalog, workflow and account tools | free |
