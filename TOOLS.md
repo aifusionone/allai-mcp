@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.33 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.35 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -558,3 +558,52 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.33 (Dec 
 | `vendor_payment_run_plan` | 8 ($0.008) | Payment-run planner for accounts payable. Enter a payment date, the cash available for the run and up to 100 bills (vendor, invoice numbe... |
 | `warehouse_labor_plan_calc` | 6 ($0.006) | Warehouse labor requirement calculator. Enter up to 15 activities (receiving, picking, packing and so on) with daily volume in units and ... |
 | `wbs_rollup_calc` | 7 ($0.007) | Work breakdown structure roll-up. Enter up to 200 nodes (id, optional parent, name, optional hours, cost and percent complete). Each node... |
+| `agent_trace_check` | 6 ($0.006) | A run-time safety net for autonomous agents and a debugging aid for finished runs. Pass the agent's steps in order (tool name, args, ok f... |
+| `auth_header_parse` | 5 ($0.005) | Takes apart the auth headers an agent sees or sends. authorization: an Authorization request header value is classified (Basic, Bearer, D... |
+| `aws_sigv4_sign` | 8 ($0.008) | Signs an HTTP request with AWS Signature Version 4 using the credentials you supply, so an agent can call an AWS or SigV4-compatible endp... |
+| `chat_transcript_check` | 6 ($0.006) | Catches the errors that make a chat API call fail with a 400 before you spend tokens on it. Pass the messages array and the provider shap... |
+| `classification_metrics` | 5 ($0.005) | Evaluates a labeller or classifier, for example an LLM that tags tickets, routes intents or flags content, against ground truth. Pass y_t... |
+| `client_ip_resolve` | 5 ($0.005) | Works out which address in an X-Forwarded-For or Forwarded chain is the real client, safely. The rule is applied from the right: the conn... |
+| `content_digest_calc` | 6 ($0.006) | Computes and verifies the HTTP Digest Fields from RFC 9530 that HTTP message signatures, signed webhooks and agent-to-merchant calls rely... |
+| `content_disposition_tool` | 5 ($0.005) | Three jobs around downloaded or uploaded file names. header: parses a Content-Disposition value (inline, attachment, form-data), reads qu... |
+| `content_negotiate` | 5 ($0.005) | Parses an Accept, Accept-Language, Accept-Encoding or Accept-Charset request header into ranked preferences (q-values, parameters, invali... |
+| `file_magic_detect` | 5 ($0.005) | Tells an agent what a file really is before it opens, parses or stores it. Pass the first bytes (16 are enough for most formats; up to 51... |
+| `http_cache_freshness_calc` | 6 ($0.006) | Answers 'can I reuse this cached HTTP response, and for how long?' the way RFC 9111 does. Give the response headers (Cache-Control, Age, ... |
+| `http_range_calc` | 5 ($0.005) | Does the arithmetic behind partial downloads, resumable transfers and video seeking. Give the Range request header and the full size of t... |
+| `http_retry_decision` | 5 ($0.005) | Gives an agent a safe, explainable answer to 'should I call this API again?'. Provide the method and either the HTTP status received or t... |
+| `json_match_score` | 6 ($0.006) | The eval step for structured extraction: compare the JSON an LLM or API returned (actual) with the answer you expected and get a 0 to 1 s... |
+| `jwt_policy_check` | 6 ($0.006) | Answers 'would my policy accept this token?' for an agent or gateway that already holds a JWT or its claims. Give the compact token (or c... |
+| `llm_batch_jsonl_check` | 8 ($0.008) | Catches the mistakes that make a batch job fail or lose rows, before you upload, and reconciles the results after. Paste the request JSON... |
+| `llm_cost_calc` | 6 ($0.006) | Computes what LLM calls cost from the token counts in API usage objects and the per-million-token prices you supply (so it never goes sta... |
+| `llm_output_extract` | 5 ($0.005) | Turns messy model output into usable pieces so an agent pipeline does not depend on a model following format instructions exactly. It fin... |
+| `oauth_request_check` | 6 ($0.006) | Three small checks for agents and MCP clients that run OAuth flows. authorize_request (default): lint the parameters of an authorization ... |
+| `prompt_injection_scan` | 8 ($0.008) | Heuristic (pattern rules, no model call). A pre-flight check for content an agent is about to read: web pages, emails, documents, search ... |
+| `prompt_template_vars` | 5 ($0.005) | A safe, code-free templating step for LLM pipelines. Give a prompt template and, optionally, the variables. Without variables it lists ev... |
+| `quote_verify` | 6 ($0.006) | A hallucination guard for answers that cite documents. Give the source text (up to 20,000 characters) and up to 12 quotes the model claim... |
+| `security_headers_audit` | 6 ($0.006) | Paste the response headers of a page or API (curl -i output, a header block, or name/value pairs) and get a weighted score, a letter grad... |
+| `ssrf_url_check` | 6 ($0.006) | Before an agent fetches a URL that came from a user, a web page or a model, run it through this check. It parses the URL with the WHATWG ... |
+| `text_eval_metrics` | 6 ($0.006) | Scores model answers against references for regression tests, prompt A/B comparisons and eval harnesses. Give up to 10 pairs, each with a... |
+| `analog_scale_calc` | 5 ($0.005) | The arithmetic around analog instrumentation and microcontroller inputs. mode loop_4_20 scales a current signal to engineering units over... |
+| `batch_split_plan` | 5 ($0.005) | Plans how to cut a long list of work into API-sized batches. Give items (strings, or { id, tokens, bytes, text } objects: tokens and byte... |
+| `bitfield_codec` | 6 ($0.006) | Unpacks and builds the packed binary data that sensors, radios and register maps use. Describe the layout as fields [{ name, offset, bits... |
+| `ble_adv_parse` | 6 ($0.006) | Decodes the raw advertising or scan-response payload that a BLE scanner, gateway or sniffer log gives you. Give hex (spaces, colons and 0... |
+| `bm25_rank` | 6 ($0.006) | Lightweight lexical retrieval for agents that have a handful of candidate passages and no vector store. Give a query and up to 100 passag... |
+| `cayenne_lpp_codec` | 5 ($0.005) | Reads and builds Cayenne Low Power Payload, the compact channel-type-value format used by many LoRaWAN and IoT sensor nodes and by The Th... |
+| `changepoint_detect` | 7 ($0.007) | Answers 'when did this metric change?' for monitoring, A/B checks and sensor drift. Give values (8 to 2,000 numbers in time order, option... |
+| `circuit_breaker_sim` | 6 ($0.006) | Tune a circuit breaker (or explain why one tripped) from a recorded call history. Give results as a string such as 'SSSFFFFFSSSS' (S succ... |
+| `energy_usage_calc` | 8 ($0.008) | Turns meter data into usable numbers for energy dashboards, solar and EV monitoring and utility-bill checks. Give cumulative readings [{ ... |
+| `fx_cross_rate_calc` | 6 ($0.006) | Converts money and derives cross rates exactly (arbitrary-precision rational arithmetic, so no floating-point drift) from rates you suppl... |
+| `gps_track_summary` | 8 ($0.008) | Summarises a recorded track from a tracker, phone or vehicle: up to 1,500 fixes { lat, lon, t, alt? } in time order (t is epoch seconds o... |
+| `interval_tools` | 6 ($0.006) | Set algebra on ranges, for scheduling, availability, billing periods, rate-limit windows and log time spans. Give intervals as { start, e... |
+| `j1939_id_decode` | 5 ($0.005) | Makes sense of the 29-bit identifiers on a heavy-vehicle CAN bus (trucks, buses, engines, generators, agricultural and marine equipment).... |
+| `markdown_extract` | 6 ($0.006) | Turns a Markdown document (40,000 characters, 4,000 lines) into data an agent can act on without writing a parser. Returns the YAML-style... |
+| `modbus_rtu_codec` | 6 ($0.006) | Builds and checks Modbus RTU frames for agents talking to PLCs, meters, inverters and other serial or TCP-bridged devices. mode encode ta... |
+| `pid_tune_calc` | 8 ($0.008) | Gives starting gains for P, PI and PID controllers from the standard published tuning rules. method closed_loop_zn takes the ultimate gai... |
+| `postal_code_check` | 5 ($0.005) | Format validation for the address-form and checkout steps of agent workflows. Give country (ISO 3166-1 alpha-2) and postal_code and get v... |
+| `record_pseudonymize` | 8 ($0.008) | Strips direct identifiers from JSON records before they are sent to a model, a log or an analytics sink. Give up to 50 records and rules ... |
+| `rf_link_budget_calc` | 6 ($0.006) | Engineering arithmetic for planning or sanity-checking a radio link. Give frequency_mhz and tx_power_dbm, plus the antenna gains (dBi), c... |
+| `serial_framing_codec` | 5 ($0.005) | Handles the framing layer that sits between raw bytes and packets on serial links. protocol cobs is Consistent Overhead Byte Stuffing: en... |
+| `signal_filter` | 6 ($0.006) | Cleans a noisy series of readings (temperature, pressure, battery voltage, accelerometer axis, latency) so that downstream rules or model... |
+| `state_machine_check` | 6 ($0.006) | Sanity-checks a workflow or lifecycle definition before an agent relies on it (order status, ticket states, approval flows, agent task gr... |
+| `temperature_sensor_calc` | 6 ($0.006) | Converts raw sensor measurements to temperature the way firmware does, so an agent can check a reading, a calibration or a wiring assumpt... |
+| `vector_similarity` | 6 ($0.006) | Does the vector math for retrieval and clustering steps in an agent pipeline once you already have embeddings. Pass a query vector and up... |
