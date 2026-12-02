@@ -38,7 +38,7 @@ The server is listed on Glama: https://glama.ai/mcp/connectors/com.allaiforms/al
 
 Cline users: see [llms-install.md](llms-install.md).
 
-## Tools (66 live)
+## Tools (71 live)
 
 | Group | Credits per successful call |
 |---|---|
@@ -60,6 +60,11 @@ Cline users: see [llms-install.md](llms-install.md).
 | `document_compare`: redline two versions (text or .docx): every change with context, HTML redline and a Word file with real tracked changes | 10 ($0.01) |
 | `pdf_metadata`: read PDF properties (pages, sizes, fields, JavaScript, attachments) and set or strip metadata | 5 ($0.005) |
 | `email_validate`: up to 10 addresses per call: syntax, domain and MX, disposable, role and free-provider flags, typo suggestions (no SMTP probe) | 5 ($0.005) |
+| `einvoice_xml`: EU e-invoice XML from invoice JSON: Peppol BIS Billing 3.0 UBL, XRechnung 3.0 (UBL or CII) or EN 16931 CII for Factur-X / ZUGFeRD; checks 60+ EN 16931 / Peppol / XRechnung rules first and refuses with rule ids instead of returning a file a receiver would reject | 20 ($0.02) |
+| `einvoice_validate`: check a received or generated UBL / Peppol / XRechnung / CII invoice: rule ids with plain-English fixes, every total recalculated, key data as JSON (up to 3 MB, 300 lines) | 10 ($0.01) |
+| `swiss_qr_bill`: Swiss QR-bill payment part + receipt (PDF A4 or slip, SVG, PNG), QR-IBAN with QR reference or IBAN with RF reference, EN/DE/FR/IT | 20 ($0.02) |
+| `iban_validate`: up to 50 IBANs per call: check digits, country format, bank name and BIC from national bank directories, optional BIC check | 5 ($0.005) |
+| `vat_validate`: up to 10 EU VAT numbers per call against VIES with company name and address (format and check digit for GB, CH, NO); not charged if VIES cannot answer any | 5 ($0.005) |
 | `qr_code`: QR code SVG/PNG from text, URL, Wi-Fi, vCard, email, phone, SMS or geo; ECC L/M/Q/H | 5 ($0.005) |
 | `barcode`: Code 128, EAN-13, EAN-8, UPC-A SVG/PNG with check digits | 5 ($0.005) |
 | 11 calculators (`calculate_*`) | 10 ($0.01) |

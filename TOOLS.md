@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.13 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.14 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -72,3 +72,8 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.13 (Dec 
 | `pdf_metadata` | 5 ($0.005) | Reports a PDF's properties: PDF version, page count, page sizes (Letter, A4...), title, author, subject, keywords, creator, producer, cre... |
 | `document_compare` | 10 ($0.010) | Compares an original and a revised version of a contract, policy, resume or any text, word by word, and returns every change (insertions,... |
 | `email_validate` | 5 ($0.005) | Checks 1 to 10 email addresses before you send, sign someone up or import a list: RFC syntax, whether the domain exists and accepts mail ... |
+| `einvoice_xml` | 20 ($0.020) | Turns invoice or credit-note data (JSON) into a structured EN 16931 e-invoice for the EU mandates (Belgium 2026, Germany, France, Poland ... |
+| `einvoice_validate` | 10 ($0.010) | Reads a received or generated e-invoice XML (UBL 2.1 Invoice or CreditNote, including Peppol BIS 3.0 and XRechnung, or UN/CEFACT CII as e... |
+| `iban_validate` | 5 ($0.005) | Checks 1 to 50 IBANs before you pay a supplier, set up a direct debit or put an IBAN on an invoice: country format and length from the SW... |
+| `vat_validate` | 5 ($0.005) | Checks 1 to 10 VAT numbers before you zero-rate or reverse-charge an EU B2B sale, onboard a supplier or issue an e-invoice: format for al... |
+| `swiss_qr_bill` | 20 ($0.020) | Creates a Swiss QR-bill, the payment part every invoice to Switzerland or Liechtenstein carries: the 'Swiss QR Code' (SPC 0200 payload, e... |
