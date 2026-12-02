@@ -76,7 +76,7 @@ console.log(await paid.callTool("amount_to_words", { amount: "1234.56", currency
 
 Runnable copies: [`examples/x402-rest.mjs`](examples/x402-rest.mjs), [`examples/x402-mcp.mjs`](examples/x402-mcp.mjs).
 
-## Tools (302 live)
+## Tools (352 live)
 
 | Group | Credits per successful call |
 |---|---|
@@ -180,6 +180,7 @@ Full list: [TOOLS.md](TOOLS.md).
 | ALL AI Forms business tools (food): `menu_price_calc`, `prime_cost_calc`, `recipe_cost_calc`, `recipe_scale_convert` | 6 / 6 / 8 / 6 |
 | ALL AI Forms business tools (accounting): `prepaid_amortization_schedule` | 7 |
 | ALL AI Forms business tools (support): `queue_staffing_calc`, `sla_deadline_calc`, `support_metrics_calc` | 7 / 8 / 6 |
+| Developer and data tools (Grok batches 3 and 4) (developer): `ab_test_calc`, `astro_calc`, `checksum_calc`, `conventional_commits`, `cron_build`, `css_tools`, `csv_join`, `csv_stats`, `data_aggregate`, `dns_policy_parse`, `dockerfile_lint`, `email_header_parse`, `expression_eval`, `fraction_calc`, `hex_dump`, `html_extract`, `http_request_convert`, `i18n_convert`, `ics_convert`, `id_inspect`, `ini_json_convert`, `json_merge`, `json_repair`, `markdown_toc`, `matrix_calc`, `meeting_planner`, `number_theory`, `openapi_summarize`, `patch_apply`, `pem_inspect`, `robots_txt_check`, `rrule_expand`, `seo_meta_tags`, `sitemap_tools`, `sql_ddl_parse`, `ssh_key_fingerprint`, `stack_trace_parse`, `stats_describe`, `string_similarity`, `subtitle_convert`, `table_format`, `text_chunk`, `text_cipher`, `text_extract`, `text_merge3`, `text_normalize`, `text_redact`, `trend_forecast`, `unicode_inspect`, `utm_tools` | 10 / 10 / 5 / 10 / 5 / 10 / 10 / 10 / 10 / 5 / 10 / 10 / 10 / 5 / 5 / 10 / 10 / 10 / 10 / 5 / 5 / 5 / 10 / 5 / 5 / 10 / 5 / 10 / 5 / 10 / 5 / 10 / 5 / 5 / 10 / 5 / 5 / 5 / 5 / 5 / 5 / 5 / 5 / 5 / 10 / 5 / 10 / 5 / 5 / 5 |
 
 Your API key is shown after checkout and emailed to the checkout address. Buying another pack and calling `POST /v1/keys/topup` adds credits to the same key. Check your balance and usage with `GET /v1/keys/me` and `GET /v1/usage`, or the `get_credit_balance` tool. Lost key: https://allai-api.allaihq.workers.dev/keys/recover
 

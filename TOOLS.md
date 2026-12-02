@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.25.1 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.27 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -308,3 +308,53 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.25.1 (De
 | `term_dates_calc` | 6 ($0.006) | Contract term and notice-date calculator (arithmetic, not legal advice). Enter a start date, the term in years, months and/or days, an op... |
 | `ticket_pricing_scenarios` | 7 ($0.007) | Event ticket revenue and break-even planner. Enter capacity, ticket tiers (price and share of capacity), fees (percentage and per-ticket,... |
 | `weighted_grade_calc` | 6 ($0.006) | Weighted course-grade calculator. Enter grade categories with weights (homework 20%, exams 50% and so on) and their scores as earned/poss... |
+| `ab_test_calc` | 10 ($0.01) | Statistics for experiments, done right. proportions: give 2 to 4 variants with visitors and conversions (first is the control) and get ea... |
+| `astro_calc` | 10 ($0.01) | Astronomy for planning shoots, solar installs, events, fishing, gardening or app features. For a latitude, longitude and calendar date, r... |
+| `checksum_calc` | 5 ($0.005) | Computes the non-cryptographic checksums and hashes used in protocols, file formats and hash tables, from text (UTF-8), hex bytes or base... |
+| `conventional_commits` | 10 ($0.01) | Feed in commit messages (an array, or raw git log text split on a separator line) and get each one parsed against the Conventional Commit... |
+| `cron_build` | 5 ($0.005) | Turn a schedule phrase such as 'every weekday at 9:30', 'every 15 minutes', 'monthly on the 1st at 03:00', 'every monday and friday at 5p... |
+| `css_tools` | 10 ($0.01) | Four operations on CSS text up to 9,000 characters. minify: remove comments (keeping /*! license */ comments), collapse whitespace, short... |
+| `csv_join` | 10 ($0.01) | Joins two CSV files on one or more key columns using a hash join, like SQL or a spreadsheet VLOOKUP that does not stop at the first match... |
+| `csv_stats` | 10 ($0.01) | Profiles a CSV so you can see what is in it before you use it. Handles quotes, embedded newlines, BOM, CRLF and a chosen or auto-detected... |
+| `data_aggregate` | 10 ($0.01) | A small analytics engine for JSON rows (array of objects, up to 170 rows and 40 fields). Filter with simple conditions (eq, ne, gt, gte,... |
+| `dns_policy_parse` | 5 ($0.005) | Paste the TXT record text you already fetched and get a structured analysis. SPF: every mechanism and qualifier, includes and redirects,... |
+| `dockerfile_lint` | 10 ($0.01) | Static review of a Dockerfile in the style of hadolint, without running anything. Parses instructions with line continuations, heredocs a... |
+| `email_header_parse` | 10 ($0.01) | Paste the raw headers of an email (Show original / View source) and get a readable analysis. Unfolds headers and decodes RFC 2047 encoded... |
+| `expression_eval` | 10 ($0.01) | Evaluate math without eval(). Supports + - * / % ^ (and **), unary minus, parentheses, implicit multiplication (2pi, 3(4+5), 2x), factori... |
+| `fraction_calc` | 5 ($0.005) | Exact rational arithmetic with BigInt. Operations: eval (an expression with + - * / ^ and parentheses over fractions, mixed numbers like... |
+| `hex_dump` | 5 ($0.005) | Inspect or rebuild binary data without leaving the browser. dump: give text (UTF-8), a hex string or base64 and get a classic hex dump (o... |
+| `html_extract` | 10 ($0.01) | Turns an HTML document you already have into structured data, without a browser or network. Pick what you need: meta (title, description,... |
+| `http_request_convert` | 10 ($0.01) | Paste a curl command (including the multi-line, browser DevTools 'Copy as cURL' style with -H, -d, --data-raw, --data-urlencode, -F, -u,... |
+| `i18n_convert` | 10 ($0.01) | Converts localization files between formats and audits translations. convert: JSON (nested or flat), Java .properties, gettext PO (msgid... |
+| `ics_convert` | 10 ($0.01) | Work with calendar files without a calendar app. parse: read .ics text (unfolds long lines, unescapes text, understands DTSTART/DTEND wit... |
+| `id_inspect` | 5 ($0.005) | Paste an identifier and learn what it is and what it reveals. Detects and decodes UUIDs (version 1 through 8, variant, nil and max; embed... |
+| `ini_json_convert` | 5 ($0.005) | Converts INI files, Java .properties files and dotenv-style files to JSON and JSON back to INI or .properties. Handles [sections] and dot... |
+| `json_merge` | 5 ($0.005) | Combines JSON documents the way config systems do. deep: merge 2 to 10 objects left to right (later wins) with an array strategy (replace... |
+| `json_repair` | 10 ($0.01) | Turns almost-JSON into valid JSON and tells you exactly what it fixed. Handles single or smart quotes, unquoted keys and barewords, trail... |
+| `markdown_toc` | 5 ($0.005) | Builds a table of contents from Markdown headings (ATX # style and Setext underlines), ignoring headings inside fenced code blocks, HTML... |
+| `matrix_calc` | 5 ($0.005) | Linear algebra for small and medium matrices. Operations: determinant, inverse, rank, rref (reduced row echelon form), solve (A x = b, re... |
+| `meeting_planner` | 10 ($0.01) | Find the best time for a meeting across people in different IANA time zones. Give each participant's zone and working hours (default 09:0... |
+| `number_theory` | 5 ($0.005) | Exact integer math using BigInt, for puzzles, cryptography teaching, hashing parameters and interview prep. Operations: is_prime (determi... |
+| `openapi_summarize` | 10 ($0.01) | Paste an OpenAPI 3.x or Swagger 2.0 document as JSON (convert YAML first with yaml_json_convert) and get a compact digest: title, version... |
+| `patch_apply` | 5 ($0.005) | Takes original text and a unified diff (the output of diff -u or git diff for one file) and returns the patched text. Each hunk is locate... |
+| `pem_inspect` | 10 ($0.01) | Paste one or more PEM blocks (a certificate, a full chain bundle, a CSR, or a public key) and get a decoded summary using a built-in ASN.... |
+| `robots_txt_check` | 5 ($0.005) | Parses a robots.txt file and answers the question crawlers answer: is this URL allowed for this user agent? Implements the Google/RFC 930... |
+| `rrule_expand` | 10 ($0.01) | Expand an iCalendar RFC 5545 recurrence rule into concrete occurrences. Supports FREQ (YEARLY, MONTHLY, WEEKLY, DAILY, HOURLY, MINUTELY),... |
+| `seo_meta_tags` | 5 ($0.005) | Give a page's title, description, URL and image and get a ready-to-paste <head> block: title, meta description, canonical, robots, viewpo... |
+| `sitemap_tools` | 5 ($0.005) | Two jobs. parse: read a sitemap.xml (urlset) or sitemap index and return every URL with lastmod, changefreq, priority, images and alterna... |
+| `sql_ddl_parse` | 10 ($0.01) | Paste CREATE TABLE / CREATE INDEX / ALTER TABLE ... ADD CONSTRAINT statements (a pg_dump --schema-only or mysqldump --no-data file works)... |
+| `ssh_key_fingerprint` | 5 ($0.005) | Paste one or many OpenSSH public key lines (the contents of id_ed25519.pub, authorized_keys or a GitHub .keys file) and get, for each: ke... |
+| `stack_trace_parse` | 5 ($0.005) | Parses a pasted stack trace or crash log into structured data. Auto-detects the language (V8/Node/Chrome, Firefox/Safari, Python, Java/Ko... |
+| `stats_describe` | 5 ($0.005) | Give a list of up to 1,000 numbers and get a complete descriptive summary: count, sum, min, max, range, mean, median, mode(s), geometric... |
+| `string_similarity` | 5 ($0.005) | Measures how alike two strings are with six standard metrics: Levenshtein edit distance, Damerau-Levenshtein (adjacent swaps count as one... |
+| `subtitle_convert` | 5 ($0.005) | Converts subtitle files between SubRip (SRT), WebVTT and YouTube SBV, and extracts a plain-text transcript. Parses cues (index, start, en... |
+| `table_format` | 5 ($0.005) | Turns rows of data (arrays or objects, up to 200 rows and 50 columns (at most 1,500 cells)) into a clean text table: GitHub Markdown (wit... |
+| `text_chunk` | 5 ($0.005) | Splits long text into chunks ready for embedding, retrieval or prompt windows. Size is measured in characters, words or estimated tokens... |
+| `text_cipher` | 5 ($0.005) | Encodes and decodes with classic ciphers for puzzles, CTFs, teaching and obfuscation: Caesar (any shift), ROT13, ROT47, Atbash, Vigenere... |
+| `text_extract` | 5 ($0.005) | Pulls structured entities out of up to 15,000 characters of free text: email addresses, URLs (with scheme, host, path, query), domains, I... |
+| `text_merge3` | 10 ($0.01) | Merges two versions of a text that both started from the same base, the way git merge does for a single file. Line-based Myers diff of ba... |
+| `text_normalize` | 5 ($0.005) | Runs an ordered pipeline of cleanup steps over up to 20,000 characters and reports what each step changed. Steps: nfc, nfkc, strip_accent... |
+| `text_redact` | 10 ($0.01) | Finds and masks personal data and secrets in up to 25,000 characters of text before it goes to a log, a ticket, a prompt or a vendor. Det... |
+| `trend_forecast` | 5 ($0.005) | Forecast the next few values of a numeric series (sales per month, daily signups, weekly traffic) with classic, explainable methods: naiv... |
+| `unicode_inspect` | 5 ($0.005) | Shows exactly what is inside a string: every code point (up to 300 listed) with U+ hex, general category, script, UTF-8 bytes and UTF-16... |
+| `utm_tools` | 5 ($0.005) | Three modes for campaign links. build: add UTM parameters (source, medium, campaign, term, content, id) to a URL, normalized to lowercase... |
