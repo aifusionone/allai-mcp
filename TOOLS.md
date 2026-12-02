@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.28 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.31 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -408,3 +408,96 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.28 (Dec 
 | `tsconfig_explain` | 5 ($0.005) | Paste a tsconfig.json (comments and trailing commas are fine) and get each compilerOption explained in one line and grouped (language, mo... |
 | `unified_diff_stat` | 5 ($0.005) | Reads a unified diff (git diff, git show, diff -u or a pull-request .diff) and summarizes it. Returns files changed, insertions, deletion... |
 | `yaml_lint` | 5 ($0.005) | Lints YAML text you already have (Kubernetes, GitHub Actions, docker-compose, OpenAPI, Ansible, CI configs) for the mistakes that cause s... |
+| `a2a_agent_card_validate` | 10 ($0.01) | Checks an A2A Agent Card (the JSON served at /.well-known/agent-card.json) against the A2A protocol: required fields (protocolVersion, na... |
+| `agent_budget_guard` | 5 ($0.005) | A spend guard for autonomous agents: give a budget (USD or credits), what is already spent, and the planned calls or purchases (each with... |
+| `agent_spend_report` | 5 ($0.005) | Turns a list of paid calls (entries with timestamp, tool, credits or USD, and success) or CSV into a spend report: totals in credits and ... |
+| `benford_check` | 5 ($0.005) | Tests whether the leading digits of a set of amounts (invoices, expenses, payments, transaction values) follow Benford's law, a standard ... |
+| `caip_id_parse` | 5 ($0.005) | Parses chain-agnostic identifiers used by x402, wallets and agent payment protocols: CAIP-2 chain ids (eip155:8453, solana:5eykt4UsFv8P8N... |
+| `data_rules_validate` | 10 ($0.01) | Checks records (JSON objects or CSV) against rules you declare, without code: required fields, types and formats (number, integer, boolea... |
+| `eip3009_typed_data_build` | 10 ($0.01) | Builds the exact EIP-3009 TransferWithAuthorization typed data (types, domain, message) for an x402 'exact' payment on an EVM network, re... |
+| `evm_address_checksum` | 5 ($0.005) | Checks up to 50 Ethereum-style (EVM) addresses: format, EIP-55 mixed-case checksum (catches typos before a payment), the checksummed form... |
+| `json_schema_codegen` | 10 ($0.01) | Writes source code for the types a JSON Schema describes, so an agent or developer can use a tool's input or output safely: TypeScript in... |
+| `json_schema_convert` | 10 ($0.01) | Rewrites a schema for another dialect and lists every change: definitions <-> $defs (with $ref paths rewritten), tuple items arrays <-> p... |
+| `json_schema_diff` | 10 ($0.01) | Compares an old and a new JSON Schema and classifies every change as breaking or not for the side you care about: 'input' (callers send d... |
+| `json_schema_sample` | 5 ($0.005) | Creates example instances that validate against a JSON Schema, for testing tool calls, mocking API responses or showing agents a correct ... |
+| `jsonrpc_message_validate` | 5 ($0.005) | Checks JSON-RPC 2.0 messages as used by MCP and A2A: jsonrpc "2.0", id rules (string or integer; not null in MCP; none on notifications),... |
+| `llm_tool_schema_convert` | 10 ($0.01) | Converts one or many function/tool definitions between MCP (name, description, inputSchema), OpenAI Chat Completions (type function with ... |
+| `llms_txt_validate` | 5 ($0.005) | Checks an llms.txt file against the llmstxt.org proposal: exactly one H1 title as the first content, an optional blockquote summary, free... |
+| `mcp_config_generate` | 5 ($0.005) | Writes copy-paste MCP configuration for a remote (streamable HTTP) or local (stdio) MCP server for the common clients: Claude Desktop (vi... |
+| `mcp_server_json_validate` | 10 ($0.01) | Checks a server.json for the official MCP Registry: reverse-DNS name with one slash (io.github.user/server or com.example/server), descri... |
+| `mcp_to_openapi` | 10 ($0.01) | Builds an OpenAPI 3.1 document from MCP tools (or a tools/list response) so MCP servers can be listed in REST catalogs, API gateways and ... |
+| `mcp_tool_schema_lint` | 10 ($0.01) | Checks MCP tool definitions, or a whole tools/list response, the way MCP clients and model providers will see them: tool name rules (and ... |
+| `openapi_lint` | 10 ($0.01) | Checks an OpenAPI 3.0 / 3.1 document (JSON) for the problems that break code generators, API gateways and OpenAPI-to-agent-tool converter... |
+| `openapi_to_mcp_tools` | 15 ($0.015) | Turns every operation of an OpenAPI 3.0 or 3.1 document (JSON) into an MCP tool definition: a valid, unique tool name from the operationI... |
+| `referential_integrity_check` | 5 ($0.005) | Checks that rows in a child table point at rows that exist in a parent table (orders -> customers, line items -> invoices, events -> devi... |
+| `schema_drift_detect` | 10 ($0.01) | Compares a baseline batch with a new batch of the same data (JSON records or CSV) and reports what changed before it breaks a pipeline or... |
+| `timeseries_gap_check` | 5 ($0.005) | Checks a series of timestamps (ISO dates or unix seconds / milliseconds, or one column of records or CSV) for the problems that break das... |
+| `token_amount_convert` | 5 ($0.005) | Exact (BigInt, no floating point) conversion of a payment amount between human decimal token amounts, atomic integer units (USDC has 6 de... |
+| `tool_args_check` | 5 ($0.005) | Validates arguments against the exact input schema of one of this API's tools and repairs common agent mistakes before a paid call: lists... |
+| `tool_price_compare` | 5 ($0.005) | Searches this API's own tool catalog by task keywords and lists matching tools with their price per successful call (credits and USD), ra... |
+| `webhook_signature_verify` | 10 ($0.01) | Checks that a webhook really came from the sender before an agent acts on it (payment succeeded, order paid, repo pushed). Recomputes the... |
+| `world_workflow_run` | 5 ($0.005) + each successful step's credits | Runs up to 5 of this API's own pure tools as one workflow, so an agent makes one call instead of five: either give an objective with step... |
+| `x402_payment_inspect` | 10 ($0.01) | Decodes an x402 payment payload (base64 PAYMENT-SIGNATURE for v2 or X-PAYMENT for v1, exact scheme on EVM) and checks it against the sell... |
+| `x402_receipt_check` | 5 ($0.005) | Decodes the PAYMENT-RESPONSE (v2) or X-PAYMENT-RESPONSE (v1) header a seller returns after an x402 payment settles, and checks it: succes... |
+| `x402_requirements_build` | 10 ($0.01) | For sellers: turns a price and a payout address into a correct x402 402 response. Converts a USD price to exact USDC atomic units (6 deci... |
+| `x402_requirements_parse` | 10 ($0.01) | Decodes an x402 payment challenge (the JSON body of an HTTP 402 response, or the base64 PAYMENT-REQUIRED header; x402 v1 and v2) and norm... |
+| `approval_route_calc` | 6 ($0.006) | Spend-approval router. Define your approval rules (an optional category, an upper amount limit or none, and the approver roles) and a req... |
+| `bradford_factor_calc` | 5 ($0.005) | Bradford Factor calculator for absence patterns: the score is spells squared times total days (S x S x D). Enter absence periods (start a... |
+| `bundle_pricing_calc` | 6 ($0.006) | Bundle pricing calculator. List the items in a bundle (price, optional unit cost, quantity) and either a bundle discount percentage or a ... |
+| `checklist_status_report` | 6 ($0.006) | Status report for a generic labeled checklist (project launch, onboarding, audit preparation, vendor setup, event prep). Enter items with... |
+| `compa_ratio_calc` | 6 ($0.006) | Compa-ratio and range-penetration calculator. For each person enter the salary and the pay-range minimum, maximum and optional midpoint (... |
+| `coverage_gap_calc` | 8 ($0.008) | Staffing coverage gap finder for one day pattern. Enter the number of people you need in each of the 24 hours and your shifts (start, end... |
+| `credit_note_calc` | 7 ($0.007) | Credit-note calculator. Enter the original invoice lines (quantity, unit price, tax rate you supply) and choose how to credit: the full i... |
+| `csv_formula_safe_export` | 7 ($0.007) | Safe CSV writer for spreadsheets. Give rows (objects or arrays), optional column order and delimiter, and get a CSV string where every ce... |
+| `discount_stack_calc` | 7 ($0.007) | Cart discount stacking calculator. Enter cart lines (SKU, quantity, unit price) and an ordered list of discounts: percent off, fixed amou... |
+| `document_review_schedule` | 5 ($0.005) | Document and policy review scheduler. Enter documents (name, owner, last-reviewed date, review cycle in months) and an as-of date. Return... |
+| `dunning_schedule_calc` | 6 ($0.006) | Payment-reminder (dunning) calendar. Give an invoice due date and the reminder stages you want (name and days before or after the due dat... |
+| `email_signature_generate` | 7 ($0.007) | Email signature builder. Give a name, title, company, phone, email, website, optional address, up to five social links and an optional lo... |
+| `form_submission_validate` | 9 ($0.009) | Validate one form submission against a field list. Define up to 40 fields (name, type, label, required, min and max, length limits, allow... |
+| `fte_conversion_calc` | 5 ($0.005) | Full-time-equivalent (FTE) converter. Enter each person's weekly hours (or a plain list of hours) and the weekly hours that count as full... |
+| `headcount_plan_calc` | 8 ($0.008) | Headcount planning model. Enter current headcount, a target to reach in N months (up to 36), expected annual attrition and an optional ti... |
+| `invoice_fields_checklist` | 6 ($0.006) | Generic invoice completeness checklist. Paste the fields of an invoice (number, dates, seller and buyer, tax IDs, currency, lines, subtot... |
+| `marketplace_profit_calc` | 7 ($0.007) | Per-unit profit calculator for marketplace and online sellers. Enter price, item cost, shipping charged and shipping paid, packaging, ref... |
+| `meeting_minutes_format` | 6 ($0.006) | Meeting minutes formatter. Give a title, date, attendees, agenda items, decisions, action items (owner, task, due date) and free-text not... |
+| `merit_budget_calc` | 8 ($0.008) | Merit-increase budget calculator. Enter employees (an ID, current salary and a rating label), your rating-to-percentage matrix and, optio... |
+| `oee_calc` | 6 ($0.006) | Overall Equipment Effectiveness (OEE) calculator for one or more machines or lines. Enter planned production time, downtime, ideal cycle ... |
+| `product_feed_validate` | 8 ($0.008) | Product-feed row validator for shopping and marketplace feeds. Enter up to 30 products (id, title, description, link, image link, price, ... |
+| `product_variant_matrix` | 6 ($0.006) | E-commerce variant generator. Give a product code, up to three options (for example Size and Color, up to 10 values each), a base price, ... |
+| `rating_summary_calc` | 6 ($0.006) | Review and rating summary. Enter the count of ratings at each level (for example 1 to 5 stars) for one product, or for up to 30 products.... |
+| `record_disposal_dates_calc` | 6 ($0.006) | Records disposal-date calculator for an internal retention schedule. You supply the retention periods (per category, in months or years, ... |
+| `retainage_calc` | 8 ($0.008) | Progress-billing and retainage calculator for a schedule of values (the kind used on construction and long-running service contracts). Fo... |
+| `return_analysis_calc` | 6 ($0.006) | Return-rate analysis for online stores. Enter units sold and returned per SKU (with price and unit cost if you want money figures), optio... |
+| `scorecard_rank_calc` | 7 ($0.007) | Structured interview scorecard aggregator. Define criteria with weights and scale maximums, then enter each candidate's scores per criter... |
+| `three_way_match_calc` | 9 ($0.009) | Accounts-payable three-way match. Enter purchase-order lines, goods-received lines and invoice lines (keyed by SKU or item code) with opt... |
+| `training_expiry_report` | 6 ($0.006) | Training currency tracker. Enter people, courses (with a validity period in months, or none) and completion records, plus an as-of date a... |
+| `turnover_rate_calc` | 6 ($0.006) | Employee turnover and retention rates. Enter start and end headcount, separations (total or split voluntary and involuntary), the period ... |
+| `utilization_rate_calc` | 5 ($0.005) | Utilization calculator for consultants, agencies and service teams. Enter billable hours, optional non-billable hours, available hours an... |
+| `vcard_generate` | 6 ($0.006) | vCard (.vcf) generator. Give up to 10 contacts with name, organization, title, phones, emails, URLs, address and note, and choose version... |
+| `vendor_risk_score_calc` | 7 ($0.007) | Generic vendor questionnaire scorer. Enter questions (category, weight, optional critical flag) with answers yes, partial, no or na, and ... |
+| `battery_life_calc` | 5 ($0.005) | Sizing a battery for a sensor, tracker or beacon comes down to averaging a repeating current profile. Give the cell capacity in mAh and t... |
+| `cart_validate` | 5 ($0.005) | Validates a shopping cart or order draft before an agent pays or submits it. Each item needs a sku (or id) and a whole-number quantity, p... |
+| `cloudevents_validate` | 5 ($0.005) | Validates an event against the CloudEvents 1.0 specification, the envelope used by Knative, Azure Event Grid, Google Eventarc, AWS EventB... |
+| `counter_rate_calc` | 5 ($0.005) | Cumulative counters (network interface octets, request totals, energy meter pulses, SNMP and Prometheus-style counters) only mean somethi... |
+| `device_id_validate` | 5 ($0.005) | Validates the identifiers an IoT or fleet agent handles when registering devices and SIM cards, and decodes their parts. IMEI (15 digits,... |
+| `event_stream_reconcile` | 10 ($0.01) | Webhooks and queues deliver at least once and in any order. Given up to 500 received events this tool tells an agent what actually happen... |
+| `idempotency_key` | 5 ($0.005) | Helps agents retry POST requests safely. mode build (default) derives an Idempotency-Key from a request ({ method, path or url, body, sco... |
+| `invoice_reconcile` | 5 ($0.005) | Checks a vendor invoice or order confirmation that an agent is about to approve. Give the lines (quantity, unit_price, optional tax_rate_... |
+| `json_canonicalize` | 5 ($0.005) | Rewrites JSON into its canonical form so that the same data always gives the same bytes: object keys sorted by UTF-16 code unit, no white... |
+| `json_log_scrub` | 5 ($0.005) | A safety net an agent can run before it writes a log line, files a ticket, pastes an API response into a prompt or sends diagnostics to a... |
+| `json_schema_lint` | 5 ($0.005) | Static analysis of a JSON Schema document, as opposed to validating data against one. Finds the mistakes that silently make a schema usel... |
+| `llm_schema_compat` | 10 ($0.01) | Agent builders discover too late that a tool schema that works in one model API is rejected by another. This tool checks one JSON Schema ... |
+| `lora_airtime_calc` | 5 ($0.005) | Computes LoRa time-on-air with the Semtech AN1200.13 formula from payload bytes, spreading factor 6-12 (or all at once to compare), bandw... |
+| `mqtt_topic_match` | 5 ($0.005) | Gets MQTT wildcard rules right when an agent configures IoT brokers, bridges, ACLs or rules engines. Give one or more subscription filter... |
+| `openapi_request_build` | 5 ($0.005) | The runtime half of agent-to-API plumbing. Give an OpenAPI 3.x document (JSON), an operation (operationId, or 'GET /pets/{petId}') and th... |
+| `pagination_helper` | 5 ($0.005) | Four small jobs that every agent that walks a paginated API needs. mode parse_link reads an RFC 8288 Link header into rel=next/prev/first... |
+| `rate_limit_headers` | 5 ($0.005) | Reads the rate-limit headers from an API response and tells an agent what to do next. It understands Retry-After (seconds or HTTP date), ... |
+| `rate_limit_sim` | 5 ($0.005) | Answers 'what happens if my agent sends requests like this to an API limited like that?'. Choose the algorithm (token_bucket with optiona... |
+| `receipt_parse` | 5 ($0.005) | Turns the plain text of a receipt (OCR output, a pasted email, a POS printout) into structured data. It finds the merchant name, the date... |
+| `record_map` | 5 ($0.005) | A declarative cleanup step for rows an agent is moving between systems. Give up to 60 records and an ordered list (up to 40) of operation... |
+| `records_diff` | 5 ($0.005) | Answers 'what changed between yesterday's export and today's?' for lists of records, the core of sync, reconciliation and audit steps in ... |
+| `refund_calc` | 5 ($0.005) | Computes what to refund when a customer returns part of an order. Give the order lines (id, quantity, unit price), the order-level discou... |
+| `sensor_calibrate` | 5 ($0.005) | Turns a handful of reference measurements into a calibration an agent or firmware can apply. Mode fit takes 2 to 200 { raw, reference } p... |
+| `spend_policy_check` | 5 ($0.005) | A deterministic spending-policy check for an AI agent that is about to pay for something. Give the proposed request (amount, optional cur... |
+| `timeseries_resample` | 5 ($0.005) | Prepares sensor, metrics and telemetry data for charts, summaries or LLM context. Give up to 4,000 points as { t, v } objects or [t, v] p... |
+| `token_budget_estimate` | 5 ($0.005) | Gives an agent a fast, dependency-free answer to 'will this fit?'. Estimates tokens for plain text (up to 60,000 characters), a chat mess... |
+| `uri_template` | 5 ($0.005) | Expands RFC 6570 URI templates, the {...} syntax used by HAL and JSON:API links, GitHub and Atlassian REST APIs and many OpenAPI-adjacent... |
