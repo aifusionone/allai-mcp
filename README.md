@@ -9,7 +9,7 @@ Remote MCP server and REST API from ALL AI Forms (All AI LLC): finished business
 - Pricing: https://allai-api.allaihq.workers.dev/v1/pricing
 - Status: https://allai-api.allaihq.workers.dev/status
 - Terms: https://allai-api.allaihq.workers.dev/terms , Privacy: https://allai-api.allaihq.workers.dev/privacy
-- Registry name: `com.allaiforms/allai-api` ([server.json](server.json))
+- Official MCP Registry: `com.allaiforms/allai-api` ([server.json](server.json))
 - Contact: ops@allaiforms.com
 
 This repository holds client configuration and documentation only. The server is hosted; there is nothing to install.
@@ -37,7 +37,7 @@ More client examples: [examples/](examples/). The key is optional: catalog and w
 |---|---|
 | 20 finished document tools (`generate_*`): safety plans, permits, inspections, incident and near-miss reports, onboarding, LLC and contractor organizers, business plan, expense report and more | 250 ($0.25) |
 | `invoice_quote_pdf`: invoice or quote PDF/DOCX from line items, tax, discount and branding; math checked server-side | 20 ($0.02) |
-| `fill_template`: your Markdown, text, HTML or DOCX template with `{{placeholders}}` + JSON data, returned as PDF or DOCX | 20 ($0.02) |
+| `fill_template`: your Markdown, text, HTML or Word .docx template with `{{placeholders}}` + JSON data, returned as PDF or DOCX (PDF files are not accepted as templates) | 20 ($0.02) |
 | 11 calculators (`calculate_*`) | 10 ($0.01) |
 | Data lookups: `offer_match` 10, `catalog_query` 5, `get_offer` 2 | 2-10 |
 | Catalog, workflow and account tools | free |

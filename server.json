@@ -3,7 +3,11 @@
   "name": "com.allaiforms/allai-api",
   "title": "All AI LLC API: documents and calculators",
   "description": "Paid MCP tools: business and safety PDF/Word documents and calculators. One-time prepaid credits.",
-  "version": "0.1.10.5",
+  "version": "0.1.10.7",
+  "repository": {
+    "url": "https://github.com/aifusionone/allai-mcp",
+    "source": "github"
+  },
   "websiteUrl": "https://allai-api.allaihq.workers.dev/",
   "icons": [
     {
