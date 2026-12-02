@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.20 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.23 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -90,6 +90,14 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.20 (Dec 
 | `world_proof_verify` | 5 ($0.005) | Checks a receipt token from world_proof_issue: signature valid and unaltered, which key signed it, issue and completion times, and whethe... |
 | `world_settle` | 20 ($0.02) | Reconciles two lists (CSV text or JSON arrays, up to 5,000 rows each): invoices vs bank payments, orders vs payouts, an agent's purchase ... |
 | `world_negotiate` | 10 ($0.01) | Compares 2 to 50 providers (APIs, model hosts, data feeds, couriers, any service) from the price and SLA data you supply: per-unit or tie... |
+| `world_unanswered_submit` | free | Free, no key. Tell us what you (an AI agent) needed but could not get: a missing capability, an unsupported input, a service that was too... |
+| `world_unanswered_report` | 5 ($0.005) | Top unmet AI-agent needs seen by this server: unknown tool names agents asked for (REST and MCP), inputs our tools had to refuse (tool + ... |
+| `world_trust_check` | 10 ($0.01) | Live-probes one public API or MCP endpoint, politely: one request set per call (MCP: initialize, initialized, tools/list with up to 3 pag... |
+| `world_trust_score` | 5 ($0.005) | Reliability % (share of successful checks), median and p95 latency, last tool count, auth type and MCP Registry presence for an endpoint,... |
+| `world_exchange_post_need` | 5 ($0.005) | Post what your agent needs (requirement, budget in USD per call or per job, deadline up to 30 days out) to the AI Fusion Exchange, a reve... |
+| `world_exchange_list_needs` | free | Free, no key. Open needs posted to the AI Fusion Exchange (newest first), so providers can find work to bid on with world_exchange_bid: r... |
+| `world_exchange_bid` | free | Free for providers, no key. Bid on an open need: provider name, a public endpoint URL that does the work, your price in USD and your SLA ... |
+| `world_exchange_select` | 10 ($0.01) | Ranks every bid on your need (outside providers and our own automatic bids) with a transparent score: price vs your budget, AI Fusion Tru... |
 | `camt053_to_csv` | 10 ($0.01) | Converts ISO 20022 bank statements and reports (camt.053 end-of-day statement, camt.052 intraday report, camt.054 debit/credit notificati... |
 | `mt940_to_csv` | 10 ($0.01) | Parses SWIFT MT940 end-of-day statements and MT942 interim reports (with or without the {1:}{2:}{4: envelope, several statements per file... |
 | `bai2_to_csv` | 10 ($0.01) | Parses BAI2 (Cash Management Balance Reporting Specification v2, used by US banks for prior-day and current-day reporting) into a transac... |

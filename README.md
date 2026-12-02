@@ -42,7 +42,7 @@ Cline users: see [llms-install.md](llms-install.md).
 
 No key needed for REST: call a paid tool without a key and, when the free trial is used up, the `402` response asks for that tool's listed price in USDC on Base (x402 v2, `PAYMENT-REQUIRED` header; facilitator: PayAI). Sign it with any x402 client and retry with `PAYMENT-SIGNATURE`. The payment is settled only after a successful, non-empty result and is final once a result is delivered; failed calls are never settled ([terms](https://allai-api.allaihq.workers.dev/terms)). Credit keys work as before, and MCP tools use credit keys.
 
-## Tools (180 live)
+## Tools (188 live)
 
 | Group | Credits per successful call |
 |---|---|
@@ -81,6 +81,9 @@ No key needed for REST: call a paid tool without a key and, when the free trial 
 | `world_proof_issue` / `world_proof_verify`: WORLD PROOF, HMAC-SHA256 signed, timestamped completion receipts (input and output SHA-256, tool, task, agent and job ids), and verification that a receipt is unaltered and matches a given input/output | 10 / 5 |
 | `world_settle`: WORLD SETTLE, reconcile transactions against payments or invoices (CSV or JSON, up to 5,000 rows a side): matched, split payments, amount mismatches, unmatched, possible duplicates | 20 ($0.02) |
 | `world_negotiate`: WORLD NEGOTIATE, rank 2-50 providers from your price and SLA data by total cost (tiers, free units, commitments, downtime cost) under latency, uptime, feature, region and budget limits, with the price each rival needs to beat the leader | 10 ($0.01) |
+| `world_unanswered_submit` / `world_unanswered_report`: WORLD UNANSWERED, tell us what you could not do (free, anonymized), or get the top unmet agent needs by count and trend; free public feed at `/v1/world/unanswered` | free / 5 |
+| `world_trust_check` / `world_trust_score`: AI Fusion Trust, live-check a public API or MCP endpoint (reachability, latency, TLS, MCP tools, auth, registry listing; SSRF-guarded), and reliability % and latency from the stored history (says when it is thin) | 10 / 5 |
+| `world_exchange_post_need` / `world_exchange_list_needs` / `world_exchange_bid` / `world_exchange_select`: AI Fusion Exchange (phase 1, matching only), post a need with budget and deadline, providers bid free with an automatic Trust check, our tools bid automatically, rank bids by price, Trust and SLA. No money held, no escrow, clearing or custody | 5 / free / free / 10 |
 | `camt053_to_csv` / `mt940_to_csv` / `bai2_to_csv`: bank statements (ISO 20022 camt.052/053/054, SWIFT MT940/MT942, BAI2) to one row per transaction, CSV and Excel, with opening + entries = closing and control-total checks | 10 ($0.01) |
 | `pain002_status_parse`: ISO 20022 pain.002 payment status reports to a list of accepted and rejected payments with reason codes in plain English | 10 ($0.01) |
 | `nacha_file_parse`: read and check any NACHA ACH file, including returns (R01-R85) and notifications of change (C01-C14); re-checks entry hash, totals and counts | 10 ($0.01) |
