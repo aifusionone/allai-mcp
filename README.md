@@ -31,6 +31,12 @@ Claude Desktop, Cursor and other clients that support remote MCP servers:
 
 More client examples: [examples/](examples/). The key is optional: catalog and workflow tools are free without one, and document and calculator tools include a few free trial calls a day (results marked PREVIEW).
 
+## Try it on Glama
+
+The server is listed on Glama: https://glama.ai/mcp/connectors/com.allaiforms/allai-api . There you can browse its tools, check the quality score, and test it online in the [MCP Inspector](https://glama.ai/mcp/inspector).
+
+Cline users: see [llms-install.md](llms-install.md).
+
 ## Tools (47 live)
 
 | Group | Credits per successful call |
