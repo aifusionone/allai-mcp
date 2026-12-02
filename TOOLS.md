@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.17 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.18 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -90,3 +90,16 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.17 (Dec 
 | `world_proof_verify` | 5 ($0.005) | Checks a receipt token from world_proof_issue: signature valid and unaltered, which key signed it, issue and completion times, and whethe... |
 | `world_settle` | 20 ($0.02) | Reconciles two lists (CSV text or JSON arrays, up to 5,000 rows each): invoices vs bank payments, orders vs payouts, an agent's purchase ... |
 | `world_negotiate` | 10 ($0.01) | Compares 2 to 50 providers (APIs, model hosts, data feeds, couriers, any service) from the price and SLA data you supply: per-unit or tie... |
+| `camt053_to_csv` | 10 ($0.01) | Converts ISO 20022 bank statements and reports (camt.053 end-of-day statement, camt.052 intraday report, camt.054 debit/credit notificati... |
+| `mt940_to_csv` | 10 ($0.01) | Parses SWIFT MT940 end-of-day statements and MT942 interim reports (with or without the {1:}{2:}{4: envelope, several statements per file... |
+| `bai2_to_csv` | 10 ($0.01) | Parses BAI2 (Cash Management Balance Reporting Specification v2, used by US banks for prior-day and current-day reporting) into a transac... |
+| `pain002_status_parse` | 10 ($0.01) | Reads the pain.002 Customer Payment Status Report your bank returns after you upload a pain.001 credit-transfer or pain.008 direct-debit ... |
+| `nacha_file_parse` | 10 ($0.01) | Reads any NACHA-format ACH file (94-character records: PPD, CCD, CTX, WEB, TEL ... including return and notification-of-change files from... |
+| `positive_pay_file` | 20 ($0.02) | Builds the issued-check file you upload to your bank's Positive Pay service so it only pays checks you actually wrote: account number, ch... |
+| `check_print_pdf` | 20 ($0.02) | Fills in checks for printing on pre-printed US/Canadian check stock (stock that already has your bank details, check number and MICR line... |
+| `epc_qr_code` | 5 ($0.005) | Makes the EPC QR code (European Payments Council EPC069-12, also called GiroCode, Scan2Pay, Zahlen mit Code) that banking apps across the... |
+| `bacs_std18_file` | 20 ($0.02) | Generates the Bacs Standard 18 data records that UK business banking portals and Bacs bureaux import for bulk payments: Bacs credits (tra... |
+| `cpa005_eft_file` | 20 ($0.02) | Generates a Payments Canada CPA Standard 005 (1464-byte record) EFT file for Canadian bank bulk payments: credits (payroll direct deposit... |
+| `aba_cemtex_file` | 20 ($0.02) | Generates the ABA / Cemtex Direct Entry file (APCA BECS, 120-character records) that Australian banks (CBA, NAB, Westpac, ANZ and others)... |
+| `npv_irr_xirr_calc` | 5 ($0.005) | Evaluates an investment or project from its cash flows: periodic NPV and IRR (like Excel NPV/IRR, with the period-0 outlay handled correc... |
+| `invoice_aging_report` | 10 ($0.01) | Turns an open-invoice list (CSV export from your accounting tool or JSON rows, up to 50,000 invoices) into an aged receivables or payable... |

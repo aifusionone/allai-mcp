@@ -38,7 +38,7 @@ The server is listed on Glama: https://glama.ai/mcp/connectors/com.allaiforms/al
 
 Cline users: see [llms-install.md](llms-install.md).
 
-## Tools (84 live)
+## Tools (97 live)
 
 | Group | Credits per successful call |
 |---|---|
@@ -77,6 +77,15 @@ Cline users: see [llms-install.md](llms-install.md).
 | `world_proof_issue` / `world_proof_verify`: WORLD PROOF, HMAC-SHA256 signed, timestamped completion receipts (input and output SHA-256, tool, task, agent and job ids), and verification that a receipt is unaltered and matches a given input/output | 10 / 5 |
 | `world_settle`: WORLD SETTLE, reconcile transactions against payments or invoices (CSV or JSON, up to 5,000 rows a side): matched, split payments, amount mismatches, unmatched, possible duplicates | 20 ($0.02) |
 | `world_negotiate`: WORLD NEGOTIATE, rank 2-50 providers from your price and SLA data by total cost (tiers, free units, commitments, downtime cost) under latency, uptime, feature, region and budget limits, with the price each rival needs to beat the leader | 10 ($0.01) |
+| `camt053_to_csv` / `mt940_to_csv` / `bai2_to_csv`: bank statements (ISO 20022 camt.052/053/054, SWIFT MT940/MT942, BAI2) to one row per transaction, CSV and Excel, with opening + entries = closing and control-total checks | 10 ($0.01) |
+| `pain002_status_parse`: ISO 20022 pain.002 payment status reports to a list of accepted and rejected payments with reason codes in plain English | 10 ($0.01) |
+| `nacha_file_parse`: read and check any NACHA ACH file, including returns (R01-R85) and notifications of change (C01-C14); re-checks entry hash, totals and counts | 10 ($0.01) |
+| `positive_pay_file`: Positive Pay issued-check file (fixed-width or CSV, your bank's field layout) with void codes, header/trailer and register | 20 ($0.02) |
+| `check_print_pdf`: fill checks on pre-printed check stock (voucher top/middle/bottom or 3 per page) with legal amount in words, payee address and stubs | 20 ($0.02) |
+| `epc_qr_code`: EPC069-12 SEPA payment QR (GiroCode) with validated IBAN and RF creditor reference, SVG and PNG | 5 ($0.005) |
+| `bacs_std18_file` / `cpa005_eft_file` / `aba_cemtex_file`: UK Bacs Standard 18, Canadian CPA-005 and Australian ABA (Cemtex) bulk payment files with field validation and totals | 20 ($0.02) |
+| `npv_irr_xirr_calc`: NPV, IRR, XNPV/XIRR (Excel-compatible), MIRR, payback, discounted payback and profitability index; flags multiple IRRs | 5 ($0.005) |
+| `invoice_aging_report`: AR or AP aging (Current, 1-30, 31-60, 61-90, 90+ or custom) by customer/vendor with partials, credit notes and currencies, Excel and CSV | 10 ($0.01) |
 | `qr_code`: QR code SVG/PNG from text, URL, Wi-Fi, vCard, email, phone, SMS or geo; ECC L/M/Q/H | 5 ($0.005) |
 | `barcode`: Code 128, EAN-13, EAN-8, UPC-A SVG/PNG with check digits | 5 ($0.005) |
 | 11 calculators (`calculate_*`) | 10 ($0.01) |
