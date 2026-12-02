@@ -40,7 +40,41 @@ Cline users: see [llms-install.md](llms-install.md).
 
 ## Agents can pay per call in USDC (x402)
 
-No key needed for REST: call a paid tool without a key and, when the free trial is used up, the `402` response asks for that tool's listed price in USDC on Base (x402 v2, `PAYMENT-REQUIRED` header; facilitator: PayAI). Sign it with any x402 client and retry with `PAYMENT-SIGNATURE`. The payment is settled only after a successful, non-empty result and is final once a result is delivered; failed calls are never settled ([terms](https://allai-api.allaihq.workers.dev/terms)). Credit keys work as before, and MCP tools use credit keys.
+No key needed, over REST **and MCP**. Call a paid tool without a key; when the 3 free trial calls are used, you get the tool's listed price in USDC on Base (x402 v2; facilitator: PayAI):
+
+- REST: `402` with a `PAYMENT-REQUIRED` header. Retry with `PAYMENT-SIGNATURE`. Settlement: `PAYMENT-RESPONSE`.
+- MCP `tools/call`: a tool result with `isError: true` and the `PaymentRequired` in `structuredContent` ([x402 MCP transport](https://github.com/x402-foundation/x402/blob/main/specs/transports-v2/mcp.md)). Retry with `params._meta["x402/payment"]` (or the `PAYMENT-SIGNATURE` HTTP header). Settlement: `result._meta["x402/payment-response"]`.
+
+The payment is settled only after a successful, non-empty result and is final once a result is delivered; failed calls are never settled ([terms](https://allai-api.allaihq.workers.dev/terms)). Credit keys work as before (Starter $0.99, one time).
+
+```js
+// npm i @x402/fetch @x402/mcp @x402/evm viem @modelcontextprotocol/sdk
+import { wrapFetchWithPayment, x402Client } from "@x402/fetch";
+import { registerExactEvmScheme } from "@x402/evm/exact/client";
+import { wrapMCPClientWithPayment } from "@x402/mcp";
+import { Client } from "@modelcontextprotocol/sdk/client/index.js";
+import { StreamableHTTPClientTransport } from "@modelcontextprotocol/sdk/client/streamableHttp.js";
+import { privateKeyToAccount } from "viem/accounts";
+
+const client = new x402Client();
+registerExactEvmScheme(client, { signer: privateKeyToAccount(process.env.EVM_PRIVATE_KEY) });
+
+// REST
+const pay = wrapFetchWithPayment(fetch, client);
+const r = await pay("https://allai-api.allaihq.workers.dev/v1/tools/amount_to_words", {
+  method: "POST", headers: { "content-type": "application/json" },
+  body: JSON.stringify({ amount: "1234.56", currency: "USD" }),
+});
+console.log(await r.json());
+
+// MCP
+const mcp = new Client({ name: "my-agent", version: "1.0.0" });
+await mcp.connect(new StreamableHTTPClientTransport(new URL("https://allai-api.allaihq.workers.dev/mcp")));
+const paid = wrapMCPClientWithPayment(mcp, client);
+console.log(await paid.callTool("amount_to_words", { amount: "1234.56", currency: "USD" }));
+```
+
+Runnable copies: [`examples/x402-rest.mjs`](examples/x402-rest.mjs), [`examples/x402-mcp.mjs`](examples/x402-mcp.mjs).
 
 ## Tools (302 live)
 
