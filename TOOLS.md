@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.31 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.32 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -501,3 +501,10 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.31 (Dec 
 | `timeseries_resample` | 5 ($0.005) | Prepares sensor, metrics and telemetry data for charts, summaries or LLM context. Give up to 4,000 points as { t, v } objects or [t, v] p... |
 | `token_budget_estimate` | 5 ($0.005) | Gives an agent a fast, dependency-free answer to 'will this fit?'. Estimates tokens for plain text (up to 60,000 characters), a chat mess... |
 | `uri_template` | 5 ($0.005) | Expands RFC 6570 URI templates, the {...} syntax used by HAL and JSON:API links, GitHub and Atlassian REST APIs and many OpenAPI-adjacent... |
+| `http_message_signature_base` | 10 ($0.01) | Builds and checks RFC 9421 HTTP Message Signatures, the scheme behind Web Bot Auth (signed agent and crawler requests) and agent-payment ... |
+| `structured_fields_parse` | 5 ($0.005) | Parses an HTTP Structured Field value (RFC 9651, which replaced RFC 8941) into typed JSON, or serializes typed JSON back into a header va... |
+| `sse_stream_parse` | 5 ($0.005) | Parses a captured text/event-stream body (Server-Sent Events, WHATWG rules: data/event/id/retry fields, comments, CRLF/CR/LF, multi-line ... |
+| `tool_call_normalize` | 10 ($0.01) | Converts tool (function) calls and tool results between the formats agents juggle: OpenAI Chat Completions (tool_calls with JSON-string a... |
+| `mcp_initialize_check` | 5 ($0.005) | Checks a Model Context Protocol initialize handshake and says what was negotiated. Give the client's initialize request (or its params) a... |
+| `a2a_task_state_check` | 5 ($0.005) | Replays the updates an agent received for Agent2Agent (A2A) tasks and says where each task stands and what to do next. Give Task objects,... |
+| `conditional_request_eval` | 5 ($0.005) | Decides what a server must answer to a conditional HTTP request, following RFC 9110 section 13.2.2 in its exact order: If-Match (strong c... |
