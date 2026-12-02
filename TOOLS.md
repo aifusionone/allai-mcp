@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.24 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.25 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -211,3 +211,52 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.24 (Dec 
 | `audit_sample_select` | 10 ($0.01) | Selects a documented, reproducible audit or internal-control test sample from a population (a CSV export or JSON rows, up to 200,000 items).... |
 | `cash_flow_forecast` | 10 ($0.01) | Builds a weekly direct-method cash forecast (13 weeks by default, up to 52) from an opening cash balance plus scheduled items: one-off or re... |
 | `ecb_fx_rates` | 5 ($0.005) | Gets the European Central Bank's official euro foreign exchange reference rates (about 30 currencies, published around 16:00 CET each TARGET... |
+| `ab_test_significance` | 8 ($0.008) | A/B test calculator for conversion rates. Enter visitors and conversions for control and variant and a confidence level; returns each rat... |
+| `ad_metrics_calc` | 6 ($0.006) | Advertising performance calculator. From the numbers you have (spend, impressions, clicks, conversions, revenue, optionally gross margin)... |
+| `box_fit_calc` | 8 ($0.008) | Shipping box picker. Enter your items (dimensions, weight, quantity) and your box sizes (inside dimensions, max weight, optional cost). C... |
+| `bracket_tax_calc` | 8 ($0.008) | Progressive bracket arithmetic with rates YOU supply. Enter taxable income and a bracket table (upper limit and rate for each band); opti... |
+| `cogs_costing_calc` | 10 ($0.01) | Inventory costing calculator. Enter purchase layers in date order (quantity and unit cost, including any opening stock) and the units sol... |
+| `commission_calc` | 7 ($0.007) | Sales commission calculator. Enter sales, returns/chargebacks and a tier table (marginal bands, or whole-amount at the tier reached), plu... |
+| `compound_interest_calc` | 6 ($0.006) | Projects the growth of a savings or investment balance with compound interest and regular contributions. Enter a starting amount, an annu... |
+| `csv_column_profile` | 8 ($0.008) | Profiles a CSV before you import or clean it. Auto-detects the delimiter and header, then reports per column: non-empty and blank counts,... |
+| `date_normalize_list` | 6 ($0.006) | Converts a column of messy dates into ISO YYYY-MM-DD. Understands 2026-03-04, 3/4/2026, 04.03.2026, 4 Mar 2026, March 4th 2026, 4-Mar-26,... |
+| `delivery_date_estimate` | 6 ($0.006) | Estimates ship and delivery dates from an order time. Enter the order date-time, your same-day cutoff time, handling days, transit busine... |
+| `early_payment_discount_calc` | 5 ($0.005) | Early payment discount calculator (for example 2/10 net 30). Enter the invoice amount, the discount percent, the days within which the di... |
+| `email_list_clean` | 7 ($0.007) | Cleans a pasted list of email addresses: strips names and angle brackets ("Ann <ann@x.com>"), mailto: prefixes and stray punctuation, low... |
+| `email_subject_analyze` | 6 ($0.006) | Scores email subject lines with transparent heuristics: length (and where a mobile inbox cuts it off), word count, ALL-CAPS words, exclam... |
+| `employer_cost_calc` | 8 ($0.008) | Fully loaded employee or contractor cost calculator. Enter salary or hourly pay and the on-costs you pay (payroll-tax percent, bonus perc... |
+| `financial_ratios_calc` | 8 ($0.008) | Computes standard business financial ratios from the statement figures you enter: current, quick and cash ratios, debt-to-equity, debt ra... |
+| `fiscal_calendar_calc` | 6 ($0.006) | Fiscal calendar lookup. For any date and a fiscal-year start month (or a retail 4-4-5 / 4-5-4 / 5-4-4 calendar that starts on the Sunday... |
+| `form_responses_tally` | 8 ($0.008) | Summarises form or survey submissions. Describe each question (single choice, multiple choice, rating, number or free text) and paste the... |
+| `freight_class_estimate` | 8 ($0.008) | Estimates an LTL freight class from density. Enter each handling unit's dimensions (inches) and weight (lb) with quantity; the tool compu... |
+| `fuzzy_match_lists` | 10 ($0.01) | Matches two lists of names (customers to invoices, supplier lists, product names, CRM exports) by similarity. Choose the algorithm (Jaro-... |
+| `html_form_generate` | 8 ($0.008) | Generates clean, accessible HTML for a contact, quote-request or sign-up form from a field list: text, email, tel, url, number, date, tex... |
+| `ics_calendar_generate` | 6 ($0.006) | Builds a standards-compliant iCalendar (.ics) file from a list of events. Each event takes a title, start and end (date-time or all-day d... |
+| `jsonld_faq_generate` | 6 ($0.006) | Turns question and answer pairs into schema.org FAQPage JSON-LD with a ready-to-paste <script> tag. Cleans whitespace, escapes HTML-sensi... |
+| `jsonld_product_generate` | 6 ($0.006) | Generates schema.org Product JSON-LD (with Offer, and AggregateRating only when you supply a real rating and count) ready to paste into a... |
+| `marketplace_title_optimize` | 6 ($0.006) | Cleans and fits a product title to a marketplace's length rules (Amazon 200, eBay 80, Etsy 140, Walmart 75, Google Shopping 150, Shopify/... |
+| `meeting_slot_finder` | 8 ($0.008) | Finds common free meeting slots. Give each person's busy blocks (date-time ranges in one shared local time), the days to search, the dail... |
+| `money_string_parse` | 6 ($0.006) | Parses messy money text into numbers: "$1,234.50", "1.234,50 €", "€ 1 234,50", "(1,234.00)" or "1,234.50-" as negatives, "USD 1,200", "£2... |
+| `name_parse_normalize` | 6 ($0.006) | Splits and tidies personal names from messy lists. Handles "Last, First", prefixes (Dr, Mr, Ms), suffixes (Jr, III, MD), middle names and... |
+| `nps_survey_calc` | 6 ($0.006) | Net Promoter Score and CSAT calculator. Give a list of 0-10 scores (or counts per score) to get promoters (9-10), passives (7-8), detract... |
+| `pallet_load_calc` | 8 ($0.008) | Pallet loading estimate. Enter carton dimensions and weight, the quantity to ship, and your pallet footprint, maximum stack height and we... |
+| `paycheck_estimate_calc` | 10 ($0.01) | Estimates take-home pay per pay period from rates YOU enter. Give gross pay (or salary plus pay frequency, or hourly rate and hours), pre... |
+| `payment_plan_split` | 6 ($0.006) | Splits an amount into an instalment plan. Enter the total, number of payments, frequency (weekly, biweekly, semi-monthly, monthly, quarte... |
+| `payment_terms_parse` | 5 ($0.005) | Parses common invoice payment-terms text such as "Net 30", "2/10 net 30", "Net 15 EOM", "Due on receipt", "COD" or "1% 10 Net 45" into st... |
+| `payroll_calendar_generate` | 6 ($0.006) | Generates a year of pay dates for weekly, biweekly, semi-monthly or monthly payroll. Biweekly/weekly follow your first pay date; semi-mon... |
+| `proration_calc` | 5 ($0.005) | Prorates a charge by days. Give the billing period, the date a plan starts, ends or changes, and the amount; choose actual days or a 30-d... |
+| `pto_accrual_calc` | 6 ($0.006) | Paid-time-off accrual calculator from policy numbers you enter: hours earned per pay period, pay frequency, accrual start date (with an o... |
+| `recurring_billing_schedule` | 7 ($0.007) | Generates a dated billing schedule for a subscription, retainer or rent: choose start date, frequency (weekly, biweekly, monthly, quarter... |
+| `recurring_dates_generate` | 6 ($0.006) | Generates a list of recurring dates from a simple rule: daily, weekly (chosen weekdays), monthly (a day number, the last day, or the Nth... |
+| `roi_payback_calc` | 6 ($0.006) | Return on investment and payback calculator. Enter the up-front investment and the net cash flow for each period (month, quarter or year)... |
+| `salary_hourly_convert` | 5 ($0.005) | Converts pay between hourly, daily, weekly, biweekly, semi-monthly, monthly and annual figures from one value you enter, using hours per... |
+| `savings_goal_calc` | 5 ($0.005) | Savings goal planner. Give a target amount, what you already have and an assumed annual rate; either enter a number of months to get the... |
+| `seo_meta_check` | 6 ($0.006) | Checks a page's SEO title, meta description, URL slug and H1 against common length and keyword guidelines: character count and an approxi... |
+| `shipping_rate_lookup` | 8 ($0.008) | Looks up a shipping price from a rate table you supply. Enter the parcel weight (lb, oz, kg or g), the zone, and a table of weight breaks... |
+| `sms_segment_calc` | 5 ($0.005) | Counts SMS segments and characters for a message. Detects whether the text fits the GSM-7 alphabet (160 characters single, 153 per part w... |
+| `subscription_metrics_calc` | 8 ($0.008) | Subscription business metrics from the numbers you enter for a month: opening customers, new, churned, average revenue per account, expan... |
+| `tenure_anniversary_calc` | 5 ($0.005) | Employee tenure calculator. From a hire (or start) date and an as-of date returns years, months and days of service, total days, the next... |
+| `timesheet_rounding_calc` | 6 ($0.006) | Applies a time-clock rounding rule to punches and totals the hours. Enter shifts as in/out times (HH:MM, 24h; an out earlier than the in... |
+| `tracking_carrier_detect` | 6 ($0.006) | Identifies the likely carrier for tracking numbers and checks the format and check digit where one exists (UPS 1Z, USPS 20-22 digit and S... |
+| `utm_url_build` | 5 ($0.005) | Builds clean campaign-tagged URLs. Enter a landing URL and UTM fields (source, medium, campaign, optional term, content and id) or a list... |
+| `working_hours_overlap` | 7 ($0.007) | Finds the hours when people in different time zones are all inside their working hours. Enter each person's IANA time zone (for example A... |

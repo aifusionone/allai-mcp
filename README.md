@@ -42,7 +42,7 @@ Cline users: see [llms-install.md](llms-install.md).
 
 No key needed for REST: call a paid tool without a key and, when the free trial is used up, the `402` response asks for that tool's listed price in USDC on Base (x402 v2, `PAYMENT-REQUIRED` header; facilitator: PayAI). Sign it with any x402 client and retry with `PAYMENT-SIGNATURE`. The payment is settled only after a successful, non-empty result and is final once a result is delivered; failed calls are never settled ([terms](https://allai-api.allaihq.workers.dev/terms)). Credit keys work as before, and MCP tools use credit keys.
 
-## Tools (205 live)
+## Tools (254 live)
 
 | Group | Credits per successful call |
 |---|---|
@@ -119,6 +119,19 @@ Full list: [TOOLS.md](TOOLS.md).
 | API Builder credits | $2.99 | 4,000 | https://buy.stripe.com/4gMfZa7wo45iaEngZO0WD31 |
 | API Shop credits | $9.99 | 15,000 | https://buy.stripe.com/14A6oA3g8eJW3bV6la0WD32 |
 | API Studio credits | $24.99 | 40,000 | https://buy.stripe.com/4gM5kweYQ7hu8wf4d20WD33 |
+| ALL AI Forms small-business tools (marketing): `ab_test_significance`, `ad_metrics_calc`, `email_subject_analyze`, `utm_url_build` | 8 / 6 / 6 / 5 |
+| ALL AI Forms small-business tools (shipping): `box_fit_calc`, `delivery_date_estimate`, `freight_class_estimate`, `pallet_load_calc`, `shipping_rate_lookup`, `tracking_carrier_detect` | 8 / 6 / 8 / 8 / 8 / 6 |
+| ALL AI Forms small-business tools (finance): `bracket_tax_calc`, `compound_interest_calc`, `financial_ratios_calc`, `roi_payback_calc`, `savings_goal_calc` | 8 / 6 / 8 / 6 / 5 |
+| ALL AI Forms small-business tools (inventory): `cogs_costing_calc` | 10 |
+| ALL AI Forms small-business tools (payroll): `commission_calc`, `employer_cost_calc`, `paycheck_estimate_calc`, `payroll_calendar_generate`, `pto_accrual_calc`, `salary_hourly_convert`, `tenure_anniversary_calc`, `timesheet_rounding_calc` | 7 / 8 / 10 / 6 / 6 / 5 / 5 / 6 |
+| ALL AI Forms small-business tools (data): `csv_column_profile`, `date_normalize_list`, `email_list_clean`, `form_responses_tally`, `fuzzy_match_lists`, `money_string_parse`, `name_parse_normalize` | 8 / 6 / 7 / 8 / 10 / 6 / 6 |
+| ALL AI Forms small-business tools (invoicing): `early_payment_discount_calc`, `payment_plan_split`, `payment_terms_parse`, `proration_calc`, `recurring_billing_schedule` | 5 / 6 / 5 / 5 / 7 |
+| ALL AI Forms small-business tools (scheduling): `fiscal_calendar_calc`, `ics_calendar_generate`, `meeting_slot_finder`, `recurring_dates_generate`, `working_hours_overlap` | 6 / 6 / 8 / 6 / 7 |
+| ALL AI Forms small-business tools (web): `html_form_generate` | 8 |
+| ALL AI Forms small-business tools (seo): `jsonld_faq_generate`, `jsonld_product_generate`, `seo_meta_check` | 6 / 6 / 6 |
+| ALL AI Forms small-business tools (ecommerce): `marketplace_title_optimize` | 6 |
+| ALL AI Forms small-business tools (analytics): `nps_survey_calc`, `subscription_metrics_calc` | 6 / 8 |
+| ALL AI Forms small-business tools (messaging): `sms_segment_calc` | 5 |
 
 Your API key is shown after checkout and emailed to the checkout address. Buying another pack and calling `POST /v1/keys/topup` adds credits to the same key. Check your balance and usage with `GET /v1/keys/me` and `GET /v1/usage`, or the `get_credit_balance` tool. Lost key: https://allai-api.allaihq.workers.dev/keys/recover
 
