@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.32 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.33 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -508,3 +508,53 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.32 (Dec 
 | `mcp_initialize_check` | 5 ($0.005) | Checks a Model Context Protocol initialize handshake and says what was negotiated. Give the client's initialize request (or its params) a... |
 | `a2a_task_state_check` | 5 ($0.005) | Replays the updates an agent received for Agent2Agent (A2A) tasks and says where each task stands and what to do next. Give Task objects,... |
 | `conditional_request_eval` | 5 ($0.005) | Decides what a server must answer to a conditional HTTP request, following RFC 9110 section 13.2.2 in its exact order: If-Match (strong c... |
+| `absenteeism_rate_calc` | 5 ($0.005) | Absence rate calculator by group. Enter the working days in the period and up to 30 groups (department or site) with headcount and total ... |
+| `ar_collections_priority_calc` | 7 ($0.007) | Collections worklist prioritiser. Enter up to 100 open invoices (customer, invoice number, due date, balance, optional disputed flag and ... |
+| `bad_debt_reserve_calc` | 7 ($0.007) | Allowance-for-doubtful-accounts arithmetic from rates you enter. Give up to 12 aging buckets (label, balance, reserve rate in percent) an... |
+| `bom_explode_calc` | 8 ($0.008) | Multi-level bill-of-materials explosion. Enter up to 200 BOM lines (parent, component, quantity per parent), demand for up to 20 end item... |
+| `burndown_calc` | 7 ($0.007) | Sprint or project burndown comparison. Enter the total points (or hours), start and end dates, optional holidays and daily remaining-work... |
+| `carrier_invoice_audit_calc` | 8 ($0.008) | Freight invoice audit against a rate card you supply. Enter rate cards by zone (weight break upper limits and the rate up to each break),... |
+| `catalog_completeness_calc` | 7 ($0.007) | Product catalog completeness scorer. Enter up to 100 product records (flat objects), the required field names (up to 30) and optional wei... |
+| `category_path_normalize` | 6 ($0.006) | Category path cleaner for catalogs and product feeds. Enter up to 150 breadcrumb paths such as "Home & Garden > Kitchen > Mugs", pick the... |
+| `company_name_normalize` | 6 ($0.006) | Normalize up to 150 company names to a matching key and group likely duplicates. For each name it removes accents, lowercases, drops peri... |
+| `container_utilization_calc` | 7 ($0.007) | Shipping-container load estimate. Choose a container type (20ft, 40ft, 40ft high-cube or custom volume and payload), enter up to 50 carto... |
+| `customer_credit_exposure_calc` | 6 ($0.006) | Credit exposure roll-up for accounts receivable. Enter up to 100 customers with a credit limit you have set, open invoice balance, option... |
+| `cycle_count_variance_calc` | 6 ($0.006) | Inventory cycle-count variance report. Enter up to 300 counted items with SKU, system quantity, counted quantity and unit cost, plus a to... |
+| `dock_schedule_calc` | 8 ($0.008) | Dock-door schedule for inbound or outbound trucks. Enter up to 60 appointments (id, arrival time HH:MM, duration in minutes, optional car... |
+| `duplicate_invoice_detect` | 8 ($0.008) | Duplicate and near-duplicate supplier invoice finder for accounts payable. Enter up to 150 invoices (vendor, invoice number, date, amount... |
+| `earned_value_calc` | 6 ($0.006) | Earned value management calculator. Enter the budget at completion (BAC) and either planned value, earned value and actual cost in money,... |
+| `edi_x12_parse` | 9 ($0.009) | Parse an ANSI X12 EDI interchange (up to 20,000 characters, one ISA envelope) into JSON. Reads the separators from the fixed-width ISA se... |
+| `fixed_width_write` | 6 ($0.006) | Build a fixed-width (positional) text file from rows. Define up to 30 columns (name, width 1 to 200, text, integer or decimal type, align... |
+| `gs1_element_parse` | 7 ($0.007) | Parse a GS1 element string (the data in a GS1-128, DataMatrix or QR barcode) into application identifiers. Accepts the human-readable for... |
+| `inventory_allocation_calc` | 8 ($0.008) | Stock allocation across open orders. Enter stock per SKU and up to 60 orders (id, optional priority, optional date, up to 20 lines each).... |
+| `kanban_card_calc` | 5 ($0.005) | Kanban card count calculator. For up to 30 parts enter daily demand, replenishment lead time in days, units per container and a safety pe... |
+| `lead_score_calc` | 6 ($0.006) | Rule-based lead scoring. Enter up to 100 leads, each with flat attributes (up to 30 text, number or true/false values; text up to 200 cha... |
+| `milestone_slip_calc` | 6 ($0.006) | Milestone slippage tracker. Enter up to 50 milestones with baseline date, current forecast date and an actual date if finished, plus an a... |
+| `onboarding_timeline_calc` | 6 ($0.006) | Onboarding schedule generator. Enter a start date and up to 50 tasks with a day offset from the start (negative for pre-boarding, up to 3... |
+| `order_fulfillment_split_calc` | 8 ($0.008) | Order split planner for multi-location fulfilment. Enter up to 50 order lines (SKU and quantity) and up to 10 ship-from locations in prio... |
+| `order_metrics_calc` | 6 ($0.006) | E-commerce order metrics from a list of orders. Enter up to 500 orders with net revenue, and optionally units, discount amount, shipping,... |
+| `org_hierarchy_report` | 7 ($0.007) | Org chart checker and span-of-control report. Enter up to 300 people with an ID and optional name and manager ID. Returns each person's d... |
+| `pay_range_builder_calc` | 6 ($0.006) | Pay-range table builder from a structure you choose. Enter the first grade's midpoint, the number of grades (2 to 20), the percent step b... |
+| `pert_estimate_calc` | 6 ($0.006) | Three-point (PERT) estimate calculator. Enter up to 100 tasks with optimistic, most likely and pessimistic durations (or costs) in any on... |
+| `pick_wave_plan_calc` | 8 ($0.008) | Pick-wave planner for warehouse order batching. Enter up to 60 orders (id and up to 20 lines of SKU, quantity and optional pick location)... |
+| `pipeline_coverage_calc` | 7 ($0.007) | Sales pipeline coverage calculator. Enter up to 200 open opportunities (name, amount, stage, optional close date), the win probability yo... |
+| `price_change_impact_calc` | 6 ($0.006) | Price-change scenario calculator. Enter the current price, a proposed price, unit cost, current units per period and an optional variable... |
+| `price_ending_calc` | 5 ($0.005) | Price-ending (charm pricing) tool. Enter up to 200 prices and the cents ending you use (default 99, so 12.40 becomes 11.99 or 12.99), and... |
+| `quota_attainment_calc` | 7 ($0.007) | Quota attainment report for a sales team. Enter up to 100 reps with name, optional team, quota and closed amount for the period, plus an ... |
+| `raci_matrix_check` | 6 ($0.006) | RACI responsibility matrix checker. Enter up to 50 tasks, up to 20 roles and up to 500 assignments (task, role and a code: R responsible,... |
+| `recruiting_funnel_calc` | 6 ($0.006) | Hiring funnel arithmetic for a role or team. Enter up to 10 stages in order with the number of candidates at each (for example applied, s... |
+| `remittance_advice_generate` | 6 ($0.006) | Remittance advice document builder. Enter the payer, payee, payment details (date, method, reference, 3-letter currency, optional stated ... |
+| `repeat_purchase_cohort_calc` | 8 ($0.008) | Repeat-purchase cohort table from order dates. Enter up to 1,000 orders (customer and date, within a 48-month span) and a number of follo... |
+| `resource_load_calc` | 8 ($0.008) | Resource loading by week. Enter up to 60 tasks (name, assignee, total hours, start and end dates) and a default weekly capacity (40 hours... |
+| `rfm_segment_calc` | 7 ($0.007) | RFM (recency, frequency, monetary) customer segmentation. Enter an as-of date and up to 300 customers with last order date, number of ord... |
+| `risk_register_score_calc` | 6 ($0.006) | Risk register scorer. Enter up to 100 risks with probability and impact on a 1 to 5 scale, an optional owner and optional residual probab... |
+| `sales_cycle_stats_calc` | 7 ($0.007) | Sales cycle and win-rate statistics from closed deals. Enter up to 500 deals with created date, closed date, amount, outcome (won or lost... |
+| `sales_forecast_accuracy_calc` | 6 ($0.006) | Forecast accuracy report. Enter up to 200 forecast and actual pairs (a label such as a rep, product or month, forecast, actual and an opt... |
+| `sprint_capacity_calc` | 5 ($0.005) | Sprint capacity planner. Enter the sprint length in working days, up to 30 team members with an allocation percent (default 100) and days... |
+| `statement_of_account_calc` | 7 ($0.007) | Customer statement builder. Enter a customer, a statement date, an opening balance and up to 200 transactions (invoice, payment, credit o... |
+| `supplier_delivery_performance_calc` | 7 ($0.007) | Supplier on-time and in-full scorecard from receipt lines. Enter up to 300 lines (supplier, promised date, received date, ordered quantit... |
+| `tenure_band_report` | 6 ($0.006) | Tenure band summary for a workforce. Enter up to 500 employees with hire dates (and termination dates for leavers), an as-of date and opt... |
+| `territory_balance_calc` | 8 ($0.008) | Territory assignment balancer. Enter up to 300 accounts with a potential score (revenue potential or any number) and up to 20 reps with a... |
+| `vendor_payment_run_plan` | 8 ($0.008) | Payment-run planner for accounts payable. Enter a payment date, the cash available for the run and up to 100 bills (vendor, invoice numbe... |
+| `warehouse_labor_plan_calc` | 6 ($0.006) | Warehouse labor requirement calculator. Enter up to 15 activities (receiving, picking, packing and so on) with daily volume in units and ... |
+| `wbs_rollup_calc` | 7 ($0.007) | Work breakdown structure roll-up. Enter up to 200 nodes (id, optional parent, name, optional hours, cost and percent complete). Each node... |
