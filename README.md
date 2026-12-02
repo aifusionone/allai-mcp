@@ -38,6 +38,10 @@ The server is listed on Glama: https://glama.ai/mcp/connectors/com.allaiforms/al
 
 Cline users: see [llms-install.md](llms-install.md).
 
+## Agents can pay per call in USDC (x402)
+
+No key needed for REST: call a paid tool without a key and, when the free trial is used up, the `402` response asks for that tool's listed price in USDC on Base (x402 v2, `PAYMENT-REQUIRED` header; facilitator: PayAI). Sign it with any x402 client and retry with `PAYMENT-SIGNATURE`. The payment is settled only after a successful, non-empty result and is final once a result is delivered; failed calls are never settled ([terms](https://allai-api.allaihq.workers.dev/terms)). Credit keys work as before, and MCP tools use credit keys.
+
 ## Tools (180 live)
 
 | Group | Credits per successful call |
