@@ -16,20 +16,21 @@ This repository holds client configuration and documentation only. The server is
 
 ## Connect
 
-Claude Desktop, Cursor and other clients that support remote MCP servers:
+Start with the free trial: no key and no header. Cursor (`~/.cursor/mcp.json`):
 
 ```json
 {
   "mcpServers": {
     "allai-api": {
-      "url": "https://allai-api.allaihq.workers.dev/mcp",
-      "headers": { "Authorization": "Bearer ak_live_YOUR_KEY" }
+      "url": "https://allai-api.allaihq.workers.dev/mcp"
     }
   }
 }
 ```
 
-More client examples: [examples/](examples/). The key is optional: catalog and workflow tools are free without one, and paid tools include a few free trial calls a day (results marked PREVIEW).
+Claude Code: `claude mcp add --transport http allai-api https://allai-api.allaihq.workers.dev/mcp`
+
+Claude Desktop uses `mcp-remote`; VS Code / Copilot use `"type": "http"`. Ready-to-paste trial and with-key files for each client are in [examples/](examples/). Catalog and workflow tools are free, and the paid tools include 3 free trial calls a day per network (documents marked PREVIEW). After you buy credits, add `"headers": { "Authorization": "Bearer ak_live_YOUR_KEY" }` (Cursor and Claude Code), or use the with-key example for your client. A placeholder or malformed key runs as the trial with a billing warning.
 
 ## Try it on Glama
 
@@ -84,7 +85,7 @@ curl -s https://allai-api.allaihq.workers.dev/v1/tools/invoice_quote_pdf \
 
 ## Notices
 
-The output is informational. It is not legal, tax, medical or financial advice, and the document tools do not certify compliance. ALL AI Forms is a private company, not a government agency or a law firm.
+The output is a draft built from the data you supply. It is not legal, tax, medical or financial advice, and the document tools do not certify compliance. You review it and you are responsible for the final documents. ALL AI Forms is a private company, not a government agency or a law firm. Support: ops@allaiforms.com.
 
 ## License
 

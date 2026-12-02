@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "allai-api": {
+      "type": "http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${ALLAI_API_KEY}"
+      }
+    }
+  }
+}

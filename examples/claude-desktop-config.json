@@ -5,9 +5,7 @@
       "args": [
         "-y",
         "mcp-remote",
-        "https://allai-api.allaihq.workers.dev/mcp",
-        "--header",
-        "Authorization: Bearer ak_live_YOUR_KEY"
+        "https://allai-api.allaihq.workers.dev/mcp"
       ]
     }
   }

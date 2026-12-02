@@ -1,0 +1,19 @@
+{
+  "servers": {
+    "allai-api": {
+      "type": "http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp",
+      "headers": {
+        "Authorization": "Bearer ${input:allai_key}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "allai_key",
+      "type": "promptString",
+      "description": "allai-api key (ak_live_...)",
+      "password": true
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "allai-api": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://allai-api.allaihq.workers.dev/mcp",
+        "--header",
+        "Authorization:${AUTH_HEADER}"
+      ],
+      "env": {
+        "AUTH_HEADER": "Bearer ak_live_YOUR_KEY"
+      }
+    }
+  }
+}

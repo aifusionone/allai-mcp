@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "allai-api": {
+      "type": "http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp"
+    }
+  }
+}

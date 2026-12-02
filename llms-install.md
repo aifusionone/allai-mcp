@@ -19,7 +19,7 @@ Add this to `cline_mcp_settings.json` (Cline > MCP Servers > Configure):
 }
 ```
 
-No API key is needed to connect. The 9 catalog and workflow tools are free, and the document and calculator tools include 3 free trial calls per day. For paid calls, buy a one-time credit pack (see README.md) and add a header:
+No API key is needed to connect. The catalog and workflow tools are free, and the document and calculator tools include 3 free trial calls a day per network (documents marked PREVIEW). For paid calls, buy a one-time credit pack (see README.md) and add a header:
 
 ```json
 "headers": { "Authorization": "Bearer ak_live_YOUR_KEY" }
@@ -27,6 +27,6 @@ No API key is needed to connect. The 9 catalog and workflow tools are free, and 
 
 ## Check that it works
 
-Ask the assistant to call `list_paid_tools` or `search_catalog` with `{"query": "lease"}`. Both are free.
+Ask the assistant to call `list_paid_tools` (free). It lists the document, invoice and calculator tools with their credit prices.
 
 Support: ops@allaiforms.com
