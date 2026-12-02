@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.23 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.24 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -98,6 +98,23 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.23 (Dec 
 | `world_exchange_list_needs` | free | Free, no key. Open needs posted to the AI Fusion Exchange (newest first), so providers can find work to bid on with world_exchange_bid: r... |
 | `world_exchange_bid` | free | Free for providers, no key. Bid on an open need: provider name, a public endpoint URL that does the work, your price in USD and your SLA ... |
 | `world_exchange_select` | 10 ($0.01) | Ranks every bid on your need (outside providers and our own automatic bids) with a transparent score: price vs your budget, AI Fusion Tru... |
+| `sensor_ingest_analyze` | 10 ($0.01) | Send up to 5,000 readings from one sensor (plain numbers, or {t, v} with ISO or epoch timestamps) and get back summary statistics, robust an... |
+| `predictive_maintenance_score` | 10 ($0.01) | Send recent condition readings for one machine (vibration velocity RMS in mm/s, temperature, motor current) plus runtime and service hours. ... |
+| `event_to_action_rules` | 5 ($0.005) | Evaluate one event (any JSON: sensor reading, robot status, payment, order) against up to 500 rules. Conditions combine all / any / not with... |
+| `telemetry_decode` | 5 ($0.005) | Turns raw machine data into clean JSON. NMEA 0183 (GGA, RMC, GLL, VTG, GSA, GSV, ZDA, HDT; checksums verified) from GPS receivers, drones an... |
+| `digital_twin_state` | 5 ($0.005) | A small device-shadow / digital-twin store for robots, sensors, drones and machines. report saves a new reported-state version (JSON up to 3... |
+| `failure_recovery_plan` | 5 ($0.005) | Send what went wrong: an HTTP status and error code from any API (including x402 payment errors and MCP errors), or a device fault (comm_los... |
+| `drone_weather_check` | 10 ($0.01) | For a latitude/longitude and a window of up to 48 hours, fetches the forecast (US National Weather Service grid for US points, MET Norway wo... |
+| `drone_airspace_check` | 20 ($0.02) | For a latitude/longitude, planned height and operating radius, returns: airports and heliports within 10 km (OurAirports, worldwide); and fo... |
+| `drone_flight_plan` | 10 ($0.01) | Give waypoints (lat, lon, optional height and hover time), or a survey polygon with a line spacing (or camera field of view and side overlap... |
+| `satellite_pass_predict` | 10 ($0.01) | For up to 5 satellites (NORAD catalog numbers, fetched from CelesTrak, or your own two-line element sets) and an observer latitude/longitude... |
+| `solar_position` | 5 ($0.005) | For a latitude/longitude, returns the sun's elevation and azimuth (with refraction) at the times you give, plus sunrise, sunset, solar noon,... |
+| `geofence_check` | 5 ($0.005) | Checks up to 5,000 positions (points x fence vertices up to 120,000) (a drone, robot, vehicle or asset track) against up to 100 geofences: p... |
+| `robot_task_plan` | 10 ($0.01) | Orders up to 200 pick locations or task stops for one robot, picker, AMR or drone so the total travel is short: nearest-neighbour constructi... |
+| `fleet_dispatch_assign` | 10 ($0.01) | Assigns up to 300 tasks to up to 50 robots, drones, vans or technicians. Respects each unit's capacity, maximum range (with optional return ... |
+| `vehicle_route_energy` | 5 ($0.005) | Estimates the energy an electric vehicle (car, van, truck, delivery robot) needs for a route given as waypoints (lat, lon, optional elevatio... |
+| `grid_carbon_intensity` | 5 ($0.005) | Live and forecast carbon intensity (gCO2/kWh, half-hourly, up to 48 hours) for Great Britain nationally, or for a region by outward postcode... |
+| `machine_payment_quote` | free | Free. A device or agent sends the tools it plans to call (and how many times) or a budget, and gets back the exact cost per call and in tota... |
 | `camt053_to_csv` | 10 ($0.01) | Converts ISO 20022 bank statements and reports (camt.053 end-of-day statement, camt.052 intraday report, camt.054 debit/credit notificati... |
 | `mt940_to_csv` | 10 ($0.01) | Parses SWIFT MT940 end-of-day statements and MT942 interim reports (with or without the {1:}{2:}{4: envelope, several statements per file... |
 | `bai2_to_csv` | 10 ($0.01) | Parses BAI2 (Cash Management Balance Reporting Specification v2, used by US banks for prior-day and current-day reporting) into a transac... |
