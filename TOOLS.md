@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.18.1 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.19 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -174,3 +174,15 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.18.1 (De
 | `phone_format_check` | 5 ($0.005) | Normalizes 1 to 500 phone numbers to E.164 (+13125550123) and checks their syntax only, with no network lookup: strips punctuation, spaces,... |
 | `product_code_check` | 5 ($0.005) | Checks 1 to 500 product and publication codes, or computes the missing check digit: EAN-8, EAN-13, UPC-A, UPC-E (expanded to UPC-A), GTIN-14... |
 | `querystring_convert` | 5 ($0.005) | Parses a query string or form body (application/x-www-form-urlencoded) into JSON and builds one from JSON. Handles the nesting styles used b... |
+| `sanctions_name_screen` | 10 ($0.01) | Screens up to 100 people, companies or vessels against free official sanctions lists: the OFAC SDN list and OFAC Consolidated (non-SDN) list... |
+| `lien_waiver_pdf` | 20 ($0.02) | Fills in a general-purpose construction lien waiver (lien release) TEMPLATE: conditional or unconditional, progress (through a date) or fina... |
+| `promissory_note_pdf` | 20 ($0.02) | Fills in a general-purpose promissory note TEMPLATE for a personal or business loan. It covers lender, borrower and an optional co-signer, t... |
+| `signature_notary_page` | 10 ($0.01) | Builds a signature page TEMPLATE to attach to an agreement or other document: one block per signer (individual, or signing for a company wit... |
+| `vendor_1099_summary` | 10 ($0.01) | Totals a year of vendor payments (a CSV export or JSON rows, up to 100,000) by payee and works out who likely needs a Form 1099-NEC or 1099-... |
+| `payment_reference_generate` | 5 ($0.005) | Creates check-digited payment references from your invoice or customer numbers, or validates references you received, for up to 1,000 at a t... |
+| `lei_lookup` | 5 ($0.005) | Looks up up to 50 LEI codes, or searches by company name (optionally within a country), in the free official GLEIF API. For each entity it r... |
+| `trial_balance_report` | 10 ($0.01) | Builds a trial balance from general-ledger journal lines (account, debit and credit, or a signed amount, optionally dated) or from account b... |
+| `budget_variance_report` | 10 ($0.01) | Compares budget to actual by line item (and by period, if there is one) from one table with budget and actual columns, or from two tables ma... |
+| `audit_sample_select` | 10 ($0.01) | Selects a documented, reproducible audit or internal-control test sample from a population (a CSV export or JSON rows, up to 200,000 items).... |
+| `cash_flow_forecast` | 10 ($0.01) | Builds a weekly direct-method cash forecast (13 weeks by default, up to 52) from an opening cash balance plus scheduled items: one-off or re... |
+| `ecb_fx_rates` | 5 ($0.005) | Gets the European Central Bank's official euro foreign exchange reference rates (about 30 currencies, published around 16:00 CET each TARGET... |
