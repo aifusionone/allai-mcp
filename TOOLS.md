@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.46 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.47 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -1057,3 +1057,52 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.46 (Dec 
 | `usage_overage_bill_calc` | 8 ($0.008) | Usage-based billing calculator. Enter up to 12 meters, each with usage, an included allowance and either one flat overage price per unit... |
 | `win_loss_reason_calc` | 6 ($0.006) | Win/loss analysis from closed deals. Enter up to 150 deals with an outcome of won or lost, a reason (text you choose, such as Price or Mi... |
 | `work_order_aging_report` | 7 ($0.007) | Maintenance work order aging report for property managers. Enter up to 300 work orders (id, opened date, optional closed date, priority o... |
+| `answer_vote_aggregate` | 6 ($0.006) | Aggregates several sampled answers to the same question (self-consistency, best-of-N, multi-model panels) into one decision. Answers are... |
+| `citation_check` | 5 ($0.005) | A structural check for RAG answers that cite numbered sources. Paste the answer with markers such as [1], [2,3], [4-6] or [^7], and suppl... |
+| `deadline_split` | 5 ($0.005) | Gives an agent or workflow runner per-step timeouts that add up to the total allowed time. Pass total_seconds (for example the remaining... |
+| `email_reply_extract` | 5 ($0.005) | Cleans an email body before an agent reads or summarises it, so the model sees only what the person just wrote. Paste the plain-text body... |
+| `feature_flag_bucket` | 5 ($0.005) | Decides which users, sessions or accounts get a feature, the way flag systems do, but reproducibly so an agent can plan or audit a rollou... |
+| `history_trim_plan` | 6 ($0.006) | Plans how to shorten a long agent conversation before the next model call. Give the messages (OpenAI-style with tool_calls and role tool,... |
+| `json_coerce_schema` | 6 ($0.006) | Takes a JSON value an LLM produced (or JSON text) and a JSON Schema and repairs the usual type slips before it reaches your code, then te... |
+| `json_shrink_for_llm` | 5 ($0.005) | Agents often get API responses far larger than they want to put in a prompt. Give the JSON (value or text, up to 400,000 characters) and... |
+| `jwks_check` | 6 ($0.006) | Checks a JWKS document (the JSON served at jwks_uri or /.well-known/jwks.json) before you publish it or trust it for token verification.... |
+| `llm_refusal_detect` | 5 ($0.005) | A cheap gate for agent pipelines that need to know whether a model actually did the job. Paste a reply (up to 30,000 characters) and get... |
+| `natural_sort` | 5 ($0.005) | Deterministic human-order sorting for lists an agent has to present or process: file names, chapter and section labels, version-like tags... |
+| `oauth_metadata_check` | 6 ($0.006) | Validates the discovery JSON an MCP client or API agent reads before it starts an OAuth flow. Pass the document you already fetched (obje... |
+| `pairwise_preference_stats` | 7 ($0.007) | Analyses head-to-head comparisons from an LLM-as-judge run, human A/B votes or an arena-style leaderboard. Give up to 1,000 comparisons {... |
+| `pareto_front` | 5 ($0.005) | Cuts a list of candidates (models, vendors, configs, plans, prompts) down to the ones worth considering when several objectives conflict,... |
+| `pass_at_k` | 5 ($0.005) | Computes the metrics used to report generative code and agent evaluations. For one problem give n (samples drawn) and c (samples that pas... |
+| `pii_column_classify` | 6 ($0.006) | Screens a dataset before it is shared, uploaded to a model or exported. Pass up to 60 columns { name, samples } with up to 30 sample valu... |
+| `prompt_prefix_cache_check` | 5 ($0.005) | Prompt caching only works when the start of the request is byte-identical to a recent one, and a single timestamp near the top silently d... |
+| `record_merge_survivorship` | 6 ($0.006) | The merge step after dedupe or entity matching: you already know records 1 to 30 describe the same customer, product or company, and now... |
+| `relative_date_parse` | 5 ($0.005) | Resolves the loose time phrases people give agents into exact dates, deterministically, so a scheduling or reminder workflow does not dep... |
+| `rubric_aggregate` | 6 ($0.006) | Turns the raw output of an LLM-as-judge panel (or several samples of one judge) into a decision. Define up to 20 criteria with a weight,... |
+| `safe_path_check` | 5 ($0.005) | Guards file tools used by AI agents. Give the path the model asked for and the absolute base directory it must stay inside. The path is r... |
+| `shell_command_lint` | 6 ($0.006) | A pre-flight check for shell commands an agent is about to execute. The command line is tokenized with quote awareness (so text inside qu... |
+| `text_edit_apply` | 6 ($0.006) | Applies a list of { old, new } replacements to a text the way coding agents' edit tools do, but tells the agent exactly what happened to... |
+| `vector_store_size_calc` | 5 ($0.005) | Plans capacity for a retrieval or RAG index before you buy the machine or pick the plan. Give the number of vectors, the dimensions (for... |
+| `changelog_extract` | 5 ($0.005) | Makes a CHANGELOG.md usable by an agent doing dependency upgrades or release notes. Pass the file text (up to 70,000 characters) in the K... |
+| `ci_matrix_expand` | 5 ($0.005) | Shows precisely which jobs a CI matrix will run before you push. Pass the matrix as an object or JSON string: axes are the keys with arra... |
+| `compose_service_lint` | 6 ($0.006) | Reviews a Docker Compose file you have converted to JSON (use yaml_json_convert on the YAML first) for the mistakes that cause breaches a... |
+| `cookie_jar_match` | 5 ($0.005) | Debugs 'why is my session cookie missing' and 'which cookies does this request carry' without a browser. Pass the request url, the cookie... |
+| `data_uri_codec` | 5 ($0.005) | Two jobs around data: URLs. encode: turn text (up to 100,000 characters) or base64 bytes into a data URI with the right media type, chars... |
+| `did_parse` | 5 ($0.005) | Handles the identifier syntax that agent identity, verifiable credential and wallet workflows pass around. Give a DID (did:method:id) or... |
+| `fixed_point_calc` | 6 ($0.006) | Embedded and DSP helper using exact integer (BigInt) maths. Describe a format as total_bits (2 to 64), frac_bits and signed (default true... |
+| `gha_workflow_lint` | 6 ($0.006) | Security and hygiene review of a GitHub Actions workflow you have already converted to JSON (use yaml_json_convert on the YAML first; the... |
+| `graphql_response_check` | 5 ($0.005) | Tells an agent what a GraphQL response actually means. GraphQL returns HTTP 200 even when parts or all of a request failed, so the answer... |
+| `har_summary` | 6 ($0.006) | Makes a browser or proxy HAR capture (HTTP Archive 1.2, up to 300,000 characters and 3,000 entries) readable without loading it into a mo... |
+| `hysteresis_control_sim` | 6 ($0.006) | Predicts how a bang-bang (hysteresis) controller behaves before you commit to a band width. Describe a heating or cooling device (the rat... |
+| `junit_summary` | 5 ($0.005) | Reads the XML a test runner writes (JUnit, Maven Surefire, Gradle, pytest --junitxml, Jest and Vitest junit reporters, Go gotestsum, PHPU... |
+| `k8s_manifest_lint` | 6 ($0.006) | Pre-apply review for Kubernetes manifests an agent generated or a repo contains. Pass up to 40 manifests as parsed JSON objects (convert... |
+| `lcov_summary` | 5 ($0.005) | Reads the text of an lcov.info tracefile (from Jest, Vitest, c8, nyc, gcov, pytest-cov or any LCOV producer; up to 150,000 characters and... |
+| `lorawan_frame_parse` | 6 ($0.006) | Explains a raw LoRaWAN radio frame without keys. Pass the PHYPayload as hex or base64 (the form network servers and packet forwarders log... |
+| `mcu_timer_calc` | 5 ($0.005) | Firmware helper for the numbers you otherwise work out by hand. Mode timer: give the timer clock in Hz, the interrupt frequency (or perio... |
+| `mqtt_packet_parse` | 6 ($0.006) | Explains what is on the wire when an IoT device or broker misbehaves. Paste hex from a packet capture, a serial log or a broker debug dum... |
+| `ntp_packet_parse` | 5 ($0.005) | Explains an NTP or SNTP packet (RFC 5905) captured from a network trace, a device log or a test harness. Pass the packet as hex (48 bytes... |
+| `problem_details_check` | 5 ($0.005) | Checks an HTTP API error response against RFC 9457, the standard error format that replaced RFC 7807. Pass the body (JSON object or strin... |
+| `sarif_summary` | 6 ($0.006) | Turns a SARIF 2.1.0 report from CodeQL, Semgrep, ESLint, Trivy, Checkov or any other static-analysis tool into something an agent can act... |
+| `sbom_summary` | 6 ($0.006) | Gives an agent or reviewer the shape of a software bill of materials without reading it. Pass a CycloneDX JSON (1.4 to 1.6) or SPDX 2.x J... |
+| `sri_hash_calc` | 5 ($0.005) | Produces the integrity attribute for a script or stylesheet you serve from a CDN, and checks one you already have. Pass the file text in... |
+| `terraform_plan_summary` | 6 ($0.006) | Reads the JSON of a Terraform or OpenTofu plan (terraform show -json plan.tfplan; up to 300,000 characters and 3,000 resource changes) an... |
+| `web_vitals_grade` | 5 ($0.005) | Turns raw performance numbers from Lighthouse, PageSpeed Insights, CrUX or your own RUM into a verdict. Pass any of lcp, inp, cls, fcp, t... |
+| `wifi_channel_plan` | 5 ($0.005) | Turns a Wi-Fi site scan into a channel recommendation. Pass the networks seen (channel, optional RSSI in dBm, optional width and SSID), t... |
