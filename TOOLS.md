@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.49 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.52 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -1165,3 +1165,37 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.49 (Dec 
 | `water_hammer_surge` | 7 ($0.007) | Engineering-estimate screening math for pressure surge in a single straight pipe. Give the pipe material (steel, ductile iron, cast iron,... |
 | `water_unit_convert` | 5 ($0.005) | Engineering-estimate unit conversion for the water industry. Convert flows (MGD, mld, gpm, gph, gpd, cfs, cfm, L/s, L/min, m3/s, m3/h, m3... |
 | `weir_flow_calc` | 6 ($0.006) | Engineering-estimate open-channel flow measurement math. Choose a rectangular sharp-crested weir (Francis with 0, 1 or 2 end contractions... |
+| `sec_company_filings` | 5 ($0.005) | Returns the company's profile and its most recent EDGAR filings from the official SEC submissions API: form type, filing date, report dat... |
+| `sec_company_concept` | 5 ($0.005) | Returns the values a company reported to the SEC for one XBRL concept, such as Revenues, NetIncomeLoss, Assets, StockholdersEquity or Ear... |
+| `federal_register_search` | 5 ($0.005) | Searches published Federal Register documents (final rules, proposed rules, notices, presidential documents) through the official Federal... |
+| `usaspending_award_search` | 10 ($0.010) | Searches federal prime awards (contracts, or grants) in the official USAspending.gov API. Filter by keyword, fiscal-year range and award... |
+| `world_bank_indicator` | 5 ($0.005) | Returns a World Bank Open Data indicator series for a country (ISO2/ISO3 code, or 'WLD' for the world), for example NY.GDP.MKTP.CD (GDP),... |
+| `eurostat_dataset` | 10 ($0.010) | Queries the Eurostat Statistics API for a dataset code such as nama_10_gdp, une_rt_m, prc_hicp_manr or nrg_bal_c. Pass dimension filters... |
+| `osv_vuln_check` | 5 ($0.005) | Queries OSV.dev, the open vulnerability database, for known advisories (GHSA, CVE, PYSEC, RUSTSEC, GO and more) affecting a package at a... |
+| `cisa_kev_check` | 5 ($0.005) | Checks CVE IDs (up to 50) against the CISA Known Exploited Vulnerabilities (KEV) catalog, or searches the catalog by vendor, product or k... |
+| `cve_risk_brief` | 10 ($0.010) | For up to 10 CVE IDs, combines three keyless public sources: NVD (description, CVSS base score and severity, CWE, published/modified date... |
+| `deps_dev_package` | 5 ($0.005) | Looks up a package on Google's open deps.dev service (npm, PyPI, Go, Maven, Cargo, NuGet). Without a version it lists published versions... |
+| `npm_package_info` | 5 ($0.005) | Looks up a package on the public npm registry: latest (or requested) version, dist-tags, licence, description, homepage, repository, engi... |
+| `pypi_package_info` | 5 ($0.005) | Looks up a project on PyPI through its public JSON API: version (latest or requested), summary, licence and licence classifiers, Requires... |
+| `crates_package_info` | 5 ($0.005) | Looks up a Rust crate on crates.io: newest and max stable versions, number of versions, total and recent downloads, description, reposito... |
+| `registry_package_lookup` | 5 ($0.005) | One call for the smaller public package registries: RubyGems (gem name), Packagist (vendor/package), NuGet (package id) and the Go module... |
+| `endoflife_date_check` | 5 ($0.005) | Returns release cycles with release date, latest patch, support end, security (EOL) end and LTS flag from endoflife.date for a product sl... |
+| `mcp_registry_search` | 5 ($0.005) | Searches the Official MCP Registry (registry.modelcontextprotocol.io, preview API) for servers by name or keyword. Returns name, descript... |
+| `apis_guru_lookup` | 5 ($0.005) | Searches the APIs.guru open directory of machine-readable API definitions. Without provider, it lists matching provider domains for a key... |
+| `usgs_earthquakes_query` | 5 ($0.005) | Queries the USGS ComCat earthquake catalog (FDSN event service). Filter by start/end time (default last 7 days), minimum magnitude, and e... |
+| `nasa_eonet_events` | 5 ($0.005) | Lists natural events tracked by NASA's Earth Observatory Natural Event Tracker (EONET v3): open or closed events, optionally by category... |
+| `noaa_space_weather` | 5 ($0.005) | Current space-weather state from NOAA's Space Weather Prediction Center public JSON feeds: the NOAA R (radio blackout), S (radiation stor... |
+| `fdic_bank_lookup` | 5 ($0.005) | Searches FDIC-insured institutions in the FDIC BankFind API by name, state (2-letter) and active status, or by FDIC certificate number. R... |
+| `cfpb_complaint_stats` | 10 ($0.010) | Counts complaints in the public CFPB Consumer Complaint Database for a search term and optional date range, with breakdowns by product, i... |
+| `nhtsa_vin_decode` | 5 ($0.005) | Decodes a 17-character VIN through the NHTSA vPIC API: make, model, model year, trim, body class, vehicle type, drive type, engine cylind... |
+| `nhtsa_recalls_lookup` | 5 ($0.005) | Looks up US vehicle safety recalls from NHTSA by make, model and model year, or by an NHTSA campaign number. Returns campaign number, man... |
+| `cpsc_recalls_search` | 5 ($0.005) | Searches US Consumer Product Safety Commission recalls (SaferProducts.gov recall web service) by recall title words, product name, manufa... |
+| `fema_disaster_declarations` | 5 ($0.005) | Lists federal disaster declarations from OpenFEMA (DisasterDeclarationsSummaries v2) filtered by two-letter state, incident type (Fire, F... |
+| `treasury_fiscaldata_query` | 5 ($0.005) | Reads a curated set of US Treasury Fiscal Data datasets: debt_to_penny (total public debt), avg_interest_rates, exchange_rates (Treasury... |
+| `wikidata_entity_lookup` | 5 ($0.005) | Searches Wikidata for entities by name (returns QID, label, description) or fetches one entity by QID with labels, description, aliases,... |
+| `rest_countries_lookup` | 5 ($0.005) | Looks up countries via the open REST Countries API by ISO code (alpha-2/alpha-3), name, currency code or region. Returns official and com... |
+| `rdap_domain_lookup` | 5 ($0.005) | Looks up a domain through RDAP (the standard successor to WHOIS) via the public rdap.org redirector to the registry's own RDAP server. Re... |
+| `brreg_company_search` | 5 ($0.005) | Searches the Norwegian Central Coordinating Register for Legal Entities (Enhetsregisteret, Brønnøysund Register Centre) by name or looks... |
+| `public_holidays_lookup` | 5 ($0.005) | Public holidays for a country (ISO alpha-2) and year via the open Nager.Date API (MIT licensed). Returns date, local and English name, wh... |
+| `bank_of_canada_fx` | 5 ($0.005) | Daily Bank of Canada exchange rates for CAD against a foreign currency (USD, EUR, GBP, JPY, AUD, CHF, CNY, MXN, INR and others in the FX<... |
+| `nasa_power_climatology` | 10 ($0.010) | Returns NASA POWER monthly climatology (long-term averages, annual column ANN) for any latitude/longitude: T2M (2 m air temperature C), T... |

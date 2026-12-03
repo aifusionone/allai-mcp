@@ -3,7 +3,7 @@
   "name": "com.allaiforms/allai-api",
   "title": "All AI LLC API: documents, PDFs, codes and data",
   "description": "PDF invoice, fill PDF form, merge PDF, markdown to PDF, job hazard analysis, CSV to Excel",
-  "version": "0.1.50",
+  "version": "0.1.52",
   "repository": {
     "url": "https://github.com/aifusionone/allai-mcp",
     "source": "github"
