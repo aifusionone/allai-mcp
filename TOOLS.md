@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.52 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.53 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -1199,3 +1199,4 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.52 (Dec 
 | `public_holidays_lookup` | 5 ($0.005) | Public holidays for a country (ISO alpha-2) and year via the open Nager.Date API (MIT licensed). Returns date, local and English name, wh... |
 | `bank_of_canada_fx` | 5 ($0.005) | Daily Bank of Canada exchange rates for CAD against a foreign currency (USD, EUR, GBP, JPY, AUD, CHF, CNY, MXN, INR and others in the FX<... |
 | `nasa_power_climatology` | 10 ($0.010) | Returns NASA POWER monthly climatology (long-term averages, annual column ANN) for any latitude/longitude: T2M (2 m air temperature C), T... |
+
