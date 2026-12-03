@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.35 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.40 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -607,3 +607,203 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.35 (Dec 
 | `state_machine_check` | 6 ($0.006) | Sanity-checks a workflow or lifecycle definition before an agent relies on it (order status, ticket states, approval flows, agent task gr... |
 | `temperature_sensor_calc` | 6 ($0.006) | Converts raw sensor measurements to temperature the way firmware does, so an agent can check a reading, a calibration or a wiring assumpt... |
 | `vector_similarity` | 6 ($0.006) | Does the vector math for retrieval and clustering steps in an agent pipeline once you already have embeddings. Pass a query vector and up... |
+| `keccak256_hash` | 5 ($0.005) | Computes the Keccak-256 hash Ethereum uses for addresses, function selectors, event topics and storage slots, or standard NIST SHA3-256, ... |
+| `evm_function_selector` | 5 ($0.005) | Turns a Solidity signature into its canonical form and Keccak-256 identifiers. Accepts 'transfer(address,uint256)', 'function transfer(ad... |
+| `evm_abi_codec` | 7 ($0.007) | Encodes values to ABI hex or decodes ABI hex back to values for a list of Solidity types (uintN, intN, address, bool, bytesN, bytes, stri... |
+| `ens_namehash` | 5 ($0.005) | Computes the ENS namehash (EIP-137), the labelhash of each label and the DNS wire encoding for up to 50 names such as vitalik.eth. Names ... |
+| `rlp_codec` | 5 ($0.005) | Encodes nested arrays of items to RLP hex, or decodes RLP hex to nested arrays of 0x hex byte strings. For encode, a string starting 0x w... |
+| `evm_tx_decode` | 7 ($0.007) | Decodes the hex of a raw signed transaction (type 0 legacy with EIP-155 chain id, type 1, type 2, type 3 blob). Returns the transaction h... |
+| `eip712_hash` | 8 ($0.008) | Takes standard EIP-712 typed data JSON (types, primaryType, domain, message) and returns the encoded type string, type hash, domain separ... |
+| `evm_gas_cost_calc` | 5 ($0.005) | Computes the real fee of an Ethereum-style transaction from gas used and either a legacy gas price or EIP-1559 fields. The effective gas ... |
+| `merkle_tree` | 8 ($0.008) | Builds a Merkle tree over up to 256 leaves (text or 0x hex) and returns the root plus inclusion proofs for chosen leaf indexes, or verifi... |
+| `hash_chain_audit` | 7 ($0.007) | Builds a SHA-256 hash chain over up to 500 log entries (each hash = SHA-256 of the previous hash, a newline and the canonical JSON of the... |
+| `uuid_namespace_generate` | 5 ($0.005) | Generates name-based UUID v5 identifiers (RFC 4122/9562): the same namespace and name always give the same UUID, so agents can create sta... |
+| `jwk_thumbprint` | 6 ($0.006) | Computes the RFC 7638 JSON Web Key thumbprint of a public JWK: required members only, sorted, compact JSON, then SHA-256 (or SHA-384/512)... |
+| `signature_verify` | 8 ($0.008) | Checks a digital signature over a message with WebCrypto. Algorithms: ed25519, es256 (ECDSA P-256 SHA-256, raw r//s or DER signature), rs... |
+| `cvss_calc` | 8 ($0.008) | Parses a CVSS vector such as CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H and computes the base score, temporal score (E, RL, RC), enviro... |
+| `purl_parse` | 5 ($0.005) | Parses a package URL such as pkg:npm/%40scope/name@1.2.3?arch=x86#sub/path into type, namespace, name, version, qualifiers and subpath wi... |
+| `spdx_expression` | 6 ($0.006) | Parses an SPDX license expression such as '(MIT OR Apache-2.0) AND BSD-3-Clause' or 'GPL-2.0-only WITH Classpath-exception-2.0', validate... |
+| `docker_ref_parse` | 5 ($0.005) | Splits image references like nginx, ghcr.io/org/app:1.2 or registry:5000/a/b@sha256:... into registry, repository, tag and digest using t... |
+| `git_url_parse` | 5 ($0.005) | Parses git remotes such as git@github.com:org/repo.git, https://user@host/group/sub/repo.git or ssh://git@host:2222/org/repo into protoco... |
+| `k8s_quantity` | 5 ($0.005) | Parses Kubernetes quantities (500m, 0.5, 2 for CPU; 128Mi, 1Gi, 1G, 129e6 for memory) into exact millicores or bytes, converts to canonic... |
+| `smtp_bounce_classify` | 6 ($0.006) | Reads an SMTP reply or a bounce (DSN) text, extracts the basic code (550) and the enhanced status code (5.1.1), explains both and classif... |
+| `openapi_diff` | 10 ($0.01) | Compares an old and a new OpenAPI 3.x document (JSON) and lists breaking and non-breaking changes the way API governance tools do: remove... |
+| `graphql_query_analyze` | 7 ($0.007) | Parses a GraphQL document (queries, mutations, subscriptions and fragments, no schema needed) and reports operations, maximum selection d... |
+| `proto_schema_parse` | 8 ($0.008) | Parses a .proto file (proto2 or proto3) into JSON: syntax, package, imports, options, messages (nested, oneof, map, repeated, optional, r... |
+| `sql_risk_lint` | 6 ($0.006) | Statically reviews SQL (any dialect) before an agent runs it: UPDATE or DELETE without WHERE, DROP/TRUNCATE, ALTER ... DROP COLUMN, GRANT... |
+| `dns_zone_parse` | 7 ($0.007) | Parses a DNS zone file (BIND format with $ORIGIN, $TTL, parentheses continuation, relative names, A, AAAA, CNAME, MX, NS, TXT, SRV, CAA, ... |
+| `well_known_port_lookup` | 5 ($0.005) | Looks up ports or service names in a table of about 110 well-known and common service ports (SSH, SMTP, DNS, HTTPS, databases, brokers, K... |
+| `dmarc_report_parse` | 8 ($0.008) | Parses a DMARC aggregate report XML (as received at your rua address) into reporter, report id, date range, published policy, a per-sourc... |
+| `security_txt_validate` | 5 ($0.005) | Validates the text of a /.well-known/security.txt file against RFC 9116: required Contact (mailto, https or tel URI) and Expires (RFC 333... |
+| `ads_txt_validate` | 5 ($0.005) | Validates ads.txt or app-ads.txt content: each record must be domain, account id, DIRECT or RESELLER and an optional 16-hex-character cer... |
+| `web_manifest_check` | 6 ($0.006) | Validates a web app manifest (manifest.webmanifest JSON): name or short_name, start_url, scope, display mode, orientation, theme and back... |
+| `hreflang_check` | 8 ($0.008) | Audits hreflang annotations for a set of pages. Give each page URL and its alternates; the tool validates each code (ISO 639-1 language w... |
+| `jsonld_validate` | 7 ($0.007) | Validates JSON-LD (single object, @graph or array) against the required and recommended properties of 20 common schema.org types used for... |
+| `rss_atom_parse` | 7 ($0.007) | Parses an RSS 2.0, Atom 1.0 or RSS 1.0 feed text into channel metadata and up to 200 items (title, link, id/guid, date normalized to ISO ... |
+| `opml_parse` | 5 ($0.005) | Parses an OPML subscription list (from a feed reader or podcast app) into a flat list of feeds with their folder path, title, feed URL (x... |
+| `vcard_parse` | 6 ($0.006) | Parses vCard text with one or many contacts into structured JSON: formatted name, structured name, organization, title, emails, phones, a... |
+| `geojson_stats` | 8 ($0.008) | Validates a GeoJSON object (RFC 7946: FeatureCollection, Feature, geometries, GeometryCollection) and reports feature counts by geometry ... |
+| `wkt_convert` | 6 ($0.006) | Converts Well-Known Text geometries (POINT, LINESTRING, POLYGON, MULTIPOINT, MULTILINESTRING, MULTIPOLYGON, GEOMETRYCOLLECTION, EMPTY, Z/... |
+| `polyline_codec` | 5 ($0.005) | Encodes a list of latitude/longitude pairs into the Google encoded polyline format (precision 5 for Google Maps and OSRM default, precisi... |
+| `plus_code_codec` | 6 ($0.006) | Converts latitude and longitude to an Open Location Code (Plus Code) of 2 to 15 digits, or decodes a full Plus Code to its bounding box, ... |
+| `consistent_hash_ring` | 7 ($0.007) | Assigns keys to nodes using a consistent-hash ring with virtual nodes, rendezvous (highest random weight) hashing or jump consistent hash... |
+| `lru_cache_sim` | 7 ($0.007) | Replays a sequence of cache keys through LRU, LFU, FIFO, CLOCK and the offline-optimal Belady policy for a given capacity (or several cap... |
+| `crdt_merge` | 7 ($0.007) | Merges replica states of common conflict-free replicated data types and returns the converged value: g_counter (per-replica maxima), pn_c... |
+| `json_stats` | 6 ($0.006) | Profiles a JSON document: total size in bytes, maximum depth, node counts by type, number of objects, arrays and keys, the most frequent ... |
+| `punycode_codec` | 5 ($0.005) | Converts internationalized domain names between Unicode and ASCII (xn--) form using RFC 3492 Punycode per label, for up to 100 domains. L... |
+| `csv_sniff_dialect` | 6 ($0.006) | Detects how a delimited text file is formatted before you parse it: delimiter (comma, semicolon, tab, pipe, colon), quote character, line... |
+| `xml_xpath_query` | 8 ($0.008) | Runs XPath expressions against XML text without a server: absolute and descendant paths (/a/b, //b), wildcard, attribute selection (@id),... |
+| `properties_convert` | 5 ($0.005) | Converts Java .properties text (key=value, key:value, # and ! comments, line continuation with backslash, \uXXXX and escapes) to JSON, op... |
+| `systemd_unit_lint` | 6 ($0.006) | Parses a systemd .service, .timer or .socket unit and flags common mistakes: missing ExecStart, Type mismatches, Restart without RestartS... |
+| `nginx_conf_parse` | 8 ($0.008) | Parses an nginx.conf (nested blocks, directives, quoted values, include lines, comments) into a tree and extracts servers with listen por... |
+| `editorconfig_resolve` | 5 ($0.005) | Given the text of an .editorconfig file and a list of file paths, computes the effective properties (indent_style, indent_size, tab_width... |
+| `annuity_solver` | 6 ($0.006) | Solves the standard time-value-of-money equation pv*(1+r)^n + pmt*(1+r*type)*((1+r)^n-1)/r + fv = 0 for whichever one of pv, fv, pmt, n o... |
+| `effective_rate_convert` | 5 ($0.005) | Converts between nominal annual rate (APR) with any compounding frequency, effective annual rate (EAR/APY), the per-period rate, the cont... |
+| `wacc_calc` | 5 ($0.005) | Computes WACC from market value of equity, debt and optional preferred stock, their costs and the tax rate, with the weight of each compo... |
+| `capm_calc` | 6 ($0.006) | Calculates the CAPM expected return rf + beta*(Rm - rf) from a beta you give, or estimates beta, annualized alpha, correlation and R-squa... |
+| `dcf_valuation` | 8 ($0.008) | Values a business from explicit free cash flow forecasts: discounts each year (end-year or mid-year), adds a terminal value from a perpet... |
+| `ddm_valuation` | 5 ($0.005) | Values a stock from dividends: single-stage Gordon growth (D1/(r-g)), two-stage (a high-growth period then stable growth), or solves the ... |
+| `dupont_analysis` | 5 ($0.005) | Breaks return on equity into its drivers. Three-step: net margin x asset turnover x equity multiplier. Five-step (give pretax income, EBI... |
+| `altman_z_calc` | 5 ($0.005) | Computes the Altman bankruptcy-risk Z-score from balance sheet and income ratios with the original public-manufacturing model, the Z' pri... |
+| `piotroski_f_score` | 6 ($0.006) | Scores a company 0 to 9 on the nine Piotroski signals using current and prior year figures: positive net income, positive operating cash ... |
+| `yield_curve_interp` | 5 ($0.005) | Given a set of (maturity in years, zero rate in percent) points, interpolates the zero rate at requested maturities by linear or log-line... |
+| `fx_forward_calc` | 5 ($0.005) | Computes the theoretical forward exchange rate from spot and the two interest rates (covered interest parity, simple or compounded, with ... |
+| `twr_mwr_calc` | 6 ($0.006) | Calculates a portfolio's time-weighted return by chaining sub-period returns around external cash flows, and the money-weighted return (i... |
+| `risk_return_stats` | 6 ($0.006) | From periodic returns computes total and annualized return, volatility, Sharpe, Sortino, maximum drawdown with its length, Calmar, best/w... |
+| `var_cvar_calc` | 6 ($0.006) | Estimates VaR and CVaR (expected shortfall) at 90/95/99% from a return history using historical simulation, the normal (variance-covarian... |
+| `portfolio_stats` | 7 ($0.007) | From asset weights, expected returns and either a covariance matrix or volatilities plus a correlation matrix, computes portfolio expecte... |
+| `kelly_calc` | 4 ($0.004) | Computes the Kelly fraction for a binary bet (win probability, payout odds), for a list of discrete outcomes with probabilities (numeric ... |
+| `day_count_calc` | 5 ($0.005) | Computes the year fraction and day count between two dates for the standard conventions (30/360 US, 30E/360 Eurobond, ACT/360, ACT/365 Fi... |
+| `cap_table_round` | 8 ($0.008) | Models a priced equity round on an existing cap table. Give holders and shares, the pre-money valuation and investment (or post-money and... |
+| `safe_conversion_calc` | 7 ($0.007) | Computes how SAFEs or convertible notes convert at a priced round: the conversion price under the valuation cap and the discount (the low... |
+| `vesting_schedule_calc` | 4 ($0.004) | Builds a vesting schedule from a grant date, total shares, vesting length, cliff and cadence (monthly, quarterly, annual), optionally wit... |
+| `runway_calc` | 4 ($0.004) | Computes net burn and runway from cash on hand and monthly revenue and expenses, projecting month by month with optional revenue growth a... |
+| `journal_entry_validate` | 5 ($0.005) | Validates double-entry journal entries: each entry's debits must equal its credits (to the cent), amounts must be positive, accounts must... |
+| `fx_triangular_arbitrage` | 5 ($0.005) | Given a table of quoted exchange rates (bid/ask or mid) it finds every 3-currency cycle, computes the round-trip multiplier after per-leg... |
+| `lease_vs_buy_calc` | 6 ($0.006) | Compares leasing against buying with a loan or cash: monthly payments, total cash out, residual or resale value, tax effects (optional) a... |
+| `real_return_calc` | 3 ($0.003) | Converts nominal return to real return with the exact Fisher equation, adjusts for tax on gains/interest and fees, computes the purchasin... |
+| `loan_affordability_calc` | 5 ($0.005) | Computes the maximum loan principal and purchase price from gross income, existing monthly debt payments, rate, term, down payment, prope... |
+| `option_payoff_calc` | 5 ($0.005) | Builds the expiry payoff of any combination of long/short calls, puts and stock legs (covered calls, spreads, straddles, strangles, condo... |
+| `working_capital_cycle` | 4 ($0.004) | Computes days sales outstanding, days inventory outstanding, days payables outstanding and the cash conversion cycle from receivables, in... |
+| `country_lookup` | 3 ($0.003) | Looks up countries by ISO 3166-1 alpha-2, alpha-3, numeric code, calling code or (partial, accent-insensitive) name, up to 50 queries at ... |
+| `currency_lookup` | 3 ($0.003) | Looks up currencies by alphabetic code, numeric code or name and returns the ISO 4217 code, numeric code, name and the number of minor-un... |
+| `bcp47_tool` | 3 ($0.003) | Parses language tags (en-US, zh-Hant-TW, sr-Latn-RS, es-419), checks well-formedness per RFC 5646 and that the language, script and regio... |
+| `incoterms_lookup` | 2 ($0.002) | Returns the Incoterms 2020 rule(s) you ask for, or a comparison of all eleven (EXW, FCA, CPT, CIP, DAP, DPU, DDP, FAS, FOB, CFR, CIF) wit... |
+| `hs_code_check` | 4 ($0.004) | Validates a Harmonized System tariff code (accepts 2, 4, 6, 8, 10 digits with dots or spaces), identifies the HS section and chapter titl... |
+| `mcc_lookup` | 2 ($0.002) | Looks up ISO 18245 merchant category codes (the 4-digit codes used by card networks) by code or by keyword in the description, and tells ... |
+| `industry_code_lookup` | 2 ($0.002) | Looks up NAICS 2022 two-digit sectors and ISIC Rev.4 sections by code or keyword and crosswalks the NAICS sector to its ISIC section(s). ... |
+| `fix_message_parse` | 5 ($0.005) | Parses raw FIX (tag=value, SOH, ^A or / separated) messages: lists every field with the standard tag name and decoded enum meaning (side,... |
+| `ofx_parse` | 5 ($0.005) | Parses Open Financial Exchange downloads (.ofx, .qfx) from banks and card issuers in either the older SGML or newer XML form: account (ba... |
+| `qif_parse` | 3 ($0.003) | Parses QIF exports (!Type:Bank, CCard, Cash, Oth A/L, Invst): date (including the MM/DD'YY and DD/MM/YYYY variants, auto-detecting day-fi... |
+| `edifact_parse` | 6 ($0.006) | Parses a UN/EDIFACT interchange: honours the UNA service string advice (separators and release character), splits segments, data elements... |
+| `mrz_parse` | 5 ($0.005) | Parses the machine readable zone of passports (2 lines of 44), ID cards (3x30 TD1, 2x36 TD2): document type, issuing state, surname and g... |
+| `vin_decode` | 4 ($0.004) | Validates a 17-character Vehicle Identification Number (no I, O or Q), verifies the North American check digit (position 9, weights per 4... |
+| `business_tax_id_check` | 6 ($0.006) | Validates company and individual tax identification numbers by format and check digit without contacting any registry: GB VAT, DE USt-IdN... |
+| `check_digit_calc` | 3 ($0.003) | Calculates the check digit(s) for a body of digits or verifies a full number, for Luhn, Verhoeff, Damm, GS1 mod 10 (EAN-13, UPC-A, GTIN-1... |
+| `swift_charset_clean` | 3 ($0.003) | Converts free text (names, addresses, remittance info) to the restricted SWIFT MT 'X' and SEPA character set (a-z A-Z 0-9 / - ? : ( ) . ,... |
+| `scholarly_id_check` | 3 ($0.003) | Detects and validates ISBN-10 and ISBN-13 (with conversion between them and the correct hyphen-free forms), ISSN (8 characters, mod 11), ... |
+| `contribution_margin_mix` | 5 ($0.005) | Takes each product's price, variable cost and expected unit volume (or mix share) plus total fixed costs and computes per-product and wei... |
+| `interest_accrual_schedule` | 6 ($0.006) | Computes the interest accrued over a date range on a principal with one or more rate periods (a rate that changes on given dates), under ... |
+| `payment_allocate` | 5 ($0.005) | Applies one incoming payment to open items using a rule: oldest first (FIFO by due date), newest first, largest first, smallest first, pr... |
+| `expected_credit_loss_calc` | 7 ($0.007) | Computes expected credit loss for exposures from probability of default, loss given default and exposure at default, discounted at the ef... |
+| `debt_payoff_plan` | 6 ($0.006) | Compares paying off multiple debts by the avalanche (highest rate first), snowball (smallest balance first) or your own order given each ... |
+| `ranking_metrics` | 5 ($0.005) | Evaluates ranked results for search, recommenders and RAG retrieval. For each query give the relevance grades of the returned items in ra... |
+| `calibration_ece` | 5 ($0.005) | Measures how well predicted probabilities match outcomes: expected and maximum calibration error over equal-width or equal-count bins, Br... |
+| `roc_auc_curve` | 5 ($0.005) | From classifier scores and binary labels computes ROC AUC (exact, tie-aware Mann-Whitney), average precision (PR AUC), the ROC and PR cur... |
+| `kappa_agreement` | 6 ($0.006) | Measures how much annotators agree beyond chance. Cohen's kappa (two raters, plain and linear/quadratic weighted for ordinal labels) from... |
+| `bootstrap_ci` | 6 ($0.006) | Resamples your data with replacement (deterministic, seeded) to build percentile and basic bootstrap confidence intervals and the standar... |
+| `correlation_matrix` | 5 ($0.005) | Computes the pairwise correlation matrix for up to 15 named columns (up to 2,000 rows) using Pearson, Spearman rank or Kendall tau-b, wit... |
+| `ols_regression` | 8 ($0.008) | Fits an ordinary least squares model y = b0 + b1 x1 + ... for up to 10 predictors and 2,000 rows: coefficients with standard errors, t st... |
+| `kmeans_cluster` | 7 ($0.007) | Clusters up to 500 points in up to 8 dimensions into k groups using seeded k-means++ initialization and Lloyd iterations: assignments, ce... |
+| `pca_basic` | 7 ($0.007) | Runs PCA on up to 500 rows and 10 numeric columns: centers (and optionally standardizes) the data, eigen-decomposes the covariance or cor... |
+| `distribution_calc` | 4 ($0.004) | Evaluates normal, Student t, chi-square, F, exponential, uniform, gamma, beta, binomial, Poisson and geometric distributions: density or ... |
+| `combinatorics_calc` | 3 ($0.003) | Computes exact big-integer results (not floating point) for n!, permutations nPr, combinations nCr, combinations with repetition, multino... |
+| `dice_probability` | 4 ($0.004) | Parses tabletop dice notation (3d6+2, 4d6kh3, 2d20kh1 for advantage, 2d20kl1 for disadvantage, d100, 1d8+1d6+3) and returns the exact pro... |
+| `survey_sample_size` | 4 ($0.004) | Calculates the sample size for estimating a proportion or a mean to a margin of error at your confidence level (with finite population co... |
+| `curve_fit` | 6 ($0.006) | Fits y = f(x) to your points with linear, quadratic, cubic, polynomial (degree up to 6), exponential (a*e^(bx)), power (a*x^b) or logarit... |
+| `knapsack_solve` | 5 ($0.005) | Finds the best set of items for a weight (or budget, time, space) limit by exact dynamic programming: each item has a weight, a value and... |
+| `bin_pack_solve` | 5 ($0.005) | Packs items of given sizes into the fewest bins of a fixed capacity using first-fit decreasing, best-fit decreasing and next-fit, returns... |
+| `hungarian_assign` | 6 ($0.006) | Solves the assignment problem exactly for a cost or profit matrix up to 60x60 (rectangular allowed): who does which task so the total cos... |
+| `lp_simplex_solve` | 8 ($0.008) | Solves linear programs with up to 20 variables and 30 constraints (variables >= 0) using a two-phase simplex method with Bland's rule: re... |
+| `tsp_heuristic` | 6 ($0.006) | Finds a short round trip (or open path) through up to 80 stops: exact (Held-Karp) for 12 or fewer stops, otherwise nearest-neighbour foll... |
+| `cutting_stock_1d` | 6 ($0.006) | Plans how to cut required piece lengths (with quantities) from stock bars of one length, accounting for saw kerf: first-fit-decreasing an... |
+| `interval_schedule_solve` | 5 ($0.005) | Solves four classic interval problems on up to 500 time ranges (numbers or ISO date-times): choose the non-overlapping subset with maximu... |
+| `reliability_calc` | 5 ($0.005) | Converts between availability and downtime (the 'nines': 99.9% = 8.76 hours a year), computes availability from MTBF and MTTR, and system... |
+| `apdex_calc` | 3 ($0.003) | Computes the Apdex score (satisfied up to T, tolerating up to 4T, frustrated above) from a list of response times, the rating band (excel... |
+| `slo_burn_rate` | 5 ($0.005) | Turns an SLO target (e.g. 99.9% over 30 days) and observed good/total events or error rates into the error budget, the burn rate (how man... |
+| `latency_histogram_merge` | 6 ($0.006) | Merges cumulative histogram buckets (le, count) from many instances or time slices, adds them bucket-wise (same boundaries) and estimates... |
+| `capacity_headroom` | 5 ($0.005) | From current utilization, a growth rate (compound percent per month, or linear units per month) and a safe ceiling, computes the months u... |
+| `amdahl_gustafson` | 3 ($0.003) | Computes the speedup limit from the parallel fraction p and processor count n by Amdahl's law (fixed workload) and by Gustafson's law (sc... |
+| `bandwidth_transfer_time` | 4 ($0.004) | Computes how long a file or backup takes over a link (bits per second with protocol overhead and utilization), the bandwidth needed to mo... |
+| `queueing_models` | 6 ($0.006) | Computes steady-state metrics for common queues from arrival rate and service rate: utilization, probability the system is empty, average... |
+| `ohms_law` | 2 ($0.002) | Give any two of voltage, current, resistance and power and get the other two (V=IR, P=VI, P=I²R, P=V²/R), with the unit prefixes spelled ... |
+| `voltage_divider` | 3 ($0.003) | Computes the output of a resistor divider (Vout = Vin x R2/(R1+R2)), the effect of a load resistance, the divider current and power, or f... |
+| `rc_filter` | 4 ($0.004) | For RC and RL low-pass or high-pass filters computes the -3 dB cutoff frequency, time constant, 10-90% rise time, and the gain (dB and ra... |
+| `led_resistor` | 2 ($0.002) | Computes the current-limiting resistor for an LED from the supply voltage, LED forward voltage and desired current: exact value, nearest ... |
+| `awg_wire` | 4 ($0.004) | Converts American Wire Gauge to diameter and cross-section (mm and mils, mm²), finds the AWG for a diameter or area, and computes copper ... |
+| `resistor_code` | 3 ($0.003) | Decodes 4-, 5- and 6-band resistor colour codes to ohms, tolerance and temperature coefficient, encodes a value to its colour bands (4 or... |
+| `timer_555_calc` | 4 ($0.004) | Computes the output of a classic 555 / NE555 / LM555 timer circuit: astable (R1, R2, C gives frequency, high and low times and duty cycle... |
+| `pcb_trace_width` | 4 ($0.004) | Calculates the minimum trace width for a current and allowed temperature rise using the IPC-2221 formula (external and internal layers, a... |
+| `print_dpi_calc` | 3 ($0.003) | Converts between pixels, inches, millimetres and DPI: the pixels you need for a print size (A-series, Letter, photo sizes or custom) at a... |
+| `palette_generate` | 4 ($0.004) | From one base hex colour builds colour-harmony sets (complementary, analogous, triadic, tetradic, split-complementary, monochromatic) and... |
+| `color_mix` | 3 ($0.003) | Mixes two or more hex colours with weights in sRGB (what most tools do), linear light (physically correct light mixing) or OKLab (percept... |
+| `sentence_split` | 2 ($0.002) | Splits text into sentences without breaking on abbreviations (Dr., e.g., U.S., p.m.), decimals (3.14), ellipses, initials, URLs and closi... |
+| `ngram_top` | 3 ($0.003) | Counts the most frequent words, bigrams, trigrams (up to 4-grams) or character n-grams in a text, with optional stop-word removal, case f... |
+| `near_duplicate_cluster` | 7 ($0.007) | Finds near-duplicate documents in a batch (up to 100 texts, 20,000 characters each): word or character shingles, exact Jaccard similarity... |
+| `text_diff` | 4 ($0.004) | Compares two texts and returns the exact differences by line, word or character using a longest-common-subsequence algorithm: a unified d... |
+| `network_flow_solve` | 7 ($0.007) | Solves flow problems on a directed network you provide (up to 200 nodes and 2,000 edges): maximum flow from source to sink with the flow ... |
+| `lens_dof_calc` | 3 ($0.003) | Computes depth of field (near and far limits, total DOF, in-focus fractions), hyperfocal distance, and horizontal, vertical and diagonal ... |
+| `photo_exposure_calc` | 2 ($0.002) | Computes exposure value from aperture, shutter speed and ISO, solves for the missing one of aperture, shutter or ISO to hit a target EV, ... |
+| `easter_feast_dates` | 2 ($0.002) | Computes Western (Gregorian) and Eastern Orthodox Easter and every date that moves with it: Mardi Gras, Ash Wednesday, Palm Sunday, Maund... |
+| `age_calc` | 2 ($0.002) | Calculates exact age from a birth date to any date (default today): years, months and days with month-end clamping, total months, weeks a... |
+| `epoch_convert` | 2 ($0.002) | Converts one timestamp between Unix seconds/ms/us/ns, Windows FILETIME, WebKit/Chrome microseconds, NTP seconds, .NET ticks, Apple Cocoa ... |
+| `nato_phonetic` | 1 ($0.001) | Spells text letter by letter with the NATO/ICAO phonetic alphabet (or the older LAPD/APCO alphabet) including digits with the ICAO radio ... |
+| `plural_inflect` | 1 ($0.001) | Pluralizes or singularizes up to 200 English nouns with a built-in table of about 150 irregular and uncountable words (children, cacti, a... |
+| `title_case_smart` | 1 ($0.001) | Converts headlines and titles to AP, Chicago, APA or MLA title case (or sentence case): keeps small words lowercase except first, last an... |
+| `emoji_extract` | 1 ($0.001) | Finds every emoji in a text using grapheme segmentation, so ZWJ families, skin-tone modifiers, flags (decoded to country codes) and keyca... |
+| `wordplay_check` | 1 ($0.001) | Checks a text or a pair or group of texts for palindromes (ignoring case, spaces and punctuation), anagrams (two texts, or groups within ... |
+| `text_entropy_huffman` | 3 ($0.003) | Computes Shannon entropy (bits per symbol) of a text by character or UTF-8 byte (or from a symbol frequency map), the theoretical minimum... |
+| `seeded_shuffle_sample` | 2 ($0.002) | Uses a seeded generator so the same seed always gives the same result: shuffle a list, draw k items without replacement, draw with replac... |
+| `secret_santa_draw` | 3 ($0.003) | Assigns each participant someone to give a gift to, reproducibly from a seed: nobody draws themselves, optional exclusion pairs (partners... |
+| `team_balance_split` | 3 ($0.003) | Splits players into 2 to 20 teams so the total skill is as even as possible: snake draft followed by pairwise swap optimization, reproduc... |
+| `ieee754_decode` | 2 ($0.002) | Shows exactly how a number is stored in binary16 (half), bfloat16, binary32 (float) or binary64 (double): sign, exponent and fraction bit... |
+| `polynomial_calc` | 3 ($0.003) | Works with polynomials from coefficient lists (highest power first): evaluates at points (Horner), adds, subtracts, multiplies, divides w... |
+| `numeric_calculus` | 5 ($0.005) | Evaluates a formula you type (x, y, t, pi, e, sin, cos, exp, ln, sqrt, ^): definite integral by adaptive Simpson with error estimate, der... |
+| `interpolate_calc` | 3 ($0.003) | Estimates values between known (x, y) data points with linear, natural cubic spline, shape-preserving PCHIP (no overshoot), Lagrange poly... |
+| `fft_spectrum` | 5 ($0.005) | Runs a radix-2 FFT on up to 4,096 samples (zero-padded to a power of two) with optional Hann, Hamming or Blackman window, and returns the... |
+| `peak_detect` | 3 ($0.003) | Finds local maxima (and optionally minima) in a numeric series with topographic prominence, width at half prominence, optional minimum he... |
+| `truth_table_minimize` | 4 ($0.004) | Parses a boolean expression (AND, OR, NOT, XOR, ->, <->; symbols & / ! ^ or words) with up to 8 variables and returns the truth table, mi... |
+| `cellular_automaton_sim` | 3 ($0.003) | Simulates a 1-D elementary cellular automaton (any Wolfram rule 0-255, width up to 200, 200 steps, single-cell, seeded random or custom s... |
+| `permutation_rank` | 3 ($0.003) | Works with permutations of up to 20 items: the n-th permutation in lexicographic order, the rank of a given arrangement, the next and pre... |
+| `molar_mass_calc` | 2 ($0.002) | Parses a chemical formula with parentheses, brackets and hydrates (Ca(OH)2, Al2(SO4)3, CuSO4·5H2O) and returns molar mass in g/mol, atom ... |
+| `periodic_element_lookup` | 1 ($0.001) | Looks up any of the 118 elements by symbol, name or atomic number, or lists a group, period or block, returning atomic number, standard a... |
+| `chem_equation_balance` | 4 ($0.004) | Balances a chemical equation written like 'Fe + O2 -> Fe2O3' (parentheses and hydrates supported) by solving the atom-conservation system... |
+| `solution_chem_calc` | 3 ($0.003) | Solves common lab calculations: molarity from mass, molar mass and volume; dilution (C1V1 = C2V2, any unknown); pH or pOH from concentrat... |
+| `projectile_motion_calc` | 2 ($0.002) | Computes ballistic flight without air drag from launch speed, angle and launch height on Earth, Moon, Mars or a custom gravity: time of f... |
+| `oscillator_calc` | 2 ($0.002) | Computes natural frequency, period and angular frequency for a spring-mass system, a simple pendulum including the exact large-amplitude ... |
+| `orbit_kepler_calc` | 3 ($0.003) | Computes circular and elliptical orbit properties around Earth, Moon, Mars, Venus, Jupiter, Mercury, the Sun or a custom body: orbital pe... |
+| `beam_deflection_calc` | 4 ($0.004) | Calculates maximum deflection, slope, reactions, maximum bending moment and bending stress for simply supported or cantilever beams under... |
+| `gear_belt_calc` | 3 ($0.003) | Calculates the overall ratio, output speed and torque for a gear or pulley train (teeth or diameters per stage, with efficiency), the pit... |
+| `bolt_torque_calc` | 2 ($0.002) | Calculates the tightening torque for a metric bolt from size, property class and lubrication (nut factor K), using the standard T = K x D... |
+| `pipe_flow_calc` | 4 ($0.004) | Computes fluid flow in a full pipe: velocity, Reynolds number, flow regime, Darcy friction factor (exact Colebrook iteration), major head... |
+| `heat_transfer_calc` | 4 ($0.004) | Calculates heat loss through a multi-layer wall or roof from layer materials (or conductivities) and thicknesses with optional surface fi... |
+| `acoustics_calc` | 2 ($0.002) | Adds or subtracts sound levels in decibels, converts sound pressure and intensity to dB SPL, predicts level at a distance (point or line ... |
+| `solar_pv_sizing_calc` | 3 ($0.003) | Sizes a solar system from daily energy use, local peak sun hours and system losses: array kW, number of panels, battery bank capacity for... |
+| `psychrometrics_calc` | 2 ($0.002) | From air temperature and relative humidity computes dew point (Magnus), wet-bulb (Stull), vapor pressure, absolute humidity, humidity rat... |
+| `music_theory_calc` | 3 ($0.003) | Builds correctly spelled scales and modes (major, minor, modes, pentatonic, blues), chords (triads, sevenths, ninths, sus, add9), the sev... |
+| `audio_timing_calc` | 2 ($0.002) | From a tempo gives the length in milliseconds and Hz of every note value from whole to 64th (straight, dotted and triplet) for delay and ... |
+| `tdee_macro_calc` | 2 ($0.002) | Estimates basal metabolic rate (Mifflin-St Jeor, Harris-Benedict, and Katch-McArdle with body fat), daily energy expenditure by activity ... |
+| `body_fat_calc` | 2 ($0.002) | Estimates body fat from tape measurements (US Navy circumference method using neck, waist, hip and height) and from BMI, age and sex (Deu... |
+| `due_date_calc` | 2 ($0.002) | Calculates the estimated due date (Naegele's rule with cycle-length adjustment, or 266 days from conception, or IVF embryo transfer plus ... |
+| `ranked_vote_tally` | 5 ($0.005) | Counts ranked ballots (up to 2,000 ballot groups and 12 candidates) with several methods side by side: instant-runoff rounds with elimina... |
+| `elo_rating_calc` | 2 ($0.002) | Computes Elo expected scores and rating updates for a game (win, draw or loss, with K-factor and optional margin-of-victory scaling), win... |
+| `colorblind_simulate` | 3 ($0.003) | Simulates how up to 20 hex colours look to people with protanopia, deuteranopia, tritanopia or total colour blindness (Machado 2009 model... |
+| `responsive_image_srcset_calc` | 2 ($0.002) | Builds a ready-to-paste img srcset and sizes attribute from the original pixel width, the CSS layout width at each breakpoint and the dev... |
+| `geodesic_polygon_area` | 3 ($0.003) | Computes the area of a polygon given as latitude/longitude vertices on a sphere (spherical excess, the method behind GIS area tools) in s... |
+| `map_tile_calc` | 2 ($0.002) | Converts between latitude/longitude and slippy-map tile numbers (z/x/y, Web Mercator as used by OSM, Google and Mapbox), returns the tile... |
+| `lottery_odds_calc` | 2 ($0.002) | Calculates exact odds for pick-k-of-n lotteries with an optional bonus ball pool (Powerball and Mega Millions presets or your own game): ... |
+| `maze_generate` | 3 ($0.003) | Generates a perfect maze (exactly one path between any two cells) from a seed with recursive backtracker (long winding corridors), Prim's... |
+| `braille_convert` | 1 ($0.001) | Converts English text to uncontracted (grade 1) Unicode braille with capital and number indicators, punctuation, and back from braille ch... |
+| `measurement_uncertainty_calc` | 4 ($0.004) | Propagates standard uncertainties through any formula of your measured values (first-order GUM method with exact partial derivatives by c... |
+| `stair_slope_calc` | 2 ($0.002) | Designs a staircase from total rise (risers, riser height, tread depth, 2R+T comfort check against the common 7.75 in / 10 in residential... |
+| `puzzle_generate` | 3 ($0.003) | Generates printable puzzles reproducibly: a word search grid (words hidden horizontally, vertically and diagonally, optionally backwards)... |
