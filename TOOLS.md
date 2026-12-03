@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.53 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.54 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -756,11 +756,11 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.53 (Dec 
 | `easter_feast_dates` | 2 ($0.002) | Computes Western (Gregorian) and Eastern Orthodox Easter and every date that moves with it: Mardi Gras, Ash Wednesday, Palm Sunday, Maund... |
 | `age_calc` | 2 ($0.002) | Calculates exact age from a birth date to any date (default today): years, months and days with month-end clamping, total months, weeks a... |
 | `epoch_convert` | 2 ($0.002) | Converts one timestamp between Unix seconds/ms/us/ns, Windows FILETIME, WebKit/Chrome microseconds, NTP seconds, .NET ticks, Apple Cocoa ... |
-| `nato_phonetic` | 1 ($0.001) | Spells text letter by letter with the NATO/ICAO phonetic alphabet (or the older LAPD/APCO alphabet) including digits with the ICAO radio ... |
-| `plural_inflect` | 1 ($0.001) | Pluralizes or singularizes up to 200 English nouns with a built-in table of about 150 irregular and uncountable words (children, cacti, a... |
-| `title_case_smart` | 1 ($0.001) | Converts headlines and titles to AP, Chicago, APA or MLA title case (or sentence case): keeps small words lowercase except first, last an... |
-| `emoji_extract` | 1 ($0.001) | Finds every emoji in a text using grapheme segmentation, so ZWJ families, skin-tone modifiers, flags (decoded to country codes) and keyca... |
-| `wordplay_check` | 1 ($0.001) | Checks a text or a pair or group of texts for palindromes (ignoring case, spaces and punctuation), anagrams (two texts, or groups within ... |
+| `nato_phonetic` | 2 ($0.002) | Spells text letter by letter with the NATO/ICAO phonetic alphabet (or the older LAPD/APCO alphabet) including digits with the ICAO radio ... |
+| `plural_inflect` | 2 ($0.002) | Pluralizes or singularizes up to 200 English nouns with a built-in table of about 150 irregular and uncountable words (children, cacti, a... |
+| `title_case_smart` | 2 ($0.002) | Converts headlines and titles to AP, Chicago, APA or MLA title case (or sentence case): keeps small words lowercase except first, last an... |
+| `emoji_extract` | 2 ($0.002) | Finds every emoji in a text using grapheme segmentation, so ZWJ families, skin-tone modifiers, flags (decoded to country codes) and keyca... |
+| `wordplay_check` | 2 ($0.002) | Checks a text or a pair or group of texts for palindromes (ignoring case, spaces and punctuation), anagrams (two texts, or groups within ... |
 | `text_entropy_huffman` | 3 ($0.003) | Computes Shannon entropy (bits per symbol) of a text by character or UTF-8 byte (or from a symbol frequency map), the theoretical minimum... |
 | `seeded_shuffle_sample` | 2 ($0.002) | Uses a seeded generator so the same seed always gives the same result: shuffle a list, draw k items without replacement, draw with replac... |
 | `secret_santa_draw` | 3 ($0.003) | Assigns each participant someone to give a gift to, reproducibly from a seed: nobody draws themselves, optional exclusion pairs (partners... |
@@ -775,7 +775,7 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.53 (Dec 
 | `cellular_automaton_sim` | 3 ($0.003) | Simulates a 1-D elementary cellular automaton (any Wolfram rule 0-255, width up to 200, 200 steps, single-cell, seeded random or custom s... |
 | `permutation_rank` | 3 ($0.003) | Works with permutations of up to 20 items: the n-th permutation in lexicographic order, the rank of a given arrangement, the next and pre... |
 | `molar_mass_calc` | 2 ($0.002) | Parses a chemical formula with parentheses, brackets and hydrates (Ca(OH)2, Al2(SO4)3, CuSO4·5H2O) and returns molar mass in g/mol, atom ... |
-| `periodic_element_lookup` | 1 ($0.001) | Looks up any of the 118 elements by symbol, name or atomic number, or lists a group, period or block, returning atomic number, standard a... |
+| `periodic_element_lookup` | 2 ($0.002) | Looks up any of the 118 elements by symbol, name or atomic number, or lists a group, period or block, returning atomic number, standard a... |
 | `chem_equation_balance` | 4 ($0.004) | Balances a chemical equation written like 'Fe + O2 -> Fe2O3' (parentheses and hydrates supported) by solving the atom-conservation system... |
 | `solution_chem_calc` | 3 ($0.003) | Solves common lab calculations: molarity from mass, molar mass and volume; dilution (C1V1 = C2V2, any unknown); pH or pOH from concentrat... |
 | `projectile_motion_calc` | 2 ($0.002) | Computes ballistic flight without air drag from launch speed, angle and launch height on Earth, Moon, Mars or a custom gravity: time of f... |
@@ -802,7 +802,7 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.53 (Dec 
 | `map_tile_calc` | 2 ($0.002) | Converts between latitude/longitude and slippy-map tile numbers (z/x/y, Web Mercator as used by OSM, Google and Mapbox), returns the tile... |
 | `lottery_odds_calc` | 2 ($0.002) | Calculates exact odds for pick-k-of-n lotteries with an optional bonus ball pool (Powerball and Mega Millions presets or your own game): ... |
 | `maze_generate` | 3 ($0.003) | Generates a perfect maze (exactly one path between any two cells) from a seed with recursive backtracker (long winding corridors), Prim's... |
-| `braille_convert` | 1 ($0.001) | Converts English text to uncontracted (grade 1) Unicode braille with capital and number indicators, punctuation, and back from braille ch... |
+| `braille_convert` | 2 ($0.002) | Converts English text to uncontracted (grade 1) Unicode braille with capital and number indicators, punctuation, and back from braille ch... |
 | `measurement_uncertainty_calc` | 4 ($0.004) | Propagates standard uncertainties through any formula of your measured values (first-order GUM method with exact partial derivatives by c... |
 | `stair_slope_calc` | 2 ($0.002) | Designs a staircase from total rise (risers, riser height, tread depth, 2R+T comfort check against the common 7.75 in / 10 in residential... |
 | `puzzle_generate` | 3 ($0.003) | Generates printable puzzles reproducibly: a word search grid (words hidden horizontally, vertically and diagonally, optionally backwards)... |
@@ -1198,4 +1198,5 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.53 (Dec 
 | `public_holidays_lookup` | 5 ($0.005) | Public holidays for a country (ISO alpha-2) and year via the open Nager.Date API (MIT licensed). Returns date, local and English name, wh... |
 | `bank_of_canada_fx` | 5 ($0.005) | Daily Bank of Canada exchange rates for CAD against a foreign currency (USD, EUR, GBP, JPY, AUD, CHF, CNY, MXN, INR and others in the FX<... |
 | `nasa_power_climatology` | 10 ($0.010) | Returns NASA POWER monthly climatology (long-term averages, annual column ANN) for any latitude/longitude: T2M (2 m air temperature C), T... |
+
 
