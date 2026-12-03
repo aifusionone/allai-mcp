@@ -1,6 +1,17 @@
-# allai-api MCP server
+# allai-api MCP server: PDF invoice, fill PDF form, merge PDF, markdown to PDF, job hazard analysis, CSV to Excel
 
-Remote MCP server and REST API from ALL AI Forms (All AI LLC): finished business and safety documents (fillable PDF + Word), invoice, quote, receipt, purchase order and packing slip PDFs, fill-your-own-template documents, Markdown to PDF, PDF merge and split, CSV/JSON to Excel, QR codes and barcodes, and small-business calculators. Paid with **one-time prepaid credits**. No subscriptions.
+Remote MCP server and REST API for agents that need finished files: **PDF invoice and quote**, **fill a PDF form** from JSON, **merge PDF** and split PDF, **Markdown to PDF**, **job hazard analysis (JHA) PDF**, **CSV to Excel**, fill-your-own-template documents, QR codes and barcodes, validators and small-business calculators. Paid per successful call with **one-time prepaid credits** (from $0.005 per call; Starter pack $0.99). No subscription. Nothing to install.
+
+## Two endpoints
+
+| Endpoint | What `tools/list` returns |
+|---|---|
+| `https://allai-api.allaihq.workers.dev/mcp` (default) | 30 buyer-focused tools: `invoice_quote_pdf`, `fill_template`, `markdown_to_pdf`, `pdf_merge`, `pdf_split`, `pdf_fill_form`, `generate_job_hazard_analysis`, `qr_code`, `csv_to_xlsx` and more |
+| `https://allai-api.allaihq.workers.dev/mcp/all` | the full catalog, 1,159 tools (about 2.5 MB) |
+
+Every tool is callable by name on either endpoint, with the same prices and billing. Use the free `list_paid_tools` and `search_catalog` to find tools that are not in the default list.
+
+Sample outputs (invoice PDF, job hazard analysis PDF) and a page for each of the 10 most-used tools: https://allaiforms.com/api-tools/
 
 - MCP endpoint (streamable HTTP): `https://allai-api.allaihq.workers.dev/mcp`
 - Docs: https://allai-api.allaihq.workers.dev/

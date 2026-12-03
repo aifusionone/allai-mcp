@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.allaiforms/allai-api",
   "title": "All AI LLC API: documents, PDFs, codes and data",
-  "description": "Pay-per-call MCP: docs, PDFs, finance tools. Agents can pay per call in USDC (x402)",
-  "version": "0.1.49",
+  "description": "PDF invoice, fill PDF form, merge PDF, markdown to PDF, job hazard analysis, CSV to Excel",
+  "version": "0.1.50",
   "repository": {
     "url": "https://github.com/aifusionone/allai-mcp",
     "source": "github"
