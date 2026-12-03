@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.47 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.49 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -1106,3 +1106,62 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.47 (Dec 
 | `terraform_plan_summary` | 6 ($0.006) | Reads the JSON of a Terraform or OpenTofu plan (terraform show -json plan.tfplan; up to 300,000 characters and 3,000 resource changes) an... |
 | `web_vitals_grade` | 5 ($0.005) | Turns raw performance numbers from Lighthouse, PageSpeed Insights, CrUX or your own RUM into a verdict. Pass any of lcp, inp, cls, fcp, t... |
 | `wifi_channel_plan` | 5 ($0.005) | Turns a Wi-Fi site scan into a channel recommendation. Pass the networks seen (channel, optional RSSI in dBm, optional width and SSID), t... |
+| `water_discharge_monitor` | 10 ($0.010) | Latest measured streamflow (discharge, ft3/s) and gage height (ft) from USGS stream gauges near a point or for one USGS site number, with... |
+| `water_flood_risk` | 20 ($0.020) | For a US point: NOAA river gauges within the radius with observed and forecast flood category (action, minor, moderate, major), stage and... |
+| `water_drought_check` | 10 ($0.010) | Current U.S. Drought Monitor category for a county (5-digit FIPS, or a lat/lon resolved with the Census geocoder) or a state: percent of... |
+| `water_quality_check` | 20 ($0.020) | Lab and field results from the national Water Quality Portal (state, tribal, federal and local monitoring) within a radius of a US point... |
+| `water_compliance_check` | 10 ($0.010) | Look up wastewater and stormwater dischargers in EPA ECHO by NPDES permit ID, facility name and state, city and state, or a radius around... |
+| `water_utility_lookup` | 10 ($0.010) | Find public water systems in a state by name or mailing city, or by PWSID, with population served, system type, primary water source (gro... |
+| `water_reservoir_status` | 10 ($0.010) | Latest measured reservoir storage (acre-feet) and lake or reservoir water-surface elevation (ft, NGVD29 / NAVD88 / local datum) at USGS g... |
+| `water_country_risk` | 10 ($0.010) | For up to 10 countries (ISO2 or ISO3 codes): the latest official values, each with its year, for water stress (FAO AQUASTAT, SDG 6.4.2),... |
+| `water_search` | 5 ($0.005) | Two things in one call. (1) Search the WORLD WATER source registry (50+ water data sources worldwide with owner, coverage, licence, comme... |
+| `bid_tabulation_water_calc` | 8 ($0.008) | Bid tabulation for unit-price bids on water-related work or supplies. Enter up to 40 bid items (item, quantity, unit) and up to 12 bidder... |
+| `bill_audit_water_calc` | 10 ($0.010) | Re-computes a water or sewer utility bill from the meter readings and rate structure you supply and compares it to what was billed. Enter... |
+| `bill_dispute_letter_build` | 9 ($0.009) | Drafts a plain-text billing dispute letter to a water or sewer utility from caller data. Enter the sender and utility names and address l... |
+| `ccr_data_check` | 7 ($0.007) | Completeness and consistency check for the contaminant table of a Consumer Confidence Report, using fields you require. Enter up to 100 r... |
+| `ccr_section_assemble` | 12 ($0.012) | Assembles the sections of a Consumer Confidence Report (annual drinking water quality report) draft from data you supply. Enter the syste... |
+| `chain_of_custody_form_build` | 9 ($0.009) | Builds a chain-of-custody form and checks the hand-offs you record. Enter the project, collector, up to 50 samples (ID, description, coll... |
+| `conservation_measure_rank_calc` | 8 ($0.008) | Ranks water conservation measures by the cost of each unit of water saved, using figures you supply. Enter up to 40 measures (name, annua... |
+| `conservation_plan_build` | 10 ($0.010) | Builds a water conservation plan document from caller data. Enter the organization, baseline annual use with a unit label, a reduction go... |
+| `contract_clause_checklist_water` | 8 ($0.008) | Checks a pasted contract or agreement text for the clause topics you say it should cover. Enter up to 20,000 characters of text and up to... |
+| `dmr_data_format_calc` | 11 ($0.011) | Formats and checks monthly discharge monitoring data against limits that you supply. Enter the reporting month, up to 20 parameters (name... |
+| `equipment_spec_compare_calc` | 10 ($0.010) | Compares equipment specification sheets against requirements you supply. Enter up to 40 requirement rows (spec name, rule of at-least, at... |
+| `holding_time_check_calc` | 8 ($0.008) | Checks lab analysis timing against holding-time limits that you supply. Enter a map of analysis name to maximum hours (up to 40), an as-o... |
+| `incident_report_water_build` | 8 ($0.008) | Builds a plain-text incident report draft for a water or wastewater event from caller data. Enter a title, location, start date and time,... |
+| `lab_qc_check_calc` | 9 ($0.009) | Arithmetic checks on laboratory quality-control results against acceptance limits that you supply. Enter up to 100 duplicate pairs (analy... |
+| `lab_test_order_build` | 9 ($0.009) | Builds a laboratory test order (analysis request) form from caller data. Enter the client, lab, project, order date, turnaround wording (... |
+| `meter_read_validate_calc` | 7 ($0.007) | Validates a series of meter readings and turns them into usage per period. Enter up to 120 readings in date order (date, reading, optiona... |
+| `rate_structure_compare_calc` | 9 ($0.009) | Compares what up to 5 water or sewer rate structures would cost at usage levels you choose. Each structure has a name, an optional fixed... |
+| `reporting_calendar_build` | 8 ($0.008) | Generates a reporting or monitoring due-date calendar from frequencies you supply. Enter up to 20 reports, each with a name, a frequency... |
+| `rfq_water_package_build` | 10 ($0.010) | Builds a request-for-quote (RFQ) package outline for water-related equipment or services from caller data. Enter the buyer, title, option... |
+| `rights_filing_checklist_build` | 8 ($0.008) | Builds a status checklist for a water rights, permit or similar filing package from items you list. Enter a filing name, an optional juri... |
+| `sample_label_sheet_build` | 6 ($0.006) | Builds plain-text sample bottle labels from caller data. Enter up to 60 labels, each with a sample ID, site, collection date and optional... |
+| `sampling_cost_forecast_calc` | 8 ($0.008) | Forecasts laboratory and visit costs for a sampling program from frequencies and prices you supply. Enter up to 40 plan lines (site, para... |
+| `sampling_schedule_build` | 9 ($0.009) | Generates a sampling visit schedule from frequencies you supply. Enter up to 40 plan lines, each with a site, a parameter, a frequency (d... |
+| `service_quote_water_build` | 9 ($0.009) | Builds a priced service quote document for a water-related service business from caller data. Enter the company and customer names, an op... |
+| `supplier_scorecard_water_calc` | 9 ($0.009) | Scores and ranks suppliers of water-related equipment or services from numbers you supply. Define up to 12 criteria, each with a weight,... |
+| `chlorine_dose_calc` | 5 ($0.005) | Engineering-estimate dosing arithmetic for chlorine disinfection of water. Give the flow (MGD, gpm, m3/h, L/s or m3/day), the target resi... |
+| `coagulant_dose_calc` | 6 ($0.006) | Engineering-estimate dosing arithmetic for coagulation in water treatment. Pick the coagulant (dry alum, liquid alum, liquid ferric chlor... |
+| `cooling_tower_calc` | 6 ($0.006) | Engineering-estimate water balance for an evaporative cooling tower. Give the circulation rate and cooling range (US gpm and degrees F, o... |
+| `ct_disinfection_calc` | 5 ($0.005) | Engineering-estimate contact-time math for chlorine and other disinfectant contact basins and pipes. Give the residual (mg/L), flow, and... |
+| `et_irrigation_schedule` | 7 ($0.007) | Engineering-estimate irrigation planning from weather. Pass daily records (reference evapotranspiration ET0 in mm, or minimum and maximum... |
+| `flume_flow_calc` | 5 ($0.005) | Engineering-estimate flow measurement math for standard Parshall flumes with throats from 1 inch to 8 feet. Give the throat width and eit... |
+| `hardness_softener_calc` | 5 ($0.005) | Engineering-estimate hardness math. Give calcium and magnesium (mg/L as the ion) or total hardness as CaCO3; get hardness in mg/L and gra... |
+| `leak_flow_estimate` | 6 ($0.006) | Engineering-estimate leak math for utilities and building managers. Mode orifice: flow through a hole from its diameter or area, the pres... |
+| `manning_channel_calc` | 6 ($0.006) | Engineering-estimate uniform-flow math with Manning's equation. Pick a rectangular, trapezoidal, triangular or circular (partly full) sec... |
+| `npsh_check` | 5 ($0.005) | Engineering-estimate cavitation margin for a water pump. Give the water temperature, site elevation, the static suction head (positive wh... |
+| `nrw_audit_calc` | 8 ($0.008) | Engineering-estimate top-down water balance for a utility, in the style of the AWWA M36 and IWA water audit. Enter annual volumes (millio... |
+| `pipe_parallel_split` | 6 ($0.006) | Engineering-estimate hydraulics for loops, bypasses and mixed-diameter mains. List the pipes (length, inside diameter, Hazen-Williams C,... |
+| `pipe_size_select` | 5 ($0.005) | Engineering-estimate sizing helper for water mains, force mains and service lines. Give the design flow, Hazen-Williams C (default 130),... |
+| `pump_operating_point` | 7 ($0.007) | Engineering-estimate pump selection math. Enter points from a pump curve (flow, head and optional efficiency in percent), the static head... |
+| `pumping_energy_cost` | 6 ($0.006) | Engineering-estimate energy math for a pump or a pump station. List duty points (flow, head, hours per year, pump efficiency in percent),... |
+| `rational_method_runoff` | 6 ($0.006) | Engineering-estimate peak runoff for small drainage areas. List surfaces with area and runoff coefficient C (the tool weights them into a... |
+| `reservoir_mass_balance` | 8 ($0.008) | Engineering-estimate water-supply storage math. Give inflow volumes per time step (days, months or years; up to 1,200), the reservoir cap... |
+| `saturation_index_calc` | 5 ($0.005) | Engineering-estimate calcium carbonate stability math for drinking water, cooling water and boilers. Give pH, temperature (C or F), TDS,... |
+| `scs_cn_runoff` | 6 ($0.006) | Engineering-estimate stormwater runoff with the NRCS (SCS) curve number method. Give one or several storm depths and a curve number, or a... |
+| `storage_tank_sizing` | 6 ($0.006) | Engineering-estimate planning math for elevated and ground storage tanks. Enter the average day demand, the maximum day demand (or a fact... |
+| `tank_level_sim` | 7 ($0.007) | Engineering-estimate what-if for a storage tank filled by a constant-flow pump with on and off level setpoints. Give the tank area or dia... |
+| `tiered_tariff_bill_calc` | 5 ($0.005) | Engineering-estimate bill math for increasing or decreasing block water rates. Give the usage and up to 12 tiers as { up_to, rate } (last... |
+| `water_hammer_surge` | 7 ($0.007) | Engineering-estimate screening math for pressure surge in a single straight pipe. Give the pipe material (steel, ductile iron, cast iron,... |
+| `water_unit_convert` | 5 ($0.005) | Engineering-estimate unit conversion for the water industry. Convert flows (MGD, mld, gpm, gph, gpd, cfs, cfm, L/s, L/min, m3/s, m3/h, m3... |
+| `weir_flow_calc` | 6 ($0.006) | Engineering-estimate open-channel flow measurement math. Choose a rectangular sharp-crested weir (Francis with 0, 1 or 2 end contractions... |
