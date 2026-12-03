@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.40 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.45 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -807,3 +807,203 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.40 (Dec 
 | `measurement_uncertainty_calc` | 4 ($0.004) | Propagates standard uncertainties through any formula of your measured values (first-order GUM method with exact partial derivatives by c... |
 | `stair_slope_calc` | 2 ($0.002) | Designs a staircase from total rise (risers, riser height, tread depth, 2R+T comfort check against the common 7.75 in / 10 in residential... |
 | `puzzle_generate` | 3 ($0.003) | Generates printable puzzles reproducibly: a word search grid (words hidden horizontally, vertically and diagonally, optionally backwards)... |
+| `complex_number_calc` | 2 ($0.002) | Works with complex numbers written as 3+4i, -2i, 5 or {re, im}. Operations: add, subtract, multiply, divide, power (integer or complex ex... |
+| `vector_calc` | 2 ($0.002) | Vector algebra for 2 to 20 dimensions (cross and triple product are 3-D): dot product, cross product, magnitude, unit vector, angle betwe... |
+| `quaternion_calc` | 3 ($0.003) | Converts between unit quaternions (w, x, y, z), Euler angles (roll, pitch, yaw in degrees, aerospace Z-Y-X convention), axis-angle and 3x... |
+| `root_finder` | 3 ($0.003) | Finds solutions of f(x) = 0 (or f(x) = target) for a formula you type using x, pi, e, sin, cos, tan, exp, ln, log, sqrt, abs and ^. Metho... |
+| `minimize_function` | 4 ($0.004) | Finds a local minimum (or maximum) of a formula you type in x (or x, y, z). One variable uses golden-section search on [lo, hi]; two or t... |
+| `markov_chain_calc` | 4 ($0.004) | Takes a row-stochastic transition matrix (up to 20 states) and returns: the stationary distribution, the distribution after n steps from... |
+| `kaplan_meier_calc` | 4 ($0.004) | Estimates a survival (or time-to-event / churn) curve from durations and event flags (1 = event happened, 0 = censored): at-risk counts,... |
+| `power_analysis_calc` | 3 ($0.003) | Plans a study: sample size per group for a target power, or the power for a given sample size, for a one-sample or paired t-test, a two-s... |
+| `proportion_ci_calc` | 3 ($0.003) | Gives confidence intervals for x successes out of n trials with five methods (Wald, Wilson score, Agresti-Coull, Clopper-Pearson exact, J... |
+| `meta_analysis_calc` | 4 ($0.004) | Pools effect sizes from several studies (mean differences, log odds ratios, log risk ratios, correlations on Fisher-z, anything with a st... |
+| `information_theory_calc` | 3 ($0.003) | From probability distributions (or raw counts) computes Shannon entropy, cross-entropy, KL divergence, Jensen-Shannon divergence and dist... |
+| `distance_metrics_calc` | 3 ($0.003) | Computes a panel of distances between two numeric vectors (Euclidean, squared, Manhattan, Chebyshev, Minkowski with any p, Canberra, Bray... |
+| `sequence_series_calc` | 2 ($0.002) | Detects whether a list of numbers is arithmetic, geometric, quadratic or Fibonacci-like and predicts the next terms; or generates terms a... |
+| `epidemic_sir_sim` | 3 ($0.003) | Simulates the classic SIR compartment model with RK4 for a population, transmission rate beta and recovery rate gamma (or R0 and infectio... |
+| `population_growth_calc` | 2 ($0.002) | Models growth of a population, user base or colony: exponential growth from a rate (value after t, doubling time, growth rate from two ob... |
+| `predator_prey_sim` | 3 ($0.003) | Integrates the Lotka-Volterra equations with RK4: prey growth alpha, predation beta, predator death gamma and conversion delta. Returns t... |
+| `logistic_regression_fit` | 5 ($0.005) | Fits a binary logistic regression by Newton-Raphson (IRLS) on up to 500 rows and 8 predictors: intercept and coefficients with standard e... |
+| `timeseries_decompose` | 4 ($0.004) | Splits a series (up to 600 values) into trend (centered moving average over one season), seasonal indices for each position in the cycle,... |
+| `autocorrelation_calc` | 3 ($0.003) | Computes the autocorrelation and partial autocorrelation functions up to a chosen lag with approximate 95% significance bounds, flags sig... |
+| `inequality_index_calc` | 3 ($0.003) | From incomes, sales, wealth or any non-negative amounts (optionally weighted by group size) computes the Gini coefficient, Lorenz curve p... |
+| `convex_hull_calc` | 3 ($0.003) | Computes the convex hull of up to 500 2-D points (Andrew monotone chain) with its area, perimeter and extreme points; tests whether query... |
+| `rocket_equation_calc` | 3 ($0.003) | Solves the Tsiolkovsky rocket equation for any one unknown: delta-v from specific impulse and mass ratio, the propellant needed for a del... |
+| `relativity_calc` | 3 ($0.003) | From a speed (as a fraction of c, in m/s or km/s) returns the Lorentz factor, time dilation and length contraction for a given proper tim... |
+| `photon_wave_calc` | 3 ($0.003) | Converts between wavelength, frequency, wavenumber and photon energy (joules and eV) in vacuum or a medium with refractive index, names t... |
+| `radioactive_decay_calc` | 2 ($0.002) | Computes exponential decay for isotopes or any first-order process: remaining quantity after a time, time to reach a fraction, decay cons... |
+| `doppler_calc` | 2 ($0.002) | Classical Doppler effect for sound with moving source and observer (any speeds and the speed of sound), radar/lidar speed from a frequenc... |
+| `optics_calc` | 3 ($0.003) | Solves the thin-lens / spherical-mirror equation for image distance, focal length or object distance with magnification, image type (real... |
+| `gas_laws_calc` | 3 ($0.003) | Solves ideal gas (any one of P, V, n, T), the combined gas law for a missing state variable, Dalton's partial pressures from moles, Graha... |
+| `thermo_cycle_calc` | 3 ($0.003) | Computes the ideal efficiency of a Carnot engine from reservoir temperatures, Otto (compression ratio), Diesel (compression and cutoff ra... |
+| `kinematics_solver` | 2 ($0.002) | Solves the SUVAT equations for straight-line motion with constant acceleration. Provide any three of displacement s, initial velocity u,... |
+| `incline_friction_calc` | 3 ($0.003) | For a block on a ramp: normal force, force along the slope, maximum static friction, whether it slides, the acceleration down (with kinet... |
+| `empirical_formula_calc` | 3 ($0.003) | Finds the empirical formula from the percent (or gram) composition of up to 8 elements by converting to moles and scaling to small whole... |
+| `stoichiometry_calc` | 3 ($0.003) | From a balanced equation (coefficients and molar masses) and the grams (or moles) of each reactant, finds the limiting reagent, the theor... |
+| `reaction_kinetics_calc` | 3 ($0.003) | Zero-, first- and second-order integrated rate laws (concentration after t, time to reach a concentration, half-life), identification of... |
+| `titration_curve_calc` | 3 ($0.003) | Computes the pH curve for titrating a monoprotic strong acid or weak acid (from pKa) with a strong base, solving the exact charge balance... |
+| `thermal_expansion_calc` | 2 ($0.002) | Computes linear expansion (change in length and final length) for common materials or a custom coefficient, the expansion gap or joint mo... |
+| `column_buckling_calc` | 4 ($0.004) | Computes the critical buckling load of a column from its material, section (rectangle, solid or hollow round, or custom I and A), length... |
+| `pressure_vessel_calc` | 3 ($0.003) | Hoop and longitudinal stress of a thin-walled cylinder or sphere under internal pressure, the wall thickness required for an allowable st... |
+| `mohr_circle_calc` | 3 ($0.003) | From normal stresses sigma-x, sigma-y and shear tau-xy returns the principal stresses and their orientation, the maximum in-plane shear s... |
+| `gravitation_calc` | 2 ($0.002) | Uses built-in mass and radius of the Sun, eight planets, the Moon and Pluto (or custom values) to give surface gravity, escape velocity,... |
+| `stress_strain_calc` | 3 ($0.003) | Given any two elastic constants among Young's modulus E, shear modulus G, bulk modulus K, Poisson's ratio and Lame's lambda, returns all... |
+| `fluid_statics_calc` | 3 ($0.003) | Pressure at a depth for any liquid density (gauge and absolute), buoyant force and whether an object floats with the fraction submerged,... |
+| `heat_mixing_calc` | 3 ($0.003) | Finds the equilibrium temperature of up to 6 masses mixed or placed in contact (water, ice, steam, metals, glass, oil and other materials... |
+| `bayesian_update_calc` | 4 ($0.004) | Updates a Beta prior with successes and failures (A/B tests, conversion rates, defect rates) to a posterior with mean, mode, credible int... |
+| `collision_probability_calc` | 2 ($0.002) | Probability of at least one collision when n items fall into d buckets (birthdays, hash values, random IDs, UUIDs), the number of items f... |
+| `random_walk_calc` | 3 ($0.003) | For a gambler with a starting stake, a target and a win probability per bet, returns the probability of ruin and of reaching the target a... |
+| `optimal_stopping_calc` | 3 ($0.003) | Solves the classic secretary problem (hire the best of n candidates seen one at a time, no going back): the optimal number to skip, the s... |
+| `numeral_systems_calc` | 2 ($0.002) | Converts a non-negative or negative integer (up to 40 digits) to and from balanced ternary, base -2 (negabinary), factoradic, Zeckendorf... |
+| `significant_figures_calc` | 2 ($0.002) | Counts the significant figures in a number written as text (leading, trailing and captive zeros, scientific notation, trailing decimal po... |
+| `taylor_series_calc` | 3 ($0.003) | Expands common functions (e^x, sin, cos, ln(1+x), arctan, sinh, cosh, 1/(1-x), sqrt(1+x), (1+x)^alpha) around 0 to a chosen order, evalua... |
+| `ac_impedance_calc` | 3 ($0.003) | Computes reactance and impedance of a resistor, inductor and capacitor in series or in parallel at a frequency: magnitude and phase angle... |
+| `resistor_network_calc` | 3 ($0.003) | Computes the equivalent of resistors in series or parallel (with power split and current share for a voltage), finds the nearest standard... |
+| `three_phase_power_calc` | 3 ($0.003) | Solves three-phase AC power from line voltage and any of current, real power or apparent power with the power factor: kW, kVA, kVAR, line... |
+| `transformer_calc` | 3 ($0.003) | From primary and secondary voltage (or turns) and a kVA rating gives the turns ratio, rated primary and secondary current (single or thre... |
+| `motor_torque_speed_calc` | 3 ($0.003) | Converts between horsepower, kW and torque at a speed (power = torque x speed), gives the synchronous speed of an AC induction motor from... |
+| `battery_pack_calc` | 3 ($0.003) | Designs a pack from cells (Li-ion, LiFePO4, lead-acid, NiMH or custom voltage): pack voltage, capacity, energy in Wh and kWh and maximum... |
+| `lighting_calc` | 3 ($0.003) | Applies the lumen method: from room area and a target illuminance (presets for homes, offices, workshops, retail and more) with the coeff... |
+| `rc_transient_calc` | 3 ($0.003) | Calculates the charging or discharging of an RC circuit (capacitor voltage and current) or the rise and decay of an RL circuit (inductor... |
+| `opamp_gain_calc` | 3 ($0.003) | Gain, output voltage and closed-loop bandwidth for standard operational amplifier stages: inverting, non-inverting, summing (up to 6 inpu... |
+| `electrical_load_calc` | 3 ($0.003) | Adds up appliances (watts or amps, quantity, hours per day) on a circuit or panel: total watts, amps, the 125% continuous load, the next... |
+| `generator_sizing_calc` | 3 ($0.003) | Adds the running watts of everything that runs at once, finds the largest extra starting (surge) demand of motor loads (or estimates it a... |
+| `hvac_load_calc` | 3 ($0.003) | Rule-of-thumb sizing of a room's cooling (or heating) capacity: area times a climate factor, adjusted for ceiling height, insulation qual... |
+| `duct_sizing_calc` | 3 ($0.003) | Sizes HVAC ducts with the equal-friction method: round duct diameter and air velocity for a CFM and design friction rate (default 0.08 in... |
+| `drywall_calc` | 2 ($0.002) | Estimates drywall for one or more rooms from lengths, widths and ceiling height (walls and optionally ceilings), subtracts door and windo... |
+| `tile_calc` | 2 ($0.002) | Counts the tiles for a rectangular area from tile size, joint width, waste for the layout pattern (straight, diagonal, herringbone), roun... |
+| `fence_calc` | 2 ($0.002) | Estimates a wood fence from length, height, post spacing, picket width and gap, rails per section and gates: line posts and corner or gat... |
+| `deck_calc` | 3 ($0.003) | Estimates a rectangular deck from its size: decking boards (including gap and waste), joists at 12, 16 or 24 inch spacing, the number of... |
+| `gravel_mulch_calc` | 2 ($0.002) | Converts an area (or length and width, or a circle) and a depth into cubic yards, cubic metres and cubic feet with a compaction allowance... |
+| `tank_volume_calc` | 3 ($0.003) | Computes the capacity in US gallons, litres and cubic metres of a rectangular tank or pool, a round (vertical cylinder) tank or pool, an... |
+| `wallpaper_calc` | 2 ($0.002) | Calculates how many rolls of wallpaper a room needs from wall perimeter or room size, wall height, roll width and length, pattern repeat... |
+| `roof_rafter_calc` | 3 ($0.003) | From the building span (or half-span run), the roof pitch as rise per 12 inches (or angle) and the overhang, calculates the common rafter... |
+| `ladder_safety_calc` | 2 ($0.002) | Applies the 4-to-1 ladder rule: the base distance for a given wall contact height, the ladder length required to reach a height with the... |
+| `one_rep_max_calc` | 2 ($0.002) | Estimates a one-repetition maximum from a submaximal set using the Epley, Brzycki, Lander, Lombardi, Mayhew, O'Connor, Wathan and McGloth... |
+| `vo2max_calc` | 3 ($0.003) | Estimates VO2 max in ml/kg/min from a Cooper 12-minute run distance, a 1.5-mile run time, the Rockport 1-mile walk, the heart-rate ratio... |
+| `calorie_burn_calc` | 2 ($0.002) | Estimates energy expenditure as MET x weight (kg) x hours for 40 common activities from the 2011 Compendium of Physical Activities, with... |
+| `hydration_calc` | 2 ($0.002) | Estimates daily fluid needs from body weight, exercise duration and intensity, hot climate and altitude, using 30-35 ml per kg plus exerc... |
+| `sleep_cycle_calc` | 2 ($0.002) | Computes bedtimes that line up with 90-minute sleep cycles for a wake-up time (or wake-up times for a bedtime), with the fall-asleep late... |
+| `ideal_weight_calc` | 2 ($0.002) | Computes ideal body weight from height and sex with five classic formulas (Devine, Robinson, Miller, Hamwi, B.J. Devine) plus the healthy... |
+| `body_ratios_calc` | 3 ($0.003) | Computes anthropometric ratios from height, weight, waist, hip, neck: waist-to-hip ratio, waist-to-height ratio, A Body Shape Index (ABSI... |
+| `cycling_power_calc` | 3 ($0.003) | Solves the standard cycling power equation (gravity, rolling resistance, aerodynamic drag, drivetrain loss) for the power needed at a spe... |
+| `bakers_percent_calc` | 3 ($0.003) | Converts between baker's percentages and weights: from flour weight and percentages gives each ingredient's grams, or scales a recipe to... |
+| `brew_abv_calc` | 3 ($0.003) | Computes alcohol by volume from original and final gravity (standard and the Hall 'advanced' formula), apparent attenuation, calories per... |
+| `coffee_brew_calc` | 2 ($0.002) | Gives the coffee dose and water amount for a method (pour over, French press, espresso, AeroPress, cold brew, moka) at a chosen brew rati... |
+| `pizza_dough_calc` | 2 ($0.002) | Calculates dough ingredients for a number of pizzas of a given size and style (Neapolitan, New York, Detroit, pan, Roman) with hydration,... |
+| `roast_time_calc` | 2 ($0.002) | Gives oven temperature, minutes per pound or kilo, the total roast time, target internal temperature (USDA safe or preferred doneness), t... |
+| `brine_calc` | 2 ($0.002) | Computes the salt (and sugar) for a wet brine at a target salt percent by weight (or the percent from a given recipe), the suggested brin... |
+| `plant_spacing_calc` | 2 ($0.002) | Calculates how many plants fit a bed or row from the spacing for 30 vegetables, herbs and flowers (in-row and between-row), the rows and... |
+| `lawn_fertilizer_calc` | 2 ($0.002) | Computes how much fertilizer to spread for a target nitrogen rate (default 1 lb N per 1000 ft2) from the product's N-P-K percentages, the... |
+| `soil_mix_calc` | 2 ($0.002) | Computes the volume of a raised bed, round pot or container and splits it into soil components using a recipe (Mel's Mix 1/3 each, pottin... |
+| `irrigation_calc` | 3 ($0.003) | Computes sprinkler precipitation rate (inches per hour) from flow and area or head spacing, the run time to deliver a target depth (defau... |
+| `tire_size_calc` | 3 ($0.003) | Decodes a metric tire size such as 225/45R17 into width, sidewall, rim, overall diameter, circumference and revolutions per mile, and com... |
+| `bicycle_gearing_calc` | 3 ($0.003) | Computes gear inches, metres of development and speed at a cadence for each chainring and cassette sprocket combination for a bike with a... |
+| `ev_charge_time_calc` | 3 ($0.003) | Estimates the time to charge an electric vehicle between two states of charge for AC level 1, level 2 or DC fast charging, applying onboa... |
+| `towing_payload_calc` | 3 ($0.003) | Checks a trailer setup against vehicle ratings: tongue weight (as percent of the trailer weight), payload used by passengers, cargo and t... |
+| `engine_displacement_calc` | 3 ($0.003) | Calculates displacement in cc, litres and cubic inches from bore, stroke and cylinders, the bore-to-stroke ratio, the mean piston speed a... |
+| `braking_distance_calc` | 3 ($0.003) | Computes stopping distance as reaction distance plus braking distance (v squared over 2 mu g, grade adjusted) from speed, reaction time a... |
+| `paper_size_calc` | 2 ($0.002) | Looks up ISO 216 A0-A10, B0-B10, C0-C10 and North American sizes (Letter, Legal, Tabloid, Ledger, Executive, ANSI A-E, Arch A-E), returns... |
+| `bike_fit_calc` | 3 ($0.003) | Gives road and mountain frame size from inseam and height, saddle height by the LeMond (0.883), Hamley (1.09) and Competitive (0.885) met... |
+| `solar_panel_tilt_calc` | 3 ($0.003) | Recommends fixed tilt angles by latitude (year-round, summer, winter, spring/autumn), the azimuth direction by hemisphere, the tilt-loss... |
+| `wind_turbine_power_calc` | 3 ($0.003) | Computes the swept area, available wind power, the power at a wind speed using a power coefficient with cut-in, rated and cut-out speeds,... |
+| `lease_liability_calc` | 4 ($0.004) | Computes the present value of lease payments at the incremental borrowing rate (payments in advance or arrears, optional escalation), the... |
+| `dscr_coverage_calc` | 3 ($0.003) | Computes the debt service coverage ratio (NOI or EBITDA over principal plus interest), interest coverage, fixed-charge coverage, net debt... |
+| `property_tax_proration_calc` | 3 ($0.003) | Prorates an annual or periodic charge (property tax, HOA dues, rent, utilities) between seller and buyer for a closing date on a 365-day,... |
+| `biweekly_mortgage_calc` | 3 ($0.003) | Compares a standard monthly payment loan with a biweekly plan (half the monthly payment every two weeks, which makes 26 half-payments or... |
+| `technical_indicators_calc` | 4 ($0.004) | Computes standard indicators from supplied prices (and optional highs and lows): simple and exponential moving averages, Wilder RSI, MACD... |
+| `pivot_points_calc` | 3 ($0.003) | Computes support and resistance levels from the previous period's high, low and close using the classic, Fibonacci, Woodie and Camarilla... |
+| `self_employment_tax_calc` | 4 ($0.004) | Computes US self-employment tax for a sole proprietor or partner: 92.35 percent of net profit, 12.4 percent Social Security up to the wag... |
+| `expense_split_settle_calc` | 3 ($0.003) | Given the people in a group, what each paid and each person's share (equal, by weights or exact amounts), computes every net balance and... |
+| `cost_basis_lots_calc` | 4 ($0.004) | Matches a sale against purchase lots using FIFO, LIFO, HIFO (highest cost first), lowest cost, or average cost, giving the cost basis, pr... |
+| `revenue_recognition_schedule` | 4 ($0.004) | Builds a monthly revenue recognition schedule for a contract amount: ratable over the term (daily or monthly convention), by percent comp... |
+| `apr_calc` | 4 ($0.004) | Finds the annual percentage rate that equates the amount financed (loan minus upfront fees) with the payment stream, the finance charge,... |
+| `rent_vs_buy_calc` | 4 ($0.004) | Compares buying a home with renting over a horizon: mortgage, property tax, insurance, maintenance, closing and selling costs, appreciati... |
+| `position_sizing_calc` | 3 ($0.003) | Computes the position size so that a stop-out loses a chosen percent of the account, the dollar risk, position value and leverage, risk-r... |
+| `eoq_calc` | 3 ($0.003) | Computes the economic order quantity from annual demand, ordering cost and holding cost (per unit or as a percent of price), orders per y... |
+| `newsvendor_calc` | 3 ($0.003) | Computes the single-period optimal stock level from underage and overage cost (critical ratio) with normally distributed demand, the expe... |
+| `oee_takt_calc` | 3 ($0.003) | Computes Overall Equipment Effectiveness from planned time, downtime, ideal cycle time, total and good count, with the six-big-loss split... |
+| `six_sigma_calc` | 3 ($0.003) | Converts between defects, opportunities, DPMO, process yield and sigma level (with the conventional 1.5-sigma shift or without), computes... |
+| `process_capability_calc` | 4 ($0.004) | Computes capability indices from raw measurements or a mean and standard deviation against lower and upper specification limits: Cp, Cpk,... |
+| `control_chart_calc` | 4 ($0.004) | Calculates centre lines and 3-sigma control limits for variables charts (X-bar and R, X-bar and S, individuals and moving range) and attr... |
+| `fmea_calc` | 3 ($0.003) | Scores failure modes with severity, occurrence and detection (1-10), computes the Risk Priority Number, an action-priority class (High /... |
+| `seasonality_index_calc` | 3 ($0.003) | Computes classical multiplicative seasonal indexes from a series with a known period (12 months, 4 quarters, 7 days) using ratio-to-movin... |
+| `price_elasticity_calc` | 3 ($0.003) | Computes price elasticity of demand from two price-quantity observations (arc/midpoint and point methods), classifies it as elastic or in... |
+| `funnel_conversion_calc` | 3 ($0.003) | Takes the counts at each funnel stage and returns step and overall conversion, drop-off counts, the weakest step, the top-of-funnel volum... |
+| `bandit_sim_calc` | 3 ($0.003) | Given the successes and trials of each arm (variant), computes the posterior mean and 95 percent credible interval, the probability each... |
+| `priority_scoring_calc` | 2 ($0.002) | Scores and ranks a list of ideas or backlog items with RICE (reach x impact x confidence / effort), ICE (impact x confidence x ease), WSJ... |
+| `okr_score_calc` | 2 ($0.002) | Scores key results from start, current and target values (increase or decrease), caps progress between 0 and 1 (optionally allowing stret... |
+| `gage_rr_calc` | 4 ($0.004) | Measurement system analysis from a crossed study (operators x parts x repeated trials) using the average-and-range method: equipment vari... |
+| `acceptance_sampling_calc` | 3 ($0.003) | Evaluates a single-sampling plan (sample size n, accept number c) with the exact binomial or hypergeometric distribution: the probability... |
+| `learning_curve_calc` | 3 ($0.003) | Applies the learning curve T(n) = T1 x n^b with b = log2(rate): predicts the time or cost of the n-th unit, the cumulative total and aver... |
+| `freelance_rate_calc` | 3 ($0.003) | Works backwards from the take-home income you want to the hourly and day rate: adds business costs, self-employment and income tax set-as... |
+| `meeting_cost_calc` | 2 ($0.002) | Estimates the cost of a meeting from attendees' salaries or hourly rates (with overhead load), the duration, how often it recurs, the ann... |
+| `kanban_flow_metrics_calc` | 3 ($0.003) | From completed-item start and end dates computes cycle time (average, median, 85th and 95th percentile), weekly throughput, average work... |
+| `wash_sale_check_calc` | 3 ($0.003) | Scans a list of buys and sells of one security (or substantially identical ones) and flags each loss sale that has a purchase within 30 d... |
+| `arm_mortgage_calc` | 4 ($0.004) | Builds an ARM payment path from the initial fixed period, adjustment frequency, index forecast, margin and the initial, periodic and life... |
+| `student_loan_repayment_calc` | 4 ($0.004) | Compares repayment plans for a loan balance: the standard 10-year, an extended 25-year, a graduated plan (payments step up every two year... |
+| `mortgage_points_breakeven_calc` | 3 ($0.003) | Compares mortgage offers that trade upfront discount points for a lower rate: monthly payment, cost of points, monthly savings, break-eve... |
+| `bond_ladder_calc` | 3 ($0.003) | Builds an evenly spaced bond or CD ladder: the amount per rung, maturity schedule, annual coupon income, the weighted average yield and m... |
+| `rebalance_calc` | 3 ($0.003) | Computes the buy and sell amounts (and units, when prices are given) that bring a portfolio back to target weights, optionally using a ne... |
+| `dca_drip_calc` | 3 ($0.003) | Simulates regular contributions into a price series you provide: units bought each period, average cost per unit, total invested, current... |
+| `min_variance_portfolio_calc` | 4 ($0.004) | Finds the long-only or unconstrained minimum-variance weights and the maximum-Sharpe (tangency) portfolio for up to six assets given expe... |
+| `fire_number_calc` | 3 ($0.003) | Computes the financial-independence target from annual expenses and a safe withdrawal rate, years to reach it from current savings, annua... |
+| `yield_comparison_calc` | 2 ($0.002) | Compares a taxable and a tax-exempt (municipal) yield: tax-equivalent yield, after-tax yield for both, the break-even marginal tax rate,... |
+| `ahp_calc` | 3 ($0.003) | Takes a square pairwise-comparison matrix on Saaty's 1 to 9 scale (reciprocals filled in automatically from the upper triangle), and retu... |
+| `decision_analysis_calc` | 3 ($0.003) | Evaluates a payoff table (actions by states of nature): expected monetary value with optional probabilities, expected value of perfect in... |
+| `price_sensitivity_meter_calc` | 3 ($0.003) | Computes the Van Westendorp curves from respondents' too-cheap, cheap, expensive and too-expensive prices, and returns the four intersect... |
+| `tolerance_stackup_calc` | 3 ($0.003) | Analyses a one-dimensional tolerance chain: each part has a nominal, plus/minus tolerance and direction (adds or subtracts to the gap). R... |
+| `cusum_ewma_calc` | 3 ($0.003) | Runs tabular CUSUM (upper and lower, with reference value k and decision interval h in sigma units) and an EWMA chart with exact control... |
+| `weibull_fit_calc` | 3 ($0.003) | Fits a two-parameter Weibull to failure (and optionally censored) times by median-rank regression and by maximum likelihood, returning th... |
+| `schedule_risk_sim_calc` | 4 ($0.004) | Simulates the finish time of a task dependency network with triangular (min, most likely, max) durations using a seeded generator, return... |
+| `market_size_tam_calc` | 2 ($0.002) | Builds total, serviceable and obtainable market estimates two ways: top-down from a population or total spend narrowed by percentage filt... |
+| `n_queens_solve` | 2 ($0.002) | Counts the solutions of the N-queens puzzle (n up to 12) with a bitmask backtracker, returns the first few as column lists and ASCII boar... |
+| `hanoi_solve` | 2 ($0.002) | Solves the Tower of Hanoi for up to 30 disks: the minimum number of moves (2^n - 1), the move list for up to 12 disks, the position of ev... |
+| `nim_solve` | 2 ($0.002) | Solves Nim for up to 20 piles: the nim-sum (XOR), whether the player to move wins, a winning move, in normal or misere play. With a set o... |
+| `tictactoe_solve` | 2 ($0.002) | Solves any legal tic-tac-toe position by full minimax: the game result with perfect play, every legal move with its outcome (win, draw, l... |
+| `chess_fen_calc` | 2 ($0.002) | Parses and validates a chess position in Forsyth-Edwards Notation: six fields, eight ranks of eight squares, exactly one king per side, n... |
+| `crossword_numbering_calc` | 2 ($0.002) | Numbers a crossword grid the standard way from rows of text where # marks a block: every cell that starts an across or down entry of two... |
+| `scrabble_score_calc` | 2 ($0.002) | Scores words with standard Scrabble (or Words With Friends) letter values. Give premium squares per letter as 'l2', 'l3' (letter multipli... |
+| `sliding_puzzle_solve` | 3 ($0.003) | Checks whether a sliding-tile arrangement (2x2 up to 4x4) is solvable using inversion parity, and for small puzzles finds a short move se... |
+| `nash_equilibrium_calc` | 3 ($0.003) | Analyses a two-player normal-form game given the row and column payoff matrices (up to 6x6): every pure-strategy Nash equilibrium, iterat... |
+| `fractal_ascii_calc` | 3 ($0.003) | Renders the Mandelbrot set, a Julia set (given the constant c) or the Burning Ship fractal as text art using escape-time iteration, with... |
+| `golf_handicap_calc` | 3 ($0.003) | Computes WHS score differentials ((113 / slope) x (adjusted gross score - course rating - playing conditions adjustment)) for up to 20 re... |
+| `bowling_score_calc` | 2 ($0.002) | Scores a ten-pin bowling game from the list of pins knocked down per roll: frame-by-frame running totals with strike and spare bonuses, t... |
+| `baseball_stats_calc` | 3 ($0.003) | Computes batting average, on-base percentage, slugging, OPS, ISO and BABIP from a batting line; ERA, WHIP, strikeouts and walks per nine,... |
+| `cricket_stats_calc` | 3 ($0.003) | Computes batting average and strike rate (runs, dismissals, balls), bowling average, economy and strike rate (runs, wickets, balls), the... |
+| `tennis_win_prob_calc` | 3 ($0.003) | Given each player's probability of winning a point on their own serve, computes the chance of holding serve, winning a tiebreak, winning... |
+| `special_numbers_calc` | 2 ($0.002) | Tests an integer for the classic special-number families: perfect, abundant or deficient (with divisor sum), amicable partner, happy, nar... |
+| `pythagorean_triples_calc` | 2 ($0.002) | Generates Pythagorean triples with Euclid's formula (primitive triples first, optionally with their multiples) up to a hypotenuse limit,... |
+| `gray_code_calc` | 2 ($0.002) | Converts integers between binary and reflected Gray code, lists the Gray code sequence for up to 6 bits (each step differs in one bit), a... |
+| `hamming_code_codec` | 2 ($0.002) | Encodes 4-bit data nibbles into Hamming(7,4) codewords (or extended Hamming(8,4) with an overall parity bit for double-error detection),... |
+| `rle_codec` | 2 ($0.002) | Run-length encodes text into runs and a compact count-then-character string (for text without digits), decodes a compact string or run li... |
+| `phonetic_code_calc` | 2 ($0.002) | Computes American Soundex (letter plus three digits, with the H/W rule), Refined Soundex and a simple Metaphone-style key for names, and... |
+| `twos_complement_calc` | 2 ($0.002) | Converts integers to and from two's complement, one's complement and sign-magnitude binary and hex at a chosen bit width (up to 64), show... |
+| `feature_scaling_calc` | 3 ($0.003) | Rescales one or more numeric columns for machine learning or charting: min-max to a target range, z-score standardisation (sample or popu... |
+| `train_test_split_calc` | 3 ($0.003) | Produces reproducible row-index splits for machine learning: a train/validation/test split by fraction, stratified by class labels when s... |
+| `social_security_claiming_calc` | 4 ($0.004) | From your full-retirement-age benefit (PIA) and birth year, computes the monthly benefit if you claim at each age from 62 to 70 (early re... |
+| `rmd_calc` | 3 ($0.003) | Computes the required minimum distribution for a retirement account from the prior year-end balance and age using the IRS Uniform Lifetim... |
+| `net_worth_calc` | 2 ($0.002) | Totals assets and liabilities by category to give net worth, liquid net worth, the debt-to-asset ratio, liquidity coverage in months of e... |
+| `emergency_fund_calc` | 2 ($0.002) | Sets an emergency fund target from essential monthly expenses and a risk profile (job stability, number of earners, dependents, income va... |
+| `college_savings_calc` | 3 ($0.003) | Projects the cost of college from today's annual cost, tuition inflation and years until enrollment, totals the cost over the years of st... |
+| `life_insurance_needs_calc` | 3 ($0.003) | Estimates the life insurance cover a household needs by two methods: income replacement (present value of the income you would need for a... |
+| `tax_loss_harvest_calc` | 4 ($0.004) | Takes tax lots (shares, cost basis, current price, days held) and your realised gains and tax rates, classifies each lot as short- or lon... |
+| `futures_basis_calc` | 3 ($0.003) | Computes the theoretical futures price from spot, financing rate, dividend or convenience yield and storage cost using cost of carry (sim... |
+| `staking_yield_calc` | 3 ($0.003) | Projects crypto staking returns from principal, advertised APR, compounding frequency, validator commission, token price path and fees: n... |
+| `impermanent_loss_calc` | 3 ($0.003) | Computes the impermanent loss of a 50/50 constant-product AMM position (Uniswap v2 style) when the price ratio changes: pool value versus... |
+| `pension_lump_sum_calc` | 4 ($0.004) | Compares a pension's monthly annuity with a lump-sum offer: the present value of the annuity at your discount rate (with optional annual... |
+| `zodiac_calc` | 2 ($0.002) | Looks up the Western (tropical) zodiac sign for a date with its element, modality, ruling planet, date range and a cusp warning when the... |
+| `density_altitude_calc` | 3 ($0.003) | Computes pressure altitude from field elevation and altimeter setting, the ISA temperature and deviation, density altitude (optionally co... |
+| `keyword_density_calc` | 3 ($0.003) | Counts word frequency in a text (optionally ignoring common stop words), lists the most frequent one-, two- and three-word phrases with t... |
+| `mining_profit_calc` | 3 ($0.003) | Estimates proof-of-work mining economics from your hashrate, power draw, electricity price, pool fee, network difficulty (or network hash... |
+| `apportionment_calc` | 3 ($0.003) | Allocates a fixed number of seats among parties or states by the main methods: Jefferson/D'Hondt, Webster/Sainte-Lague, Hamilton/largest... |
+| `gamblers_ruin_calc` | 3 ($0.003) | Solves the classic gambler's ruin for a win probability p per bet: the probability of reaching a target before going broke, the probabili... |
+| `darts_checkout_calc` | 2 ($0.002) | Finds the ways to finish a darts leg from a remaining score between 2 and 170 using up to three darts with a double (or the bullseye) to... |
+| `spaced_repetition_calc` | 2 ($0.002) | Computes the next review dates for flashcards using the SuperMemo SM-2 algorithm from a sequence of recall grades (0 to 5): interval in d... |
+| `pomodoro_schedule_calc` | 2 ($0.002) | Builds a Pomodoro timetable from a start time and the amount of focused work: blocks of work (default 25 minutes) separated by short brea... |
+| `icm_calc` | 3 ($0.003) | Computes the Independent Chip Model equity of each player's chip stack for a tournament payout structure (up to 9 players and 5 paid plac... |
+| `race_predictor_calc` | 3 ($0.003) | Predicts race times at other distances from a recent performance with Riegel's formula (T2 = T1 x (D2/D1)^1.06) and with the Daniels-Gilb... |
+| `swim_pace_calc` | 2 ($0.002) | Calculates swim pace per 100 metres or yards from a distance and time, the Critical Swim Speed from 400 m and 200 m time trials and the t... |
+| `betting_odds_calc` | 3 ($0.003) | Converts odds between American (moneyline), decimal and fractional formats and implied probability, removes the bookmaker margin from a m... |
+| `caffeine_clearance_calc` | 2 ($0.002) | Models caffeine from a list of doses (mg and clock time) with first-order elimination (default half-life 5 hours): the amount still in yo... |
+| `typing_speed_calc` | 2 ($0.002) | Calculates typing speed using the standard five-characters-per-word convention: gross WPM, net WPM after uncorrected errors, characters p... |

@@ -3,7 +3,7 @@
   "name": "com.allaiforms/allai-api",
   "title": "All AI LLC API: documents, PDFs, codes and data",
   "description": "Pay-per-call MCP: docs, PDFs, finance tools. Agents can pay per call in USDC (x402)",
-  "version": "0.1.40",
+  "version": "0.1.45",
   "repository": {
     "url": "https://github.com/aifusionone/allai-mcp",
     "source": "github"
