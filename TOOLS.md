@@ -1,6 +1,6 @@
 # Tools
 
-Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.45 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
+Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.46 (Dec 2, 2026). The live list is the source of truth: `https://allai-api.allaihq.workers.dev/v1/tools` (includes each tool's input schema).
 
 1 credit = $0.001. Credits are charged only after a successful, non-empty result.
 
@@ -1007,3 +1007,53 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.45 (Dec 
 | `betting_odds_calc` | 3 ($0.003) | Converts odds between American (moneyline), decimal and fractional formats and implied probability, removes the bookmaker margin from a m... |
 | `caffeine_clearance_calc` | 2 ($0.002) | Models caffeine from a list of doses (mg and clock time) with first-order elimination (default half-life 5 hours): the amount still in yo... |
 | `typing_speed_calc` | 2 ($0.002) | Calculates typing speed using the standard five-characters-per-word convention: gross WPM, net WPM after uncorrected errors, characters p... |
+| `amendment_history_build` | 6 ($0.006) | Builds an amendment history for an agreement from the amendments you list. Enter the original title and date and up to 25 amendments (num... |
+| `calibration_due_calc` | 7 ($0.007) | Calibration due-date tracker. Enter up to 200 instruments (id, optional name, last calibration date and a calibration interval in months... |
+| `cam_reconciliation_calc` | 10 ($0.010) | Common area maintenance (CAM) reconciliation worksheet for one tenant. Enter up to 40 expense lines (name, amount, controllable yes or no... |
+| `clause_numbering_calc` | 6 ($0.006) | Outline numbering for contracts and policies. Enter up to 100 items in document order, each with a level from 1 to 4, a heading, optional... |
+| `contract_savings_calc` | 8 ($0.008) | Contract savings tracker for procurement. Enter up to 100 items with annual volume, the baseline price (for example the last price paid)... |
+| `contract_value_schedule_calc` | 7 ($0.007) | Contract value schedule by contract year. Enter a start date, a term in months (up to 120), an annual fee, an optional yearly escalator p... |
+| `customer_concentration_calc` | 6 ($0.006) | Customer revenue concentration. Enter up to 300 customers with revenue (repeated names are added together, ignoring case) and an optional... |
+| `customer_health_score_calc` | 9 ($0.009) | Weighted customer health score. Define up to 10 health metrics with weights, then enter up to 200 customers with a 0 to 100 score for eac... |
+| `defect_pareto_calc` | 7 ($0.007) | Defect Pareto analysis. Enter up to 100 defect lines (type and count; repeated types are added together, ignoring case) and optionally th... |
+| `exhibit_reference_check` | 6 ($0.006) | Cross-checks exhibit, schedule, annex and appendix references in a document. Paste the text (up to 20,000 characters) and list the attach... |
+| `failed_payment_recovery_calc` | 6 ($0.006) | Failed-payment recovery analysis for subscription billing. Enter up to 500 failed payments, each with the amount and the retry attempt on... |
+| `inspection_lot_disposition_calc` | 7 ($0.007) | Lot disposition log for single-sampling inspection. Enter up to 100 lots (lot id, lot size, sample size, defects found in the sample and... |
+| `lease_rent_schedule_calc` | 9 ($0.009) | Commercial or residential lease rent schedule. Enter a start date, a term in months (up to 120), the starting monthly rent, an annual esc... |
+| `license_utilization_calc` | 7 ($0.007) | Software license utilization. Enter up to 100 products with licensed seats, active seats and an optional annual cost per license, plus an... |
+| `milestone_payment_schedule_calc` | 7 ($0.007) | Milestone payment schedule for a fixed-price contract. Enter the contract value and up to 24 milestones with a name, a percent of the con... |
+| `mrr_bridge_calc` | 8 ($0.008) | MRR bridge from customer-level monthly recurring revenue. Enter up to 500 customers with MRR at the start and end of the period and, for... |
+| `ncr_aging_report_calc` | 8 ($0.008) | Nonconformance report (NCR) aging report. Enter up to 300 NCRs (id, opened date, optional closed date, severity of critical, major or min... |
+| `numeric_sequence_gap_find` | 6 ($0.006) | Finds gaps and duplicates in a sequence of whole numbers such as invoice, check, PO or ticket numbers. Enter up to 2000 integers in any o... |
+| `operating_expense_ratio_calc` | 8 ($0.008) | Operating statement ratios for a rental property. Enter gross potential rent, vacancy and credit loss, other income, up to 30 expense lin... |
+| `party_block_generate` | 6 ($0.006) | Assembles the opening paragraph, notice blocks and signature blocks for an agreement from the parties you enter. Give a title, an effecti... |
+| `period_change_table_calc` | 7 ($0.007) | Period-over-period change table. Enter up to 60 consecutive periods, each with a label and a value, and optionally the number of periods... |
+| `prepaid_credit_drawdown_calc` | 7 ($0.007) | Prepaid credit drawdown. Enter up to 30 credit grants (id, amount, grant date, optional expiry date) and up to 200 usage events (date, am... |
+| `price_waterfall_calc` | 7 ($0.007) | Price waterfall (pocket price) analysis. Enter up to 50 products with a list price, units sold, an on-invoice discount percent, an off-in... |
+| `pricing_model_compare_calc` | 9 ($0.009) | Compares fixed-price, time-and-materials and capped time-and-materials pricing for one project under different overrun scenarios. Enter t... |
+| `project_profitability_calc` | 9 ($0.009) | Project profitability table for agencies. Enter up to 60 projects with revenue, hours logged, optional direct costs, an optional cost per... |
+| `proposal_estimate_calc` | 8 ($0.008) | Proposal price estimator from hours by role. Enter up to 12 phases, each with up to 10 role lines (role and hours), a bill rate per role,... |
+| `purchase_commitment_report_calc` | 9 ($0.009) | Purchase order commitment report. Enter up to 200 purchase orders with PO number, supplier, ordered amount, received amount and invoiced... |
+| `quote_options_compare_calc` | 7 ($0.007) | Side-by-side comparison of up to 6 quote options (for example Basic, Standard and Premium). Each option has up to 30 lines (description,... |
+| `rate_card_builder_calc` | 10 ($0.010) | Billable rate card builder for agencies and freelancers. Enter up to 20 roles with an annual salary or target pay and a target utilizatio... |
+| `relative_deadline_calc` | 7 ($0.007) | Computes dated deadlines from an anchor date. Enter an anchor date (for example a notice date) and up to 60 deadlines, each with a name,... |
+| `renewal_calendar_calc` | 7 ($0.007) | Renewal and notice calendar for a portfolio of contracts. Enter up to 100 contracts (name, start date, initial term in months, auto-renew... |
+| `renewal_forecast_calc` | 8 ($0.008) | Renewal pipeline forecast. Enter up to 200 upcoming renewals (account, ARR, renewal date, an optional probability percent, and an optiona... |
+| `rent_roll_summary_calc` | 9 ($0.009) | Rent roll summary for a residential or commercial property. Enter up to 300 units (unit name, status of occupied, notice or vacant, optio... |
+| `retainer_burn_calc` | 7 ($0.007) | Retainer hours burn tracker. Enter the retainer hours for the period, any rollover hours brought in, the period start and end dates, an a... |
+| `rfq_price_score_calc` | 10 ($0.010) | RFQ bid comparison from line-item prices. List up to 30 RFQ items with quantities, then up to 20 bids, each with a unit price per item an... |
+| `running_balance_check_calc` | 8 ($0.008) | Running balance checker for ledgers and statements. Enter an opening balance and up to 500 transactions in order, each with a signed amou... |
+| `scope_change_order_calc` | 6 ($0.006) | Change-order impact tracker. Enter the original contract value and duration in days, an optional start date, and up to 100 changes with a... |
+| `seat_true_up_calc` | 6 ($0.006) | Seat true-up calculator for subscriptions sold by the seat. Enter the contracted seats, the price per seat per month, the months remainin... |
+| `service_credit_calc` | 7 ($0.007) | Service-level credit calculator. Enter the monthly fee, the minutes in the measured period (default 43,200, which is 30 days), downtime m... |
+| `spc_run_rules_calc` | 10 ($0.010) | Control chart run-rule scanner. Enter up to 200 consecutive measurements and, if you have established limits, a center line and a sigma (... |
+| `spend_cube_calc` | 9 ($0.009) | Spend cube summary for procurement analysts. Enter up to 500 spend lines, each with supplier, category, an optional department and an amo... |
+| `subscription_retention_matrix_calc` | 8 ($0.008) | Subscription retention by signup cohort. Enter up to 500 customers with a start month and, for customers who left, the last month they we... |
+| `supplier_ppm_calc` | 8 ($0.008) | Supplier quality scorecard from delivery data. Enter up to 100 suppliers with units delivered, units rejected and optionally the number o... |
+| `tco_compare_calc` | 9 ($0.009) | Total cost of ownership comparison for up to 6 options over up to 15 years. For each option enter the upfront cost, the annual running co... |
+| `time_to_value_calc` | 8 ($0.008) | Time-to-value analysis for customer onboarding. Enter up to 300 customers with a signup date and, if they have reached the value mileston... |
+| `timesheet_invoice_lines_calc` | 9 ($0.009) | Turns up to 150 timesheet entries into invoice lines. Each entry has a date, person, optional project, optional task note, hours, an opti... |
+| `unfilled_placeholder_scan` | 5 ($0.005) | Scans a drafted document (up to 20,000 characters) for leftover placeholders before it is sent. Finds {{double-brace}} fields, <<angle>>... |
+| `usage_overage_bill_calc` | 8 ($0.008) | Usage-based billing calculator. Enter up to 12 meters, each with usage, an included allowance and either one flat overage price per unit... |
+| `win_loss_reason_calc` | 6 ($0.006) | Win/loss analysis from closed deals. Enter up to 150 deals with an outcome of won or lost, a reason (text you choose, such as Price or Mi... |
+| `work_order_aging_report` | 7 ($0.007) | Maintenance work order aging report for property managers. Enter up to 300 work orders (id, opened date, optional closed date, priority o... |
