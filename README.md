@@ -7,11 +7,11 @@ Remote MCP server and REST API for agents that need finished files: **PDF invoic
 | Endpoint | What `tools/list` returns |
 |---|---|
 | `https://allai-api.allaihq.workers.dev/mcp` (default) | 30 buyer-focused tools: `invoice_quote_pdf`, `fill_template`, `markdown_to_pdf`, `pdf_merge`, `pdf_split`, `pdf_fill_form`, `generate_job_hazard_analysis`, `qr_code`, `csv_to_xlsx` and more |
-| `https://allai-api.allaihq.workers.dev/mcp/all` | the full catalog, 1,159 tools (about 2.5 MB) |
+| `https://allai-api.allaihq.workers.dev/mcp/all` | the full catalog, 1,192 tools (about 2.5 MB). The live count is always in `/v1/tools` (`count`). |
 
 Every tool is callable by name on either endpoint, with the same prices and billing. Use the free `list_paid_tools` and `search_catalog` to find tools that are not in the default list.
 
-Sample outputs (invoice PDF, job hazard analysis PDF) and a page for each of the 10 most-used tools: https://allaiforms.com/api-tools/
+Example PDFs and a page for each of the 10 most-used tools: https://allaiforms.com/api-tools/
 
 - MCP endpoint (streamable HTTP): `https://allai-api.allaihq.workers.dev/mcp`
 - Docs: https://allai-api.allaihq.workers.dev/
@@ -23,7 +23,7 @@ Sample outputs (invoice PDF, job hazard analysis PDF) and a page for each of the
 - Official MCP Registry: `com.allaiforms/allai-api` ([server.json](server.json))
 - Contact: ops@allaiforms.com
 
-This repository holds client configuration and documentation only. The server is hosted; there is nothing to install.
+**Client configs + docs (MIT).** This repository holds client configuration and documentation only. The server is hosted; there is nothing to install.
 
 ## Connect
 
@@ -87,7 +87,7 @@ console.log(await paid.callTool("amount_to_words", { amount: "1234.56", currency
 
 Runnable copies: [`examples/x402-rest.mjs`](examples/x402-rest.mjs), [`examples/x402-mcp.mjs`](examples/x402-mcp.mjs).
 
-## Tools (1192 live)
+## Tools (1,192 live)
 
 | Group | Credits per successful call |
 |---|---|
