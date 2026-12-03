@@ -560,7 +560,6 @@ Generated from the live `tools/list` and `/v1/pricing` of allai-api 0.1.53 (Dec 
 | `wbs_rollup_calc` | 7 ($0.007) | Work breakdown structure roll-up. Enter up to 200 nodes (id, optional parent, name, optional hours, cost and percent complete). Each node... |
 | `agent_trace_check` | 6 ($0.006) | A run-time safety net for autonomous agents and a debugging aid for finished runs. Pass the agent's steps in order (tool name, args, ok f... |
 | `auth_header_parse` | 5 ($0.005) | Takes apart the auth headers an agent sees or sends. authorization: an Authorization request header value is classified (Basic, Bearer, D... |
-| `aws_sigv4_sign` | 8 ($0.008) | Signs an HTTP request with AWS Signature Version 4 using the credentials you supply, so an agent can call an AWS or SigV4-compatible endp... |
 | `chat_transcript_check` | 6 ($0.006) | Catches the errors that make a chat API call fail with a 400 before you spend tokens on it. Pass the messages array and the provider shap... |
 | `classification_metrics` | 5 ($0.005) | Evaluates a labeller or classifier, for example an LLM that tags tickets, routes intents or flags content, against ground truth. Pass y_t... |
 | `client_ip_resolve` | 5 ($0.005) | Works out which address in an X-Forwarded-For or Forwarded chain is the real client, safely. The rule is applied from the right: the conn... |
