@@ -27,7 +27,17 @@ Example PDFs and a page for each of the 10 most-used tools: https://allaiforms.c
 
 ## Connect
 
-Start with the free trial: no key and no header. Cursor (`~/.cursor/mcp.json`):
+Start with the free trial: no key and no header.
+
+[Add to Cursor](https://cursor.com/en/install-mcp?name=allai-api&config=eyJ1cmwiOiJodHRwczovL2FsbGFpLWFwaS5hbGxhaWhxLndvcmtlcnMuZGV2L21jcCJ9) · [Install in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%7B%22name%22%3A%22allai-api%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fallai-api.allaihq.workers.dev%2Fmcp%22%7D)
+
+Claude Code:
+
+```
+claude mcp add --transport http allai-api https://allai-api.allaihq.workers.dev/mcp
+```
+
+Or paste this into Cursor (`~/.cursor/mcp.json`):
 
 ```json
 {
@@ -38,8 +48,6 @@ Start with the free trial: no key and no header. Cursor (`~/.cursor/mcp.json`):
   }
 }
 ```
-
-Claude Code: `claude mcp add --transport http allai-api https://allai-api.allaihq.workers.dev/mcp`
 
 Claude Desktop uses `mcp-remote`; VS Code / Copilot use `"type": "http"`. Ready-to-paste trial and with-key files for each client are in [examples/](examples/). Catalog and workflow tools are free, and the paid tools include 3 free trial calls a day per network (documents marked PREVIEW). After you buy credits, add `"headers": { "Authorization": "Bearer ak_live_YOUR_KEY" }` (Cursor and Claude Code), or use the with-key example for your client. A placeholder or malformed key runs as the trial with a billing warning.
 
