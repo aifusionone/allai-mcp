@@ -39,6 +39,27 @@ Single-purpose MCP servers on the same service, for marketplaces and clients tha
 
 Tool lists per plugin: `tools/list` on each URL, or a GET on the URL for a JSON descriptor.
 
+## Machine data servers (allai-machines)
+
+A second hosted service with live public data and calculations for physical-infrastructure work. 113 tools in six focused MCP servers. Everything here is informational or a dry-run planner: no tool launches, moves or switches any hardware. Sources are named in each result.
+
+| Plugin | MCP URL (streamable HTTP) | Tools |
+|---|---|---:|
+| Water | `https://allai-machines.allaihq.workers.dev/mcp/water` | 25 |
+| Energy | `https://allai-machines.allaihq.workers.dev/mcp/energy` | 27 |
+| Drones | `https://allai-machines.allaihq.workers.dev/mcp/drones` | 27 |
+| Mobility | `https://allai-machines.allaihq.workers.dev/mcp/mobility` | 5 |
+| Robots | `https://allai-machines.allaihq.workers.dev/mcp/robots` | 19 |
+| Universal | `https://allai-machines.allaihq.workers.dev/mcp/universal` | 10 |
+
+Docs and price list: https://allai-machines.allaihq.workers.dev/ . Pricing is $0.005 to $0.02 per successful call (credits or x402 USDC), with 3 free calls a day per network and no charge for failed or empty results. Official MCP Registry: `com.allaiforms/allai-machines` ([server.machines.json](server.machines.json)).
+
+## OpenAPI and Postman
+
+- [openapi/allai-api-lite.json](openapi/allai-api-lite.json): documents, invoices and calculators (the full 1,192-tool spec is at `/openapi.json` on the API host)
+- [openapi/allai-machines.json](openapi/allai-machines.json): all 113 machine-data tools
+- [postman/](postman/): Postman collections for both (leave `api_key` empty for the free trial)
+
 ## Connect
 
 Start with the free trial: no key and no header.

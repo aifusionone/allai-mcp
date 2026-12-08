@@ -1,0 +1,3788 @@
+{
+ "info": {
+  "name": "All AI LLC Machine Data (water, energy, drones, mobility, robots)",
+  "description": "Hosted live public-data and calculation tools from All AI LLC (our product): water, energy, drones, mobility, robots, universal. Informational and dry-run planning only; nothing controls hardware. 3 free calls a day per network. Leave api_key empty for the trial. Docs: https://allai-machines.allaihq.workers.dev/",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "auth": {
+  "type": "bearer",
+  "bearer": [
+   {
+    "key": "token",
+    "value": "{{api_key}}",
+    "type": "string"
+   }
+  ]
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "https://allai-machines.allaihq.workers.dev"
+  },
+  {
+   "key": "api_key",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "drones",
+   "item": [
+    {
+     "name": "drone_airspace_check",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/drone_airspace_check",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "drone_airspace_check"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Controlled airspace at a US point (Class B, C, D, E surface and floor altitudes from FAA Class_Airspace) plus the FAA UAS Facility Map grid ceiling (max altitude in ft AGL that LAANC can auto-approve) and the airports it belongs to.\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "drone_restricted_areas",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/drone_restricted_areas",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "drone_restricted_areas"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Special-use airspace (prohibited, restricted, warning, MOA, alert), FAA national-security UAS flight restrictions and prohibited areas covering a US point, plus stadiums within 3 NM (UAS stadium TFR rule during events).\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "drone_obstacles",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/drone_obstacles",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "drone_obstacles"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Charted obstacles (towers, buildings, stacks, wind turbines, cranes) from the FAA Digital Obstacle File within a radius, with height above ground and above mean sea level, lighting and distance.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "drone_remote_id_sites",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/drone_remote_id_sites",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "drone_remote_id_sites"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "FAA-Recognized Identification Areas (FRIAs) near a point, where drones without Remote ID may fly within visual line of sight, with the 14 CFR Part 89 Remote ID rule summary.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "drone_weather_check",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/drone_weather_check",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "drone_weather_check"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Current aviation weather for a drone site: nearest METARs (flight category, visibility, ceiling, wind, gusts, temperature) and the next 12 hours of wind, gust, precipitation probability and temperature, checked against Part 107 weather minimums (3 SM visibility, 500 ft below clouds) and the wind limit supplied.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "drone_winds_by_altitude",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/drone_winds_by_altitude",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "drone_winds_by_altitude"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Hourly 10 m wind forecast (US National Weather Service in the US, MET Norway elsewhere) with estimated wind at 30, 60 and 120 m above ground using the power-law wind profile (\u03b1 = 1/7, open terrain), flagging hours above a limit. Outside the US, gusts are not provided and the first ~60 hours are covered.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "drone_precipitation",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/drone_precipitation",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "drone_precipitation"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Hour-by-hour precipitation probability and amounts for the next hours at a flight site, with the first dry window. NWS in the US; MET Norway elsewhere (first ~60 hours, no snowfall field).\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "drone_visibility",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/drone_visibility",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "drone_visibility"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Reported visibility (statute miles) and cloud ceiling from the METAR stations nearest a point, with the maximum altitude that keeps 500 ft below the ceiling and the Part 107 3 SM visibility check.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "drone_altitude_check",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/drone_altitude_check",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "drone_altitude_check"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1,\n  \"altitude_m\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Converts a drone altitude in MSL (or relative to a takeoff point) to height above the ground under the aircraft using terrain elevation, and checks it against the Part 107 400 ft AGL limit (or 400 ft above a structure within 400 ft).\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "drone_landing_sites",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/drone_landing_sites",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "drone_landing_sites"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Airports, heliports and seaplane bases within a radius (FAA NASR US_Airport data): identifier, name, type, public or private use, elevation, operational status and distance \u2014 for landing alternates and airport-proximity checks.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "drone_daylight_window",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/drone_daylight_window",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "drone_daylight_window"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Sunrise, sunset and civil twilight times (UTC) for a date and place (NOAA solar position algorithm), with the Part 107.29 rule: night and civil-twilight operations need anti-collision lighting visible for 3 statute miles.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "drone_route_plan",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/drone_route_plan",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "drone_route_plan"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"waypoints\": [\n    {\n      \"lat\": 1,\n      \"lon\": 1\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Leg-by-leg distance, course, climb and time for a waypoint route at a cruise speed, with total distance, flight time and optional energy estimate from average power draw.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "drone_flight_range",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/drone_flight_range",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "drone_flight_range"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"mass_kg\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Estimates multirotor hover power (actuator-disk momentum theory with figure of merit), endurance and range from mass, rotor size and battery, with a reserve; or uses a measured average power if supplied.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "battery_state_of_charge",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/battery_state_of_charge",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "battery_state_of_charge"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"pack_voltage\": 1,\n  \"cells\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Estimates state of charge from a resting pack voltage (LiPo or Li-ion NMC open-circuit curves) and, if a voltage series is supplied, the discharge rate and time to a cutoff voltage.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "drone_payload_capacity",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/drone_payload_capacity",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "drone_payload_capacity"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"max_thrust_kgf_per_motor\": 1,\n  \"motors\": 1,\n  \"empty_mass_kg\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Maximum payload for a multirotor from total static thrust and empty mass at a target thrust-to-weight ratio (default 2:1 for stable control), plus hover throttle estimate.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "drone_delivery_cost",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/drone_delivery_cost",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "drone_delivery_cost"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"distance_km_one_way\": 1,\n  \"power_w\": 1,\n  \"electricity_per_kwh\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Cost per delivery from distance, speed, energy use, electricity price, pilot labor, battery wear and aircraft depreciation \u2014 all inputs supplied by the caller \u2014 with a breakdown and break-even price for a target margin.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "crop_vegetation_index",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/crop_vegetation_index",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "crop_vegetation_index"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"samples\": [\n    {\n      \"red\": 1,\n      \"nir\": 1\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Computes NDVI, NDRE, GNDVI, SAVI and EVI from supplied multispectral reflectance values (per pixel or per plot) and classifies vegetation vigor, with summary statistics.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "collision_cpa",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/collision_cpa",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "collision_cpa"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"own\": {\n    \"lat\": 1,\n    \"lon\": 1,\n    \"alt_m\": 1,\n    \"speed_m_s\": 1,\n    \"track_deg\": 1\n  },\n  \"intruder\": {\n    \"lat\": 1,\n    \"lon\": 1,\n    \"alt_m\": 1,\n    \"speed_m_s\": 1,\n    \"track_deg\": 1\n  }\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Closest point of approach (CPA) between two aircraft or vehicles from their positions, altitudes, ground speeds, tracks and vertical rates (constant-velocity model): time to CPA, horizontal and vertical miss distance and a conflict flag for given separation minima.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "mavlink_encode",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/mavlink_encode",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "mavlink_encode"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"message\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Encodes any MAVLink common-dialect message (235 messages, from the official message_definitions XML) into a MAVLink v2 or v1 frame with correct field ordering, CRC-16/MCRF4XX and CRC_EXTRA; returns hex and base64.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "mavlink_decode",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/mavlink_decode",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "mavlink_decode"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Decodes one or more MAVLink v1/v2 frames from hex or base64 bytes (common dialect): verifies the checksum with CRC_EXTRA, handles v2 zero-truncation and signing flag, and returns header and named field values. Also lists a message's fields when given only a message name.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "px4_mission_plan",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/px4_mission_plan",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "px4_mission_plan"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"home\": {\n    \"lat\": 1,\n    \"lon\": 1\n  },\n  \"items\": [\n    {}\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Builds a QGroundControl .plan mission file (JSON, loadable in QGroundControl for PX4 or ArduPilot) from takeoff, waypoint, loiter, speed, land and RTL items, with an optional geofence and rally points, and validates it: altitude limit, leg lengths, fence violations, takeoff first and land/RTL last.\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "mavlink_waypoint_file",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/mavlink_waypoint_file",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "mavlink_waypoint_file"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Builds a tab-separated QGC WPL 110 waypoint file (the text mission format read by Mission Planner, QGroundControl and MAVProxy) from mission items, or parses and validates an existing WPL 110 file into items with distances.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "geofence_builder",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/geofence_builder",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "geofence_builder"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"geofence\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Builds a QGroundControl geoFence block (inclusion/exclusion polygons and circles) and checks supplied positions against it, reporting which fence each point violates; also returns polygon area and perimeter.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "geodetic_frame_convert",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/geodetic_frame_convert",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "geodetic_frame_convert"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"from\": \"geodetic\",\n  \"to\": \"geodetic\",\n  \"points\": [\n    [\n      1\n    ]\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Converts positions between WGS84 geodetic (lat, lon, height), ECEF, and local NED or ENU frames about a reference point (exact WGS84 ellipsoid formulas), in either direction.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "nmea_parse",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/nmea_parse",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "nmea_parse"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"sentences\": [\n    \"text\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Parses NMEA 0183 GNSS sentences (GGA, RMC, GLL, VTG, GSA, GSV, ZDA) with checksum verification into decimal-degree position, fix quality, satellites, HDOP, altitude, speed, course and UTC time.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "part107_rules",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/part107_rules",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "part107_rules"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Reference summary of the FAA small UAS rule (14 CFR Part 107) operating limits with section citations: weight, altitude, speed, visibility, cloud clearance, visual line of sight, night, operations over people and moving vehicles, airspace authorization, and waivable sections. Informational, not legal advice.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "plan_drone_inspection_mission",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/plan_drone_inspection_mission",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "plan_drone_inspection_mission"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"drone_id\": \"text\",\n  \"target_lat\": 1,\n  \"target_lon\": 1,\n  \"altitude_agl_meters\": 1,\n  \"idempotency_key\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "DRY-RUN ONLY planner for a drone inspection of a target point: checks the requested altitude (hard cap 120 m AGL), FAA airspace class and UAS facility-map ceiling, special-use and security restrictions, forecast wind (NWS in the US, MET Norway elsewhere) and METAR visibility, and a battery-energy margin computed from the battery and speed numbers you supply. Returns a go/no-go ADVISORY with the reasons. dry_run must be true; the tool never dispatches, arms, schedules or authorizes a flight, and FAA authorization (e.g. LAANC) is separate. Requires idempotency_key.\n\nPrice: 15 credits ($0.015). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    }
+   ]
+  },
+  {
+   "name": "energy",
+   "item": [
+    {
+     "name": "grid_demand",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/grid_demand",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "grid_demand"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"iso\": \"caiso\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Current electricity demand (load, MW) published by a US grid operator, with the operator's timestamp, and capacity where published (ERCOT).\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "grid_demand_forecast",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/grid_demand_forecast",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "grid_demand_forecast"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"iso\": \"caiso\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Operator-published electricity demand forecast for the rest of today and coming days (MW) for a US grid operator, with the peak forecast hour.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "grid_generation_mix",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/grid_generation_mix",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "grid_generation_mix"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"iso\": \"caiso\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Current electricity generation by fuel (MW and share) for a US grid operator: solar, wind, hydro, nuclear, natural gas, coal, storage, imports and others. SPP publishes wind and solar only.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "grid_solar_generation",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/grid_solar_generation",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "grid_solar_generation"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Solar generation (MW and share of total) right now, for one grid operator or all five US operators covered (CAISO, ERCOT, MISO, NYISO, SPP).\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "grid_wind_generation",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/grid_wind_generation",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "grid_wind_generation"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Wind generation (MW and share of total) right now, for one grid operator or all five US operators covered (CAISO, ERCOT, MISO, NYISO, SPP).\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "grid_nuclear_generation",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/grid_nuclear_generation",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "grid_nuclear_generation"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Nuclear generation (MW and share of total) right now, for one grid operator or all five US operators covered (CAISO, ERCOT, MISO, NYISO, SPP; SPP not published).\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "grid_hydro_generation",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/grid_hydro_generation",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "grid_hydro_generation"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Hydroelectric generation (MW and share of total) right now, for one grid operator or all five US operators covered (CAISO, ERCOT, MISO, NYISO, SPP; SPP not published).\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "grid_gas_generation",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/grid_gas_generation",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "grid_gas_generation"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Natural gas generation (MW and share of total) right now, for one grid operator or all five US operators covered (CAISO, ERCOT, MISO, NYISO, SPP; SPP not published).\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "grid_battery_storage",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/grid_battery_storage",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "grid_battery_storage"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"iso\": \"caiso\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Grid-scale battery output right now (positive = discharging to the grid, negative = charging) for CAISO (with stand-alone vs hybrid split and today's profile) and ERCOT (with installed storage capacity).\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "grid_renewable_share",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/grid_renewable_share",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "grid_renewable_share"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Share of current generation from renewable sources (solar, wind, hydro, geothermal, biomass) and from carbon-free sources (adds nuclear) for each covered US grid operator.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "grid_carbon_intensity",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/grid_carbon_intensity",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "grid_carbon_intensity"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"iso\": \"caiso\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Carbon intensity of electricity right now (gCO2/kWh). Great Britain: official National Energy System Operator intensity and forecast. CAISO: computed from CAISO-published CO2 emissions and generation. ERCOT, MISO, NYISO: estimated from the live fuel mix with IPCC AR5 lifecycle emission factors.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "grid_reserve_margin",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/grid_reserve_margin",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "grid_reserve_margin"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "ERCOT committed capacity, available capacity and current demand with the operating reserve margin, plus the forecast hourly margin for coming hours.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "grid_renewable_forecast",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/grid_renewable_forecast",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "grid_renewable_forecast"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Southwest Power Pool operator forecast of regional wind and solar output (MW) for the coming days, with current actuals.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "solar_pv_forecast",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/solar_pv_forecast",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "solar_pv_forecast"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1,\n  \"capacity_kw\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Hourly and daily PV output forecast for a system: Haurwitz clear-sky irradiance scaled by the sky-cover forecast (Kasten-Czeplak; NWS in the US, MET Norway elsewhere), with tilt gain and system losses. Global.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "wind_power_forecast",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/wind_power_forecast",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "wind_power_forecast"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1,\n  \"rated_kw\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Hourly output forecast for a wind turbine or farm at a site: 10 m wind forecast (NWS in the US, MET Norway elsewhere) extrapolated to hub height with the power law (\u03b1 = 1/7) through a cubic power curve with cut-in, rated and cut-out speeds. Global.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "energy_savings_calc",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/energy_savings_calc",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "energy_savings_calc"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"baseline_kw\": 1,\n  \"upgraded_kw\": 1,\n  \"price_per_kwh\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Energy, cost and CO2 savings and simple payback for an efficiency upgrade, from baseline and upgraded power (or annual energy), operating hours, tariff and grid emission factor.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "battery_storage_cost",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/battery_storage_cost",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "battery_storage_cost"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"energy_kwh\": 1,\n  \"capex_per_kwh\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Levelized cost of storage (LCOS) for a battery project from capital cost, round-trip efficiency, cycles, degradation, O&M, charging price and discount rate, plus usable energy delivered over life.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "data_center_power",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/data_center_power",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "data_center_power"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"it_load_kw\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Facility power, annual energy, utility connection size and energy cost for a data center from IT load, PUE, growth and redundancy assumptions.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "electricity_usage_analysis",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/electricity_usage_analysis",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "electricity_usage_analysis"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"readings\": [\n    {\n      \"time\": \"text\",\n      \"value\": 1\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Analyses supplied electricity meter readings (cumulative kWh or interval kWh): total energy, average and peak demand, load factor, base load, daily totals and optional time-of-use cost.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "electricity_load_forecast",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/electricity_load_forecast",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "electricity_load_forecast"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    1\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Forecasts future electricity load or consumption from a supplied history (e.g. hourly kW or daily kWh) with Holt-Winters or Holt linear-trend smoothing, with an 80% prediction interval.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "transformer_aging",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/transformer_aging",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "transformer_aging"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"load_pu\": 1,\n  \"ambient_c\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Transformer hot-spot temperature and insulation aging from load and ambient temperature using the IEEE C57.91 steady-state thermal model: aging acceleration factor, equivalent aging and loss of life.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "voltage_quality_check",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/voltage_quality_check",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "voltage_quality_check"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"nominal_v\": 120,\n  \"readings_v\": [\n    1\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Checks supplied service-voltage readings against ANSI C84.1 Range A and Range B limits for common US nominal voltages (120, 208, 240, 277, 480 V) and reports percent of readings out of range, min, max and imbalance across phases.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "electricity_price_latest",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/electricity_price_latest",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "electricity_price_latest"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"state\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Latest published monthly average retail electricity price (cents per kWh) for a US state, DC or the US total, by customer sector, with the previous month, the same month a year earlier and the year-over-year change. This is EIA's published monthly average price paid by customers, not a real-time or time-of-use rate. Data source: U.S. Energy Information Administration.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "electricity_wholesale_price",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/electricity_wholesale_price",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "electricity_wholesale_price"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"hub\": \"caiso_sp15\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Monthly average wholesale electricity price in $/MWh at one of 11 major US trading hubs or zones (CAISO SP15, ERCOT North, PJM West, MISO Illinois, NYISO Hudson Valley, ISO-NE, SPP South, Southeast, Florida, Northwest, Palo Verde), from EIA's Short-Term Energy Outlook dataset. Returns a window of months around the current month; recent months are EIA historical values or estimates and later months are EIA projections. Not a real-time or day-ahead quote.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "electricity_price_forecast",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/electricity_price_forecast",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "electricity_price_forecast"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"state\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "EIA's Short-Term Energy Outlook forecast of the monthly average retail electricity price (cents per kWh) for the US or for the Census division a state belongs to, by sector, for up to 24 months. Each month is flagged as published actual or EIA projection by comparing it to the latest month of EIA actual retail data. STEO is published at division level (e.g. Pacific, Mountain), not per state.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "electricity_price_compare",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/electricity_price_compare",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "electricity_price_compare"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Rank and compare the latest published monthly average retail electricity prices (cents per kWh) across 2 to 12 US states, or across all states and DC when no list is given. Returns each state's price, rank, difference from the US average and from the cheapest state, plus the cheapest and most expensive.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "electricity_supplier_search",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/electricity_supplier_search",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "electricity_supplier_search"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"state\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Find the owners (operating companies) with the most operating generating capacity in a US state, optionally for one fuel such as solar, wind, natural gas or nuclear, using EIA's operating generator inventory (Form EIA-860M). Shows each owner's capacity in MW and their largest plants. This identifies power generation owners, not retail electricity suppliers or rates.\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    }
+   ]
+  },
+  {
+   "name": "mobility",
+   "item": [
+    {
+     "name": "fare_estimate",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/fare_estimate",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "fare_estimate"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"distance_km\": 1,\n  \"duration_min\": 1,\n  \"tariff\": {\n    \"base\": 1\n  }\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Trip fare from a supplied tariff (base, per-km or per-mile, per-minute, booking fee, minimum, surge, tip) applied to a trip distance and duration, with a breakdown of each fare component.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "fare_compare",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/fare_compare",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "fare_compare"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"distance_km\": 1,\n  \"duration_min\": 1,\n  \"tariffs\": [\n    {\n      \"base\": 1\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Compares 2\u201310 supplied tariffs (taxi meters, ride-hail rate cards, shuttle prices) on the same trip distance and duration and ranks them by total fare including tip.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "road_weather",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/road_weather",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "road_weather"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"points\": [\n    {\n      \"lat\": 1,\n      \"lon\": 1\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Driving-weather picture along a route: active NWS alerts at US points (winter storm, ice, fog, flood, high wind) and the next hours of temperature, precipitation, wind and cloud from NWS (US) or MET Norway (elsewhere), flagging freezing-precipitation risk.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "ev_charging_session",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/ev_charging_session",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "ev_charging_session"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"battery_kwh\": 1,\n  \"soc_from_pct\": 1,\n  \"soc_to_pct\": 1,\n  \"charger_kw\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Time and cost to charge an EV between two states of charge with a given charger power, using a DC fast-charge taper above a set SoC, charging losses, and the per-kWh, per-minute and session fees supplied.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "ev_battery_health",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/ev_battery_health",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "ev_battery_health"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"original_kwh\": 1,\n  \"age_years\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Battery state of health from a measured usable capacity (or a measured charge of known SoC window) versus the original capacity, with fade per year, projected years to 70% and 80% SoH and range impact.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    }
+   ]
+  },
+  {
+   "name": "robots",
+   "item": [
+    {
+     "name": "rotation_convert",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/rotation_convert",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "rotation_convert"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Converts orientations between quaternion (x, y, z, w), roll-pitch-yaw (ROS fixed-axis XYZ = intrinsic ZYX), axis-angle and 3\u00d73 rotation matrix, in radians or degrees, with normalization and gimbal-lock flag.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "transform_compose",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/transform_compose",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "transform_compose"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"chain\": [\n    {}\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Composes a chain of rigid transforms (parent\u2192child, each as translation plus RPY or quaternion), optionally inverts the result, and applies it to points \u2014 the same math as a tf2 lookup.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "dh_forward_kinematics",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/dh_forward_kinematics",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "dh_forward_kinematics"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"dh\": [\n    {\n      \"a\": 1,\n      \"alpha\": 1,\n      \"d\": 1,\n      \"theta\": 1\n    }\n  ],\n  \"joints\": [\n    1\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Forward kinematics of a serial arm from a Denavit-Hartenberg table (classic or modified convention) and joint values: pose of every frame, end-effector position and orientation, and reach.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "urdf_validate",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/urdf_validate",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "urdf_validate"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"urdf\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Validates a URDF robot description: XML well-formedness, unique link and joint names, valid joint types, parent/child references, a single root and no cycles, joint limits for revolute and prismatic joints, axis vectors, positive masses and physically valid inertia tensors; returns the kinematic tree, degrees of freedom and joint table.\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "urdf_forward_kinematics",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/urdf_forward_kinematics",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "urdf_forward_kinematics"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"urdf\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Computes the pose of every link of a URDF robot in the root frame for given joint positions (revolute, continuous, prismatic, fixed, with mimic joints), like robot_state_publisher; joint values outside limits are reported.\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "ros2_interface_check",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/ros2_interface_check",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "ros2_interface_check"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"definition\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Parses and validates ROS 2 interface definitions (.msg, .srv with ---, .action with two ---): primitive and namespaced types, bounded strings, fixed/bounded/unbounded arrays, constants, defaults and naming rules; outputs field tables and an equivalent JSON Schema for each part.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "ros2_diagnostics_summary",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/ros2_diagnostics_summary",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "ros2_diagnostics_summary"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"status\": [\n    {\n      \"level\": null,\n      \"name\": \"text\"\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Summarizes a diagnostic_msgs/DiagnosticArray (as JSON): counts by level (OK, WARN, ERROR, STALE), the worst components with their messages and key values, and overall robot health.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "grid_path_plan",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/grid_path_plan",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "grid_path_plan"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"grid\": [\n    [\n      1\n    ]\n  ],\n  \"start\": [\n    1\n  ],\n  \"goal\": [\n    1\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Shortest collision-free path on a supplied occupancy grid (rows of 0 = free, 1 = occupied, or ROS 0\u2013100 with a threshold) using A* with 4- or 8-connectivity, optional robot-radius inflation, and path length in metres.\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "laserscan_obstacles",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/laserscan_obstacles",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "laserscan_obstacles"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"angle_min\": 1,\n  \"angle_increment\": 1,\n  \"ranges\": [\n    null\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Analyses a sensor_msgs/LaserScan (angle_min, angle_increment, ranges): nearest obstacle overall and per sector (front, left, right, rear or custom count), free-space clearance, clusters of returns as obstacle candidates, and whether a stop distance is violated in front.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "scan_to_occupancy_grid",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/scan_to_occupancy_grid",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "scan_to_occupancy_grid"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"angle_min\": 1,\n  \"angle_increment\": 1,\n  \"ranges\": [\n    null\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Builds a local occupancy grid (ROS nav_msgs/OccupancyGrid values: \u22121 unknown, 0 free, 100 occupied) from a LaserScan and optional sensor pose by Bresenham ray casting, with free/occupied/unknown counts.\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "task_assignment",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/task_assignment",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "task_assignment"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"cost\": [\n    [\n      null\n    ]\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Optimal one-to-one assignment of robots to tasks minimizing total cost (or maximizing value) with the Hungarian algorithm on a supplied cost matrix; rectangular matrices leave extra robots or tasks unassigned; disallowed pairs can be null.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "task_schedule",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/task_schedule",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "task_schedule"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"robots\": [\n    {\n      \"id\": \"text\"\n    }\n  ],\n  \"tasks\": [\n    {\n      \"id\": \"text\",\n      \"duration\": 1\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Schedules tasks with durations, release times, deadlines, priorities and robot capabilities onto a fleet using earliest-deadline-first list scheduling; returns per-robot timelines, makespan, lateness and tasks that could not be placed.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "robot_job_cost",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/robot_job_cost",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "robot_job_cost"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"hours\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Cost and quoted price for a robot job from run time, energy draw and price, depreciation, maintenance, supervision labor, consumables and margin \u2014 all supplied by the caller \u2014 with a per-unit cost when a unit count is given.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "robot_energy_use",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/robot_energy_use",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "robot_energy_use"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"samples\": [\n    {\n      \"t_s\": 1\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Integrates supplied power (or voltage \u00d7 current) samples over time to energy used (trapezoidal rule), with average and peak power, and the remaining runtime for a battery of given capacity and state of charge (SoC from cell voltage if given).\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "motor_health_check",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/motor_health_check",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "motor_health_check"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Evaluates supplied motor readings: vibration velocity RMS against ISO 10816-1 zones A\u2013D for the machine class, phase-current imbalance (NEMA MG-1), winding or bearing temperature against an insulation-class limit, and current versus rated.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "predictive_maintenance",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/predictive_maintenance",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "predictive_maintenance"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    1\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Trend and anomaly analysis of a supplied telemetry series (e.g. vibration, temperature, current): EWMA, rolling z-score anomalies, linear degradation slope and estimated remaining time until an alarm threshold is crossed, with a health score.\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "sensor_normalize",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/sensor_normalize",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "sensor_normalize"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"quantity\": \"temperature\",\n  \"from_unit\": \"text\",\n  \"values\": [\n    1\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Converts sensor readings between units (temperature, length, speed, pressure, mass, angle, energy, power, volume, flow), checks them against a plausible range, flags outliers with the median-absolute-deviation rule and stuck (flat-lined) segments, and returns summary statistics.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "arm_payload_at_reach",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/arm_payload_at_reach",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "arm_payload_at_reach"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"joint_torque_nm\": 1,\n  \"reach_m\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Maximum payload a robot arm can hold at a horizontal reach from the shoulder/wrist joint torque rating, arm self-weight moment and a safety factor, plus the reach limit for a given payload.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "safety_separation_distance",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/safety_separation_distance",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "safety_separation_distance"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"stop_time_ms\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Minimum distance from a hazard for a safeguarding device using the published approach-speed formula S = K \u00d7 T + C (K = 2,000 mm/s, or 1,600 mm/s when S > 500 mm; C from detection capability), as used for light curtains and scanners. Informational; a qualified safety assessment governs.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    }
+   ]
+  },
+  {
+   "name": "universal",
+   "item": [
+    {
+     "name": "mcp_server_search",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/mcp_server_search",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "mcp_server_search"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"query\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Searches the official MCP Registry (registry.modelcontextprotocol.io) for MCP servers matching a keyword, with remote endpoints, packages and versions, and also matches tools in this All AI machines catalog.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "endpoint_health_check",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/endpoint_health_check",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "endpoint_health_check"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"url\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Probes a public http(s) URL from Cloudflare's network 1\u20135 times: HTTP status, time to first byte and total latency (min/median/max), redirects, final URL, content type and size, and server timing headers.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "data_freshness_check",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/data_freshness_check",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "data_freshness_check"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"url\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Fetches a public URL and reports how fresh its data is: Last-Modified, ETag, Date, Age and Cache-Control headers, plus date and timestamp fields found inside JSON or the feed's newest item, and whether the data is older than a maximum age you set.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "geocode",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/geocode",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "geocode"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"query\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Turns an address or place name into coordinates with OpenStreetMap Nominatim: up to 5 matches with latitude, longitude, display name, type, importance, bounding box and structured address.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "reverse_geocode",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/reverse_geocode",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "reverse_geocode"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Turns latitude and longitude into the nearest address or place with OpenStreetMap Nominatim: display name, structured address (road, city, county, state, postcode, country) and the matched OSM object.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "weather_conditions",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/weather_conditions",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "weather_conditions"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Current conditions and a daily forecast (up to 7 days) for any point on Earth: National Weather Service data with active alerts for US points, MET Norway Locationforecast elsewhere. Temperature, humidity, wind, precipitation and conditions; MET Norway attribution (CC BY 4.0) is included in the output.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "micropayment_calculator",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/micropayment_calculator",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "micropayment_calculator"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"price_per_call_usd\": 1,\n  \"calls\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Revenue, fees and net for pay-per-call pricing: gross, percentage and fixed fees per settlement, network gas per settlement, batching, USDC atomic units (6 decimals), effective fee rate and the break-even price per call.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "usdc_base_transfer_verify",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/usdc_base_transfer_verify",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "usdc_base_transfer_verify"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"tx_hash\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Read-only check of a Base mainnet transaction hash: success status, block, timestamp and confirmations, and every native USDC Transfer event in it (from, to, amount); optionally confirms an expected recipient and minimum amount.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "tls_security_check",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/tls_security_check",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "tls_security_check"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"host\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Checks a public website's HTTPS setup: whether HTTPS connects with a valid certificate, HTTP\u2192HTTPS redirect, HSTS, Content-Security-Policy, framing, MIME-sniffing, referrer and permissions headers with a letter grade, plus the newest certificates for the hostname from Certificate Transparency logs (issuer, validity, days to expiry).\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "signature_verify",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/signature_verify",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "signature_verify"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"algorithm\": \"Ed25519\",\n  \"public_key\": \"text\",\n  \"message\": \"text\",\n  \"signature\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Verifies a digital signature over a message with a public key: Ed25519, or ECDSA P-256 / P-384 with SHA-256/384 (raw r\u2016s or DER signatures); keys as raw bytes, PEM/SPKI or JWK; data as UTF-8, hex or base64.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    }
+   ]
+  },
+  {
+   "name": "water",
+   "item": [
+    {
+     "name": "water_river_levels",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_river_levels",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_river_levels"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "River and stream gage height (stage, ft) and discharge near a point or at a USGS site. Source: USGS Water Data (provisional, near real-time). Returns the latest reading per site with time, unit and distance.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_streamflow",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_streamflow",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_streamflow"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Stream discharge (flow rate, ft\u00b3/s) near a point; also given in m\u00b3/s. Source: USGS Water Data (provisional, near real-time). Returns the latest reading per site with time, unit and distance.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_temperature",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_temperature",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_temperature"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Water temperature (\u00b0C) from USGS sensors; also given in \u00b0F. Source: USGS Water Data (provisional, near real-time). Returns the latest reading per site with time, unit and distance.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_ph",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_ph",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_ph"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Water pH from USGS continuous water-quality sensors. Source: USGS Water Data (provisional, near real-time). Returns the latest reading per site with time, unit and distance.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_turbidity",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_turbidity",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_turbidity"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Turbidity (FNU) from USGS continuous water-quality sensors. Source: USGS Water Data (provisional, near real-time). Returns the latest reading per site with time, unit and distance.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_salinity",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_salinity",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_salinity"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Salinity (ppt) and specific conductance (\u00b5S/cm at 25 \u00b0C) from USGS sensors. Where only conductance is reported, an approximate practical salinity is computed (PSS-78 at 25 \u00b0C). Source: USGS Water Data (provisional, near real-time). Returns the latest reading per site with time, unit and distance.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_quality_sensors",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_quality_sensors",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_quality_sensors"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "All continuous water-quality readings at nearby USGS sites: temperature, dissolved oxygen, pH, specific conductance and turbidity. Source: USGS Water Data (provisional, near real-time). Returns the latest reading per site with time, unit and distance.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_groundwater_levels",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_groundwater_levels",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_groundwater_levels"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Groundwater level at USGS observation wells (depth to water below land surface, ft, and/or water-level elevation). Source: USGS Water Data (provisional, near real-time). Returns the latest reading per site with time, unit and distance.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_lake_levels",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_lake_levels",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_lake_levels"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Lake surface elevation or gage height at USGS lake and reservoir sites. Source: USGS Water Data (provisional, near real-time). Returns the latest reading per site with time, unit and distance.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_reservoir_storage",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_reservoir_storage",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_reservoir_storage"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Reservoir storage (acre-ft) and pool elevation at USGS reservoir sites. Source: USGS Water Data (provisional, near real-time). Returns the latest reading per site with time, unit and distance.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_river_forecast",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_river_forecast",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_river_forecast"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Official NOAA river stage and flow forecast for the nearest forecast gauges or a named gauge (NWS location id), with flood stage thresholds. Source: NOAA National Water Prediction Service.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_flood_status",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_flood_status",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_flood_status"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Flood risk at a US point: active NWS flood watches, warnings and advisories, plus observed and forecast flood category at the nearest NOAA river gauges.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_drought_status",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_drought_status",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_drought_status"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"state\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Weekly US Drought Monitor percent of area in each drought category (D0\u2013D4) for a US state, with the trend over recent weeks.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_availability_percentile",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_availability_percentile",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_availability_percentile"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"site\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Compares the latest discharge at a USGS stream site with that calendar day's historical percentiles (USGS daily statistics) and classifies it from much below normal to much above normal.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_source_discovery",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_source_discovery",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_source_discovery"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Lists USGS-catalogued water features and monitoring points near a location \u2014 streams, lakes and reservoirs, springs, wells and estuaries \u2014 with type, distance, drainage area and well depth where recorded.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_supplier_lookup",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_supplier_lookup",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_supplier_lookup"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"state\": \"text\",\n  \"name_contains\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Finds active public water systems in a US state by name (EPA Safe Drinking Water Information System): system id, type, population served, service connections, source water (ground or surface) and owner type.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_drinking_violations",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_drinking_violations",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_drinking_violations"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"pwsid\": \"text\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Safe Drinking Water Act violation history for a public water system (by PWSID): contaminant, violation category, health-based flag, dates and whether it was returned to compliance. Source: EPA SDWIS.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_rainfall_outlook",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_rainfall_outlook",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_rainfall_outlook"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Forecast precipitation totals for the next 24, 48 and 72 hours at a point, with snowfall where available. Sources: NWS gridded quantitative precipitation forecast (US) and MET Norway Locationforecast (elsewhere).\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_demand_estimate",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_demand_estimate",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_demand_estimate"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"population\": 1,\n  \"per_capita_lpd\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Estimates average-day, maximum-day and peak-hour water demand for a service area from population, per-capita use and non-residential demand, using standard peaking factors (or supplied ones).\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_demand_forecast",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_demand_forecast",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_demand_forecast"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    1\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Forecasts future water demand from a supplied history of readings (e.g. daily m\u00b3) using Holt-Winters or linear-trend exponential smoothing, with an 80% prediction interval and backtest error.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_irrigation_requirement",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_irrigation_requirement",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_irrigation_requirement"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"lat\": 1,\n  \"lon\": 1,\n  \"kc\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Crop water requirement for the coming days at a field: reference evapotranspiration ET0 (FAO-56 Hargreaves from NWS forecast temperatures, US fields), crop ETc = Kc \u00d7 ET0, minus forecast rainfall, converted to irrigation depth and volume.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "cooling_tower_water",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/cooling_tower_water",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "cooling_tower_water"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Cooling tower make-up water from heat load or circulation flow: evaporation, blowdown and drift from cycles of concentration (standard mass balance, evaporation \u2248 heat load / latent heat).\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "data_center_water",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/data_center_water",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "data_center_water"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"it_load_kw\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Data center cooling water use from IT load and water usage effectiveness (WUE, L/kWh), with optional on-site evaporative estimate from PUE and cycles of concentration, and indirect water from electricity generation.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "pipe_pressure_drop",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/pipe_pressure_drop",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "pipe_pressure_drop"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"flow_lps\": 1,\n  \"diameter_mm\": 1,\n  \"length_m\": 1\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Head loss and pressure drop for water flowing in a pipe (Hazen-Williams), with velocity, plus downstream pressure from an upstream pressure and elevation change.\n\nPrice: 5 credits ($0.005). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "water_leak_check",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/water_leak_check",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "water_leak_check"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"readings\": [\n    {\n      \"time\": \"text\",\n      \"value\": 1\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Analyses supplied water meter readings: total and daily consumption, minimum night flow (01:00\u201305:00 local), continuous-flow hours and register rollbacks, and flags a probable leak when flow never drops to zero.\n\nPrice: 8 credits ($0.008). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    }
+   ]
+  }
+ ]
+}

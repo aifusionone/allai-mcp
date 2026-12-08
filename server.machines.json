@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.allaiforms/allai-machines",
+  "title": "All AI LLC Machine Data: water, grid, drones, mobility, robots",
+  "description": "Pay-per-call MCP: live water, energy, drone, mobility and robotics data. 3 free calls a day.",
+  "version": "1.4.1",
+  "websiteUrl": "https://allai-machines.allaihq.workers.dev/",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://allai-machines.allaihq.workers.dev/mcp/water"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-machines.allaihq.workers.dev/mcp/energy"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-machines.allaihq.workers.dev/mcp/drones"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-machines.allaihq.workers.dev/mcp/mobility"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-machines.allaihq.workers.dev/mcp/robots"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-machines.allaihq.workers.dev/mcp/universal"
+    }
+  ],
+  "icons": [
+    {
+      "src": "https://allai-api.allaihq.workers.dev/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ]
+}

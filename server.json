@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.allaiforms/allai-api",
-  "title": "All AI LLC API: documents, PDFs, codes and data",
-  "description": "PDF invoice, fill PDF form, merge PDF, markdown to PDF, job hazard analysis, CSV to Excel",
-  "version": "0.1.54",
+  "title": "All AI LLC API: documents, PDFs, calculators and data",
+  "description": "Pay-per-call MCP: PDF/Word docs, invoices, calculators, converters. 3 free calls a day.",
+  "version": "0.1.65",
   "repository": {
     "url": "https://github.com/aifusionone/allai-mcp",
     "source": "github"
@@ -22,6 +22,30 @@
     {
       "type": "streamable-http",
       "url": "https://allai-api.allaihq.workers.dev/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/all"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/banking"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/documents"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/calculators"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/public-data"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/converters"
     }
   ]
 }

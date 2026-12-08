@@ -1,0 +1,1161 @@
+{
+ "info": {
+  "name": "All AI LLC API (documents, invoices, calculators)",
+  "description": "Hosted tools from All AI LLC (our product). Pay per successful call with one-time prepaid credits (no subscription) or x402 USDC. 3 free calls a day per network, no key. Leave api_key empty for the free trial. Docs: https://allai-api.allaihq.workers.dev/",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+ },
+ "auth": {
+  "type": "bearer",
+  "bearer": [
+   {
+    "key": "token",
+    "value": "{{api_key}}",
+    "type": "string"
+   }
+  ]
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "https://allai-api.allaihq.workers.dev"
+  },
+  {
+   "key": "api_key",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "calculators",
+   "item": [
+    {
+     "name": "calculate_profit_margin_break_even_calculator",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/calculate_profit_margin_break_even_calculator",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "calculate_profit_margin_break_even_calculator"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "calculate_llc_operating_agreement_organizer",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/calculate_llc_operating_agreement_organizer",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "calculate_llc_operating_agreement_organizer"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "calculate_business_plan_generator",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/calculate_business_plan_generator",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "calculate_business_plan_generator"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "calculate_employee_onboarding_package",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/calculate_employee_onboarding_package",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "calculate_employee_onboarding_package"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "calculate_independent_contractor_onboarding_checklist",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/calculate_independent_contractor_onboarding_checklist",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "calculate_independent_contractor_onboarding_checklist"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "calculate_business_expense_report_generator",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/calculate_business_expense_report_generator",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "calculate_business_expense_report_generator"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "calculate_customer_complaint_resolution_workflow",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/calculate_customer_complaint_resolution_workflow",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "calculate_customer_complaint_resolution_workflow"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "calculate_preventive_maintenance_generator",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/calculate_preventive_maintenance_generator",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "calculate_preventive_maintenance_generator"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "calculate_forklift_inspection_system",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/calculate_forklift_inspection_system",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "calculate_forklift_inspection_system"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "calculate_ppe_assessment_organizer",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/calculate_ppe_assessment_organizer",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "calculate_ppe_assessment_organizer"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "calculate_job_offer_comparison_calculator",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/calculate_job_offer_comparison_calculator",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "calculate_job_offer_comparison_calculator"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 10 credits ($0.01). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    }
+   ]
+  },
+  {
+   "name": "documents",
+   "item": [
+    {
+     "name": "generate_job_hazard_analysis",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_job_hazard_analysis",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_job_hazard_analysis"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_emergency_action_plan",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_emergency_action_plan",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_emergency_action_plan"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_fire_prevention_plan",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_fire_prevention_plan",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_fire_prevention_plan"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_equipment_inspection_checklist",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_equipment_inspection_checklist",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_equipment_inspection_checklist"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_hot_work_permit",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_hot_work_permit",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_hot_work_permit"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_incident_investigation",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_incident_investigation",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_incident_investigation"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_near_miss_report",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_near_miss_report",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_near_miss_report"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_root_cause_analysis",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_root_cause_analysis",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_root_cause_analysis"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_independent_contractor_agreement_organizer",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_independent_contractor_agreement_organizer",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_independent_contractor_agreement_organizer"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_profit_margin_break_even_calculator",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_profit_margin_break_even_calculator",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_profit_margin_break_even_calculator"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_llc_operating_agreement_organizer",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_llc_operating_agreement_organizer",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_llc_operating_agreement_organizer"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_business_plan_generator",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_business_plan_generator",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_business_plan_generator"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_employee_onboarding_package",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_employee_onboarding_package",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_employee_onboarding_package"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_independent_contractor_onboarding_checklist",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_independent_contractor_onboarding_checklist",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_independent_contractor_onboarding_checklist"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_business_expense_report_generator",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_business_expense_report_generator",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_business_expense_report_generator"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_customer_complaint_resolution_workflow",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_customer_complaint_resolution_workflow",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_customer_complaint_resolution_workflow"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_preventive_maintenance_generator",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_preventive_maintenance_generator",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_preventive_maintenance_generator"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_forklift_inspection_system",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_forklift_inspection_system",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_forklift_inspection_system"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_ppe_assessment_organizer",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_ppe_assessment_organizer",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_ppe_assessment_organizer"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "generate_job_offer_comparison_calculator",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/generate_job_offer_comparison_calculator",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "generate_job_offer_comparison_calculator"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"fields\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 250 credits ($0.25). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "invoice_quote_pdf",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/invoice_quote_pdf",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "invoice_quote_pdf"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"items\": []\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 20 credits ($0.02). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "fill_template",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/fill_template",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "fill_template"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"data\": {}\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 20 credits ($0.02). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "order_document_pdf",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/order_document_pdf",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "order_document_pdf"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"kind\": \"receipt\",\n  \"items\": []\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "\n\nPrice: 20 credits ($0.02). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    }
+   ]
+  }
+ ]
+}
