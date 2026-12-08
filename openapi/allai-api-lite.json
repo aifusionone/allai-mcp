@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "All AI LLC API: documents, calculators and data (lite: documents, invoices, calculators)",
-    "version": "0.1.65",
+    "version": "0.1.68",
     "description": "One-time prepaid credits (no subscriptions). Paid tools charge only after a successful result. Keyless callers get up to 3 free trial calls a day per network, shared across all paid tools (also capped at 10 per client and 15 per provider range; resets 00:00 UTC). Same tools on MCP at https://allai-api.allaihq.workers.dev/mcp. Lite spec: document, invoice and calculator routes only. Full spec: https://allai-api.allaihq.workers.dev/openapi.json",
     "x-operator": "All AI LLC",
     "contact": {
@@ -6634,6 +6634,5373 @@
             "description": "Tools"
           }
         }
+      }
+    },
+    "/v1/tools/logic_aba_routing_validate": {
+      "post": {
+        "operationId": "tool_logic_aba_routing_validate",
+        "summary": "ABA routing number check",
+        "description": "Checks 1 to 100 US ABA routing transit numbers: exactly 9 digits after removing spaces and hyphens, and the 3-7-1 weighted check digit (3x(d1+d4+d7) + 7x(d2+d5+d8) + (d3+d6+d9) must be a multiple of 10). Returns valid, the normalised number, the expected check digit and the reasons. Format and checksum only; it does not confirm that a bank or account exists.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "Routing number, for example 011000015.",
+                      "maxLength": 64
+                    },
+                    "description": "1 to 100 values to check.",
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "values"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_bic_format_validate": {
+      "post": {
+        "operationId": "tool_logic_bic_format_validate",
+        "summary": "BIC / SWIFT code format check",
+        "description": "Checks 1 to 100 Business Identifier Codes (BIC, ISO 9362) by structure: 8 or 11 characters made of a 4-character party prefix, a 2-letter country code, a 2-character location code and an optional 3-character branch code. Returns valid, the parts, the 11-character form (branch XXX, the primary office, added to 8-character codes) and the reasons. Structure only; the country code is not checked against ISO 3166 and the code is not looked up in the SWIFT directory.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "BIC, for example DEUTDEFF500.",
+                      "maxLength": 64
+                    },
+                    "description": "1 to 100 values to check.",
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "values"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_bid_no_bid_decision": {
+      "post": {
+        "operationId": "tool_logic_bid_no_bid_decision",
+        "summary": "Bid / no-bid decision",
+        "description": "Bid/no-bid gate for an opportunity. Each criterion has a weight, a score on the caller's scale and an optional must-pass minimum. A criterion below its must-pass minimum makes the result no_bid regardless of the total. Otherwise the weighted score as a percent of the maximum is compared with the bid threshold and an optional review band. Returns bid, review or no_bid, the weighted percent, the failed must-pass criteria and the reasons.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "criteria": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "Criterion name.",
+                          "maxLength": 80,
+                          "minLength": 1
+                        },
+                        "weight": {
+                          "type": "number",
+                          "description": "Relative weight.",
+                          "minimum": 0,
+                          "maximum": 1000000,
+                          "exclusiveMinimum": 0
+                        },
+                        "score": {
+                          "type": "number",
+                          "description": "Score on the scale 0..max_score.",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        "must_pass_min": {
+                          "type": "number",
+                          "description": "Optional minimum score; below it the result is no_bid.",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "name",
+                        "weight",
+                        "score"
+                      ]
+                    },
+                    "description": "Scored criteria.",
+                    "minItems": 1,
+                    "maxItems": 30
+                  },
+                  "max_score": {
+                    "type": "number",
+                    "description": "Top of the scoring scale (default 5).",
+                    "minimum": 0,
+                    "maximum": 1000000,
+                    "exclusiveMinimum": 0
+                  },
+                  "bid_threshold_pct": {
+                    "type": "number",
+                    "description": "Weighted percent at or above which the result is bid (default 70).",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "review_band_pct": {
+                    "type": "number",
+                    "description": "Percent points below the threshold reported as review (default 10).",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "criteria"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_capacity_utilization": {
+      "post": {
+        "operationId": "tool_logic_capacity_utilization",
+        "summary": "Capacity utilization, efficiency and bottleneck",
+        "description": "Capacity measures for a plant, line or service: utilization (actual output / design capacity) and efficiency (actual output / effective capacity), plus, for a list of process steps with capacity and demand per hour, each step's load percent, the bottleneck step, the line's maximum throughput and the headroom against demand.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "actual_output": {
+                    "type": "number",
+                    "description": "Actual output in the period.",
+                    "minimum": 0,
+                    "maximum": 1000000000000000
+                  },
+                  "design_capacity": {
+                    "type": "number",
+                    "description": "Design (maximum) capacity in the same period.",
+                    "minimum": 0,
+                    "maximum": 1000000000000000,
+                    "exclusiveMinimum": 0
+                  },
+                  "effective_capacity": {
+                    "type": "number",
+                    "description": "Effective capacity after planned losses.",
+                    "minimum": 0,
+                    "maximum": 1000000000000000,
+                    "exclusiveMinimum": 0
+                  },
+                  "steps": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "Step name.",
+                          "maxLength": 80,
+                          "minLength": 1
+                        },
+                        "capacity_per_hour": {
+                          "type": "number",
+                          "description": "Units per hour the step can process.",
+                          "minimum": 0,
+                          "maximum": 1000000000000,
+                          "exclusiveMinimum": 0
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "name",
+                        "capacity_per_hour"
+                      ]
+                    },
+                    "description": "Process steps in series.",
+                    "minItems": 1,
+                    "maxItems": 100
+                  },
+                  "demand_per_hour": {
+                    "type": "number",
+                    "description": "Required units per hour through the steps.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_container_number_validate": {
+      "post": {
+        "operationId": "tool_logic_container_number_validate",
+        "summary": "Shipping container number check (ISO 6346)",
+        "description": "Checks 1 to 100 freight container identification numbers: 3-letter owner code, equipment category letter (U freight container, J detachable freight container-related equipment, Z trailer or chassis), 6-digit serial number and the ISO 6346 check digit (letter values skip multiples of 11, position weights 2^0 to 2^9, sum mod 11, a remainder of 10 counts as 0). Returns valid, the parts, the expected check digit and the reasons. It does not check whether the owner code is registered with the BIC.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "Container number, for example CSQU3054383.",
+                      "maxLength": 64
+                    },
+                    "description": "1 to 100 values to check.",
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "values"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_cusip_validate": {
+      "post": {
+        "operationId": "tool_logic_cusip_validate",
+        "summary": "CUSIP check digit",
+        "description": "Checks 1 to 100 9-character CUSIP security identifiers: characters 1-8 are digits, letters or * @ #, and character 9 is the modulus-10 'double-add-double' check digit (letters A-Z count 10-35, * 36, @ 37, # 38, every second value doubled, digits of each product summed). Returns valid, the issuer (first 6) and issue (next 2) parts, the expected check digit and the reasons. Format only; it does not confirm the security exists.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "CUSIP, for example 037833100.",
+                      "maxLength": 64
+                    },
+                    "description": "1 to 100 values to check.",
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "values"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_date_sanity_check": {
+      "post": {
+        "operationId": "tool_logic_date_sanity_check",
+        "summary": "Date and date-range sanity check",
+        "description": "Checks 1 to 100 date values (YYYY-MM-DD or RFC 3339 date-time) for a real calendar date (leap years included) and valid time fields, then applies the caller's rules: earliest and latest allowed date, not after or not before an as-of date, weekend exclusion, and start-before-end ordering for labelled pairs. Returns pass or fail per value with every reason, the ISO date and weekday, and the pair results. Comparisons use the calendar date part.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "description": "Label used in pair rules and messages.",
+                          "maxLength": 60,
+                          "minLength": 1
+                        },
+                        "value": {
+                          "type": "string",
+                          "description": "Date (YYYY-MM-DD) or RFC 3339 date-time.",
+                          "maxLength": 40
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "label",
+                        "value"
+                      ]
+                    },
+                    "description": "Values to check.",
+                    "minItems": 1,
+                    "maxItems": 100
+                  },
+                  "min_date": {
+                    "type": "string",
+                    "description": "Earliest allowed date, YYYY-MM-DD.",
+                    "maxLength": 10,
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "max_date": {
+                    "type": "string",
+                    "description": "Latest allowed date, YYYY-MM-DD.",
+                    "maxLength": 10,
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "as_of": {
+                    "type": "string",
+                    "description": "Reference date for the as-of rules, YYYY-MM-DD.",
+                    "maxLength": 10,
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "not_after_as_of": {
+                    "type": "boolean",
+                    "description": "Fail dates after as_of (for example a birth date or an invoice date)."
+                  },
+                  "not_before_as_of": {
+                    "type": "boolean",
+                    "description": "Fail dates before as_of (for example a due date)."
+                  },
+                  "disallow_weekends": {
+                    "type": "boolean",
+                    "description": "Fail dates that fall on Saturday or Sunday."
+                  },
+                  "pairs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "start": {
+                          "type": "string",
+                          "description": "Label of the start value.",
+                          "maxLength": 60
+                        },
+                        "end": {
+                          "type": "string",
+                          "description": "Label of the end value.",
+                          "maxLength": 60
+                        },
+                        "allow_equal": {
+                          "type": "boolean",
+                          "description": "Whether start may equal end (default true)."
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "start",
+                        "end"
+                      ]
+                    },
+                    "description": "Start/end ordering rules.",
+                    "minItems": 0,
+                    "maxItems": 50
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "values"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_defect_rate_dpmo": {
+      "post": {
+        "operationId": "tool_logic_defect_rate_dpmo",
+        "summary": "Defect rate, DPMO and process sigma",
+        "description": "Quality measures from inspection counts: defective-unit rate and yield, defects per unit (DPU), defects per million opportunities (DPMO = defects / (units x opportunities per unit) x 1,000,000) and the process sigma level using the conventional 1.5-sigma shift (sigma = inverse normal of (1 - DPMO/1,000,000) + 1.5). Returns the measures, parts per million defective and the convention used.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "units": {
+                    "type": "integer",
+                    "description": "Units inspected.",
+                    "minimum": 1,
+                    "maximum": 1000000000000
+                  },
+                  "defects": {
+                    "type": "integer",
+                    "description": "Total defects found.",
+                    "minimum": 0,
+                    "maximum": 1000000000000000
+                  },
+                  "opportunities_per_unit": {
+                    "type": "integer",
+                    "description": "Defect opportunities per unit (default 1).",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  },
+                  "defective_units": {
+                    "type": "integer",
+                    "description": "Units with at least one defect (default: defects when opportunities_per_unit is 1).",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "sigma_shift": {
+                    "type": "number",
+                    "description": "Shift added to the z-value (default 1.5; 0 for long-term sigma).",
+                    "minimum": 0,
+                    "maximum": 3
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "units",
+                  "defects"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_dns_rcode_recovery": {
+      "post": {
+        "operationId": "tool_logic_dns_rcode_recovery",
+        "summary": "DNS RCODE recovery lookup",
+        "description": "Looks up a DNS response code by number or name in the IANA DNS RCODE registry and, for the base codes 0-5, returns the RFC 1035 meaning and next steps that follow from it, plus the RFC 2308 caching facts: a negative answer (NXDOMAIN) is cached for the lower of the SOA MINIMUM field and the SOA TTL, and a resolver may cache a SERVFAIL for no longer than 5 minutes. Returns the registry entries, meaning, retry hint and next steps.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rcode": {
+                    "type": "integer",
+                    "description": "RCODE number (0-65535).",
+                    "minimum": 0,
+                    "maximum": 65535
+                  },
+                  "name": {
+                    "type": "string",
+                    "description": "RCODE name, for example NXDOMAIN or SERVFAIL.",
+                    "maxLength": 20,
+                    "pattern": "^[A-Za-z]+$"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_energy_consumption_cost": {
+      "post": {
+        "operationId": "tool_logic_energy_consumption_cost",
+        "summary": "Energy consumption and electricity cost",
+        "description": "Electricity use and cost from a list of loads: watts (or volts times amps times power factor), quantity and hours per day give kWh per day, per billing period and per year, and cost at a flat rate or tiered rates per kWh plus a fixed charge per period. Returns per-load and total kWh, the cost breakdown by tier, the effective rate and the largest load.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "loads": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "Load name.",
+                          "maxLength": 80,
+                          "minLength": 1
+                        },
+                        "watts": {
+                          "type": "number",
+                          "description": "Power per unit in watts.",
+                          "minimum": 0,
+                          "maximum": 1000000000
+                        },
+                        "volts": {
+                          "type": "number",
+                          "description": "Volts (with amps, instead of watts).",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        "amps": {
+                          "type": "number",
+                          "description": "Amps (with volts).",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        "power_factor": {
+                          "type": "number",
+                          "description": "Power factor for volts x amps (default 1).",
+                          "minimum": 0,
+                          "maximum": 1,
+                          "exclusiveMinimum": 0
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "description": "Units (default 1).",
+                          "minimum": 1,
+                          "maximum": 1000000
+                        },
+                        "hours_per_day": {
+                          "type": "number",
+                          "description": "Hours on per day.",
+                          "minimum": 0,
+                          "maximum": 24
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "name",
+                        "hours_per_day"
+                      ]
+                    },
+                    "description": "Electrical loads.",
+                    "minItems": 1,
+                    "maxItems": 200
+                  },
+                  "days_in_period": {
+                    "type": "number",
+                    "description": "Days in the billing period (default 30).",
+                    "minimum": 0,
+                    "maximum": 366,
+                    "exclusiveMinimum": 0
+                  },
+                  "rate_per_kwh": {
+                    "type": "number",
+                    "description": "Flat price per kWh.",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "tiers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "up_to_kwh": {
+                          "type": "number",
+                          "description": "Upper kWh for this tier within the period; omit on the last tier.",
+                          "minimum": 0,
+                          "maximum": 1000000000000
+                        },
+                        "rate_per_kwh": {
+                          "type": "number",
+                          "description": "Price per kWh in this tier.",
+                          "minimum": 0,
+                          "maximum": 1000
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "rate_per_kwh"
+                      ]
+                    },
+                    "description": "Tiered rates for the period, ascending.",
+                    "minItems": 1,
+                    "maxItems": 20
+                  },
+                  "fixed_charge_per_period": {
+                    "type": "number",
+                    "description": "Fixed customer charge per period (default 0).",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "loads"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_faa_part107_limits_lookup": {
+      "post": {
+        "operationId": "tool_logic_faa_part107_limits_lookup",
+        "summary": "FAA Part 107 operating limits lookup",
+        "description": "Informational lookup of the small-UAS figures in 14 CFR part 107: groundspeed 87 knots (100 mph), altitude 400 ft AGL or within 400 ft of a structure up to 400 ft above its top, 3 statute miles flight visibility, 500 ft below and 2,000 ft horizontally from clouds (107.51), the under-55-lb definition (107.3) and anti-collision lighting visible 3 statute miles at night and in civil twilight (107.29). Optional planned values are compared arithmetically with each figure. Returns the figures, citations and comparisons; it does not say whether a flight is permitted (waivers, airspace authorizations and other rules apply).",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "planned_altitude_ft_agl": {
+                    "type": "number",
+                    "description": "Planned height above ground level in feet.",
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "within_400ft_radius_of_structure": {
+                    "type": "boolean",
+                    "description": "Whether the aircraft stays within a 400-ft radius of a structure."
+                  },
+                  "structure_top_ft_agl": {
+                    "type": "number",
+                    "description": "Height of that structure's immediate uppermost limit in feet AGL.",
+                    "minimum": 0,
+                    "maximum": 10000
+                  },
+                  "groundspeed_knots": {
+                    "type": "number",
+                    "description": "Planned groundspeed in knots.",
+                    "minimum": 0,
+                    "maximum": 10000
+                  },
+                  "flight_visibility_sm": {
+                    "type": "number",
+                    "description": "Flight visibility from the control station in statute miles.",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "distance_below_cloud_ft": {
+                    "type": "number",
+                    "description": "Vertical distance below the cloud base in feet.",
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "horizontal_distance_from_cloud_ft": {
+                    "type": "number",
+                    "description": "Horizontal distance from clouds in feet.",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  },
+                  "takeoff_weight_lb": {
+                    "type": "number",
+                    "description": "Takeoff weight including everything on board, in pounds.",
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "period": {
+                    "type": "string",
+                    "enum": [
+                      "day",
+                      "civil_twilight",
+                      "night"
+                    ],
+                    "description": "When the flight happens."
+                  },
+                  "anti_collision_light_visible_sm": {
+                    "type": "number",
+                    "description": "Visibility of the anti-collision lighting in statute miles.",
+                    "minimum": 0,
+                    "maximum": 1000
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_flsa_child_labor_hours_lookup": {
+      "post": {
+        "operationId": "tool_logic_flsa_child_labor_hours_lookup",
+        "summary": "FLSA hours figures for 14- and 15-year-olds lookup",
+        "description": "Informational lookup of the federal hours standards for minors aged 14 and 15 in non-agricultural work (29 CFR 570.35(a)): outside school hours; at most 3 hours on a school day, 18 hours in a school week, 8 hours on a non-school day and 40 hours in a non-school week; between 7 a.m. and 7 p.m., or 9 p.m. from June 1 through Labor Day. Compares the caller's hours and shift times with those figures. Returns the figures and comparisons with the citation; occupation rules, the 570.35(c) exceptions and state law are not covered.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "age": {
+                    "type": "integer",
+                    "description": "Age of the minor (14 or 15).",
+                    "minimum": 14,
+                    "maximum": 15
+                  },
+                  "date": {
+                    "type": "string",
+                    "description": "Work date, YYYY-MM-DD (used for the June 1 to Labor Day evening figure).",
+                    "maxLength": 10,
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "school_day": {
+                    "type": "boolean",
+                    "description": "Whether the date is a school day."
+                  },
+                  "school_week": {
+                    "type": "boolean",
+                    "description": "Whether the week is a week when school is in session."
+                  },
+                  "hours_that_day": {
+                    "type": "number",
+                    "description": "Hours worked that day.",
+                    "minimum": 0,
+                    "maximum": 24
+                  },
+                  "hours_that_week": {
+                    "type": "number",
+                    "description": "Hours worked that week.",
+                    "minimum": 0,
+                    "maximum": 168
+                  },
+                  "start_time": {
+                    "type": "string",
+                    "description": "Shift start, HH:MM (24-hour).",
+                    "maxLength": 5,
+                    "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                  },
+                  "end_time": {
+                    "type": "string",
+                    "description": "Shift end, HH:MM (24-hour), same day.",
+                    "maxLength": 5,
+                    "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "age",
+                  "date"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_flsa_overtime_reference": {
+      "post": {
+        "operationId": "tool_logic_flsa_overtime_reference",
+        "summary": "FLSA federal overtime and minimum wage figures lookup",
+        "description": "Informational lookup of federal FLSA figures: overtime after 40 hours in a workweek (29 CFR 778.101) at not less than one and one-half times the regular rate (778.107), the federal minimum wage of $7.25 an hour (29 U.S.C. 206(a)(1)(C)) and the $684 a week salary level for the executive, administrative and professional exemptions (29 CFR 541.600(a), as in the eCFR on 2026-12-04). With hours and a regular rate it computes the overtime hours and the federal-minimum overtime premium pay. Comparisons are arithmetic; exemption status, state law and the regular-rate rules are not determined.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "hours_worked_in_workweek": {
+                    "type": "number",
+                    "description": "Hours worked in one workweek.",
+                    "minimum": 0,
+                    "maximum": 168
+                  },
+                  "regular_rate": {
+                    "type": "number",
+                    "description": "Regular hourly rate in USD.",
+                    "minimum": 0,
+                    "maximum": 100000
+                  },
+                  "weekly_salary": {
+                    "type": "number",
+                    "description": "Optional weekly salary in USD, compared with the $684 salary level.",
+                    "minimum": 0,
+                    "maximum": 10000000
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "hours_worked_in_workweek"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_fmcsa_hos_property_lookup": {
+      "post": {
+        "operationId": "tool_logic_fmcsa_hos_property_lookup",
+        "summary": "FMCSA hours-of-service figures lookup (property carriers)",
+        "description": "Informational lookup of the hours-of-service figures for drivers of property-carrying commercial motor vehicles in 49 CFR 395.3: 10 consecutive hours off duty before driving, the 14-hour period, 11 hours of driving, a 30-minute interruption after 8 hours of driving, 60 hours on duty in 7 days or 70 hours in 8 days, and the 34-hour restart. With the caller's elapsed hours it computes the hours remaining before each figure. Returns the figures, remaining hours and the citation; exceptions in 395.1 (short-haul, adverse conditions) and sleeper-berth provisions are not modelled.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "driving_hours_since_10h_off": {
+                    "type": "number",
+                    "description": "Hours driven since the last 10 consecutive hours off duty.",
+                    "minimum": 0,
+                    "maximum": 24
+                  },
+                  "hours_since_coming_on_duty": {
+                    "type": "number",
+                    "description": "Hours elapsed since coming on duty after 10 hours off.",
+                    "minimum": 0,
+                    "maximum": 48
+                  },
+                  "driving_hours_since_30min_break": {
+                    "type": "number",
+                    "description": "Driving hours since the last consecutive 30-minute interruption.",
+                    "minimum": 0,
+                    "maximum": 24
+                  },
+                  "on_duty_hours_in_period": {
+                    "type": "number",
+                    "description": "On-duty hours in the last 7 or 8 consecutive days.",
+                    "minimum": 0,
+                    "maximum": 192
+                  },
+                  "carrier_operates_every_day": {
+                    "type": "boolean",
+                    "description": "True: the 70 hours / 8 days figure; false: 60 hours / 7 days (default false)."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_gtin_validate_normalize": {
+      "post": {
+        "operationId": "tool_logic_gtin_validate_normalize",
+        "summary": "GTIN / UPC / EAN check, normalise and prefix lookup",
+        "description": "Checks 1 to 100 GTIN-8, GTIN-12 (UPC-A), GTIN-13 (EAN-13) and GTIN-14 numbers with the GS1 modulus-10 check digit, normalises valid ones to 14 digits, and for GTIN-12/13/14 reports the GS1 prefix range and its allocation from the GS1 prefix table (for example a member organisation, restricted circulation, ISSN 977, Bookland ISBN 978-979, coupons). GS1 prefixes show which GS1 office allocated the number, not the country of origin. GTIN-8 prefixes are not looked up.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "GTIN, for example 036000291452.",
+                      "maxLength": 64
+                    },
+                    "description": "1 to 100 values to check.",
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "values"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_imo_ship_number_validate": {
+      "post": {
+        "operationId": "tool_logic_imo_ship_number_validate",
+        "summary": "IMO ship identification number check",
+        "description": "Checks 1 to 100 IMO ship identification numbers (with or without the 'IMO' prefix): 7 digits where the last digit equals the last digit of the sum of the first six digits multiplied by 7, 6, 5, 4, 3 and 2. Returns valid, the normalised 'IMO nnnnnnn' form, the expected check digit and the reasons. Ship numbers only; IMO company and registered-owner numbers use a different scheme and are not checked.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "IMO number, for example IMO 9074729.",
+                      "maxLength": 64
+                    },
+                    "description": "1 to 100 values to check.",
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "values"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_inventory_days_on_hand": {
+      "post": {
+        "operationId": "tool_logic_inventory_days_on_hand",
+        "summary": "Inventory days on hand and turnover",
+        "description": "Inventory duration two ways: days of supply from units on hand and average daily usage (with the run-out date when a start date is given), and days inventory outstanding from average inventory value and cost of goods sold for a period (DIO = average inventory / COGS x days), with inventory turnover. Returns whichever the inputs allow.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "on_hand_units": {
+                    "type": "number",
+                    "description": "Units on hand.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "avg_daily_usage": {
+                    "type": "number",
+                    "description": "Average units used per day.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "as_of": {
+                    "type": "string",
+                    "description": "Start date for the run-out date, YYYY-MM-DD.",
+                    "maxLength": 10,
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "beginning_inventory_value": {
+                    "type": "number",
+                    "description": "Inventory value at the start of the period.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "ending_inventory_value": {
+                    "type": "number",
+                    "description": "Inventory value at the end of the period.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "cogs": {
+                    "type": "number",
+                    "description": "Cost of goods sold for the period.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "period_days": {
+                    "type": "number",
+                    "description": "Days in the period (default 365).",
+                    "minimum": 0,
+                    "maximum": 3660,
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_invoice_match_routing": {
+      "post": {
+        "operationId": "tool_logic_invoice_match_routing",
+        "summary": "Invoice 2-way/3-way match routing",
+        "description": "Accounts-payable match and routing. Compares an invoice with its purchase order (2-way) and, when a receipt quantity is given, the goods receipt (3-way), using price and quantity tolerances. Returns auto_approve, route_for_approval or hold, the match type, every exception found, and the approval tier for the invoice amount from the caller's own amount tiers. Rules are the caller's; nothing is posted or paid.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "invoice": {
+                    "type": "object",
+                    "properties": {
+                      "quantity": {
+                        "type": "number",
+                        "description": "Invoiced quantity.",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      },
+                      "unit_price": {
+                        "type": "number",
+                        "description": "Invoiced unit price.",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      },
+                      "amount": {
+                        "type": "number",
+                        "description": "Optional invoice total; defaults to quantity times unit price.",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "quantity",
+                      "unit_price"
+                    ]
+                  },
+                  "po": {
+                    "type": "object",
+                    "properties": {
+                      "quantity": {
+                        "type": "number",
+                        "description": "Ordered quantity.",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      },
+                      "unit_price": {
+                        "type": "number",
+                        "description": "PO unit price.",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      },
+                      "approved": {
+                        "type": "boolean",
+                        "description": "Whether the PO is approved (default true)."
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "quantity",
+                      "unit_price"
+                    ]
+                  },
+                  "receipt_quantity": {
+                    "type": "number",
+                    "description": "Optional quantity received; enables the 3-way match.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "price_tolerance_pct": {
+                    "type": "number",
+                    "description": "Allowed unit price variance in percent (default 0).",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "quantity_tolerance_pct": {
+                    "type": "number",
+                    "description": "Allowed quantity variance in percent (default 0).",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "auto_approve_max_amount": {
+                    "type": "number",
+                    "description": "Matched invoices up to this amount are auto-approved (default 0 = never).",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "approval_tiers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "up_to": {
+                          "type": "number",
+                          "description": "Upper amount for this tier (inclusive).",
+                          "minimum": 0,
+                          "maximum": 1000000000000
+                        },
+                        "approver": {
+                          "type": "string",
+                          "description": "Approver role label.",
+                          "maxLength": 80,
+                          "minLength": 1
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "up_to",
+                        "approver"
+                      ]
+                    },
+                    "description": "Optional ascending amount tiers; the first tier at or above the amount applies.",
+                    "minItems": 0,
+                    "maxItems": 20
+                  },
+                  "top_approver": {
+                    "type": "string",
+                    "description": "Approver label above the highest tier (default 'highest authority').",
+                    "maxLength": 80
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "invoice",
+                  "po"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_isbn_validate_convert": {
+      "post": {
+        "operationId": "tool_logic_isbn_validate_convert",
+        "summary": "ISBN-10 / ISBN-13 check and convert",
+        "description": "Checks 1 to 100 ISBNs (hyphens and spaces allowed): ISBN-10 with the modulus-11 check (X = 10) and ISBN-13 with the 978/979 prefix and the GS1 modulus-10 check. Converts valid ISBN-10 to ISBN-13 (978 prefix) and valid 978 ISBN-13 to ISBN-10 (979 ISBNs have no ISBN-10). Returns valid, the type, both forms where they exist and the reasons.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "ISBN, for example 0-306-40615-2 or 978-0-306-40615-7.",
+                      "maxLength": 64
+                    },
+                    "description": "1 to 100 values to check.",
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "values"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_isin_validate": {
+      "post": {
+        "operationId": "tool_logic_isin_validate",
+        "summary": "ISIN check digit",
+        "description": "Checks 1 to 100 International Securities Identification Numbers (ISO 6166): 2-letter prefix, 9 alphanumeric characters and a check digit computed by converting letters to numbers (A=10 to Z=35) and applying the Luhn algorithm. For US and CA prefixes the embedded 9-character CUSIP and its own check digit are also reported. Returns valid, the prefix, the national identifier and the reasons. The prefix is not checked against the ISO 3166 country list.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "ISIN, for example US0378331005.",
+                      "maxLength": 64
+                    },
+                    "description": "1 to 100 values to check.",
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "values"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_make_vs_buy_decision": {
+      "post": {
+        "operationId": "tool_logic_make_vs_buy_decision",
+        "summary": "Make vs buy decision",
+        "description": "Make-or-buy decision for a quantity: total cost to make (fixed plus variable per unit plus optional opportunity cost) against total cost to buy (unit price plus freight per unit plus one-time switching cost), with a capacity check and a tie band. Returns make, buy or indifferent, both totals, the cost difference, the break-even quantity where the totals are equal, and the reasons behind the result. Cost comparison only.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "quantity": {
+                    "type": "integer",
+                    "description": "Units needed in the period being compared.",
+                    "minimum": 1,
+                    "maximum": 1000000000
+                  },
+                  "make": {
+                    "type": "object",
+                    "properties": {
+                      "fixed_cost": {
+                        "type": "number",
+                        "description": "One-time or period fixed cost to make (tooling, setup).",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      },
+                      "variable_cost_per_unit": {
+                        "type": "number",
+                        "description": "Variable cost per unit made (materials, direct labor, variable overhead).",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      },
+                      "capacity_units": {
+                        "type": "integer",
+                        "description": "Optional in-house capacity for the period, in units.",
+                        "minimum": 0,
+                        "maximum": 1000000000
+                      },
+                      "opportunity_cost": {
+                        "type": "number",
+                        "description": "Optional contribution lost by using the capacity for this item.",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "fixed_cost",
+                      "variable_cost_per_unit"
+                    ],
+                    "description": "In-house production costs."
+                  },
+                  "buy": {
+                    "type": "object",
+                    "properties": {
+                      "unit_price": {
+                        "type": "number",
+                        "description": "Supplier price per unit.",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      },
+                      "freight_per_unit": {
+                        "type": "number",
+                        "description": "Optional inbound freight and duty per unit.",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      },
+                      "one_time_cost": {
+                        "type": "number",
+                        "description": "Optional one-time cost to switch to or qualify the supplier.",
+                        "minimum": 0,
+                        "maximum": 1000000000000
+                      }
+                    },
+                    "additionalProperties": false,
+                    "required": [
+                      "unit_price"
+                    ],
+                    "description": "Purchase costs."
+                  },
+                  "tie_band_pct": {
+                    "type": "number",
+                    "description": "Totals within this percent of each other are reported as indifferent (default 2).",
+                    "minimum": 0,
+                    "maximum": 50
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "quantity",
+                  "make",
+                  "buy"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_npi_validate": {
+      "post": {
+        "operationId": "tool_logic_npi_validate",
+        "summary": "NPI (National Provider Identifier) check",
+        "description": "Checks 1 to 100 US National Provider Identifiers: 10 digits and the Luhn check digit computed with the 80840 prefix as specified by CMS. Also reports whether the first digit is 1 or 2 (CMS initially issues NPIs with a first digit of 1 or 2; other first digits are reported as a warning). Format and checksum only; it does not look the provider up in NPPES.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "NPI, for example 1234567893.",
+                      "maxLength": 64
+                    },
+                    "description": "1 to 100 values to check.",
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "values"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_numeric_range_check": {
+      "post": {
+        "operationId": "tool_logic_numeric_range_check",
+        "summary": "Numeric range and precision check",
+        "description": "Checks 1 to 500 labelled numbers against the caller's rules: minimum and maximum (each inclusive or exclusive), whole numbers only, maximum decimal places and multiple-of step (compared in decimal, so 0.3 is a multiple of 0.1). Returns pass or fail per value with every reason and a summary count.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "label": {
+                          "type": "string",
+                          "description": "Label for the value.",
+                          "maxLength": 60,
+                          "minLength": 1
+                        },
+                        "value": {
+                          "type": "number",
+                          "description": "The number to check.",
+                          "minimum": -1000000000000000,
+                          "maximum": 1000000000000000
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "label",
+                        "value"
+                      ]
+                    },
+                    "description": "Values to check.",
+                    "minItems": 1,
+                    "maxItems": 500
+                  },
+                  "min": {
+                    "type": "number",
+                    "description": "Lowest allowed value.",
+                    "minimum": -1000000000000000,
+                    "maximum": 1000000000000000
+                  },
+                  "max": {
+                    "type": "number",
+                    "description": "Highest allowed value.",
+                    "minimum": -1000000000000000,
+                    "maximum": 1000000000000000
+                  },
+                  "min_exclusive": {
+                    "type": "boolean",
+                    "description": "The minimum itself is not allowed."
+                  },
+                  "max_exclusive": {
+                    "type": "boolean",
+                    "description": "The maximum itself is not allowed."
+                  },
+                  "integer_only": {
+                    "type": "boolean",
+                    "description": "Only whole numbers pass."
+                  },
+                  "max_decimals": {
+                    "type": "integer",
+                    "description": "Most decimal places allowed.",
+                    "minimum": 0,
+                    "maximum": 12
+                  },
+                  "multiple_of": {
+                    "type": "number",
+                    "description": "Values must be a multiple of this step.",
+                    "minimum": 0,
+                    "maximum": 1000000000000000,
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "values"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_oauth_error_recovery": {
+      "post": {
+        "operationId": "tool_logic_oauth_error_recovery",
+        "summary": "OAuth 2.0 error code recovery",
+        "description": "Maps an OAuth 2.0 error code to its RFC definition and a next step. Covers authorization endpoint errors (RFC 6749 4.1.2.1), token endpoint errors (RFC 6749 5.2), bearer-token resource errors (RFC 6750 3.1) and device-flow polling errors (RFC 8628 3.5). Returns each matching definition with its endpoint, usual HTTP status, an action code, whether the same request can be repeated and the steps (for example slow_down adds 5 seconds to the polling interval).",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "error": {
+                    "type": "string",
+                    "description": "Value of the error parameter, for example invalid_grant.",
+                    "maxLength": 60,
+                    "pattern": "^[\\x20-\\x21\\x23-\\x5B\\x5D-\\x7E]+$"
+                  },
+                  "endpoint": {
+                    "type": "string",
+                    "enum": [
+                      "authorization",
+                      "token",
+                      "resource",
+                      "device_token"
+                    ],
+                    "description": "Where the error came from (default: all matches)."
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "error"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_osha_fall_protection_thresholds": {
+      "post": {
+        "operationId": "tool_logic_osha_fall_protection_thresholds",
+        "summary": "OSHA fall protection height thresholds lookup",
+        "description": "Informational lookup of the OSHA height figures at which fall protection provisions apply: general industry unprotected sides and edges and holes, 4 ft (29 CFR 1910.28(b)(1), (b)(3)); construction unprotected sides and edges, 6 ft (1926.501(b)(1)); construction scaffolds, more than 10 ft (1926.451(g)(1)); fixed ladders, more than 24 ft (general industry, 1910.28(b)(9)) or a climb of 24 ft or more (construction, 1926.1053(a)(19)). Compares an optional height with the figure. Returns the figure, the regulation text summary and citation; it does not decide whether protection is required at a site.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "industry": {
+                    "type": "string",
+                    "enum": [
+                      "general_industry",
+                      "construction"
+                    ],
+                    "description": "OSHA standard set."
+                  },
+                  "situation": {
+                    "type": "string",
+                    "enum": [
+                      "unprotected_side_or_edge",
+                      "hole",
+                      "scaffold",
+                      "fixed_ladder"
+                    ],
+                    "description": "Situation to look up."
+                  },
+                  "height_ft": {
+                    "type": "number",
+                    "description": "Optional height above the lower level in feet.",
+                    "minimum": 0,
+                    "maximum": 10000
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "industry",
+                  "situation"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_osha_guardrail_dimensions_lookup": {
+      "post": {
+        "operationId": "tool_logic_osha_guardrail_dimensions_lookup",
+        "summary": "OSHA guardrail dimension figures lookup",
+        "description": "Informational lookup of OSHA guardrail system figures: top edge height 42 in plus or minus 3 in, midrails or equivalent when there is no wall or parapet at least 21 in high, a 200 lb test force within 2 in of the top edge, and the top edge not deflecting below 39 in under that load, for general industry (29 CFR 1910.29(b)) or construction (29 CFR 1926.502(b)). Compares an optional measured top-rail height with the 39-45 in band. Returns the figures with citations; it is not an inspection or certification.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "industry": {
+                    "type": "string",
+                    "enum": [
+                      "general_industry",
+                      "construction"
+                    ],
+                    "description": "OSHA standard set."
+                  },
+                  "top_rail_height_in": {
+                    "type": "number",
+                    "description": "Optional measured top edge height in inches.",
+                    "minimum": 0,
+                    "maximum": 1000
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "industry"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_osha_severe_injury_report_timing": {
+      "post": {
+        "operationId": "tool_logic_osha_severe_injury_report_timing",
+        "summary": "OSHA severe injury report timing lookup",
+        "description": "Informational lookup of the OSHA reporting time figures in 29 CFR 1904.39: 8 hours after a work-related fatality and 24 hours after a work-related in-patient hospitalization, amputation or loss of an eye, counted from when the employer or its agent learns of it; a fatality is reportable if it occurs within 30 days of the incident and the other events if they occur within 24 hours of it. With the caller's timestamps it computes the reference deadline and whether the event falls inside the reportable window. Returns the figures, the computed times, the reporting methods listed in the rule and the citation.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "type": "string",
+                    "enum": [
+                      "fatality",
+                      "in_patient_hospitalization",
+                      "amputation",
+                      "loss_of_eye"
+                    ],
+                    "description": "Type of event."
+                  },
+                  "incident_at": {
+                    "type": "string",
+                    "description": "When the work-related incident happened, RFC 3339 date-time.",
+                    "maxLength": 40
+                  },
+                  "event_at": {
+                    "type": "string",
+                    "description": "When the death, admission, amputation or loss of eye occurred, RFC 3339 date-time (default incident_at).",
+                    "maxLength": 40
+                  },
+                  "learned_at": {
+                    "type": "string",
+                    "description": "When the employer or its agent learned of the reportable event, RFC 3339 date-time (default event_at).",
+                    "maxLength": 40
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "event",
+                  "incident_at"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_overtime_vs_hire_decision": {
+      "post": {
+        "operationId": "tool_logic_overtime_vs_hire_decision",
+        "summary": "Overtime vs new hire cost decision",
+        "description": "Compares covering extra weekly hours with overtime against hiring, over a horizon in weeks. Overtime cost is the extra hours times the regular rate times the overtime multiplier; hire cost is a one-time hiring cost plus the new worker's loaded weekly pay for the horizon, with the overtime still needed during ramp-up weeks. Returns overtime, hire or indifferent, both totals, the break-even horizon in weeks and the reasons. Cost arithmetic only; the multiplier and rates are the caller's.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "extra_hours_per_week": {
+                    "type": "number",
+                    "description": "Extra hours needed each week.",
+                    "minimum": 0,
+                    "maximum": 1000,
+                    "exclusiveMinimum": 0
+                  },
+                  "regular_rate": {
+                    "type": "number",
+                    "description": "Current workers' regular hourly rate.",
+                    "minimum": 0,
+                    "maximum": 100000,
+                    "exclusiveMinimum": 0
+                  },
+                  "overtime_multiplier": {
+                    "type": "number",
+                    "description": "Overtime multiplier (default 1.5).",
+                    "minimum": 1,
+                    "maximum": 5
+                  },
+                  "horizon_weeks": {
+                    "type": "number",
+                    "description": "Weeks the extra hours will be needed.",
+                    "minimum": 0,
+                    "maximum": 520,
+                    "exclusiveMinimum": 0
+                  },
+                  "new_hire_hourly_rate": {
+                    "type": "number",
+                    "description": "New hire hourly rate.",
+                    "minimum": 0,
+                    "maximum": 100000,
+                    "exclusiveMinimum": 0
+                  },
+                  "new_hire_hours_per_week": {
+                    "type": "number",
+                    "description": "New hire paid hours per week (default 40).",
+                    "minimum": 0,
+                    "maximum": 168,
+                    "exclusiveMinimum": 0
+                  },
+                  "burden_pct": {
+                    "type": "number",
+                    "description": "Benefits and payroll-tax load on new hire pay in percent (default 0).",
+                    "minimum": 0,
+                    "maximum": 300
+                  },
+                  "hiring_one_time_cost": {
+                    "type": "number",
+                    "description": "Recruiting, onboarding and equipment (default 0).",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "ramp_weeks": {
+                    "type": "number",
+                    "description": "Weeks before the hire covers the hours; overtime continues meanwhile (default 0).",
+                    "minimum": 0,
+                    "maximum": 520
+                  },
+                  "tie_band_pct": {
+                    "type": "number",
+                    "description": "Percent band reported as indifferent (default 2).",
+                    "minimum": 0,
+                    "maximum": 50
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "extra_hours_per_week",
+                  "regular_rate",
+                  "horizon_weeks",
+                  "new_hire_hourly_rate"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_postgres_sqlstate_recovery": {
+      "post": {
+        "operationId": "tool_logic_postgres_sqlstate_recovery",
+        "summary": "PostgreSQL SQLSTATE recovery lookup",
+        "description": "Looks up a PostgreSQL SQLSTATE code or condition name in the PostgreSQL error-code table (Appendix A) and returns the condition name, its class, and the retry guidance from the PostgreSQL documentation on serialization failure handling: 40001 serialization_failure (retry the complete transaction), 40P01 deadlock_detected (retry may be advisable), 23505 unique_violation and 23P01 exclusion_violation (retry only with care, they may be persistent). Other codes are reported as not documented retry cases.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "sqlstate": {
+                    "type": "string",
+                    "description": "Five-character SQLSTATE, for example 40001.",
+                    "maxLength": 5,
+                    "pattern": "^[0-9A-Z]{5}$"
+                  },
+                  "condition": {
+                    "type": "string",
+                    "description": "Condition name, for example unique_violation.",
+                    "maxLength": 64,
+                    "pattern": "^[a-z_]+$"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_rent_vs_own_equipment": {
+      "post": {
+        "operationId": "tool_logic_rent_vs_own_equipment",
+        "summary": "Rent vs own equipment by utilization",
+        "description": "Rent-or-own decision for equipment from expected use. The annual cost of owning is the capital recovery of the purchase price net of salvage over the life at the cost of capital, plus maintenance, insurance and storage; the annual cost of renting is the rental rate times the days used plus delivery per rental. Returns rent, own or indifferent, both annual costs, the break-even days of use per year and the reasons.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "purchase_price": {
+                    "type": "number",
+                    "description": "Purchase price.",
+                    "minimum": 0,
+                    "maximum": 1000000000000,
+                    "exclusiveMinimum": 0
+                  },
+                  "salvage_value": {
+                    "type": "number",
+                    "description": "Expected resale value at the end of the life (default 0).",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "life_years": {
+                    "type": "number",
+                    "description": "Years of ownership.",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "exclusiveMinimum": 0
+                  },
+                  "cost_of_capital_pct": {
+                    "type": "number",
+                    "description": "Annual cost of capital in percent (default 0).",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "annual_fixed_owning_cost": {
+                    "type": "number",
+                    "description": "Annual maintenance, insurance and storage (default 0).",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "rental_rate_per_day": {
+                    "type": "number",
+                    "description": "Rental price per day.",
+                    "minimum": 0,
+                    "maximum": 1000000000000,
+                    "exclusiveMinimum": 0
+                  },
+                  "days_used_per_year": {
+                    "type": "number",
+                    "description": "Expected days of use per year.",
+                    "minimum": 0,
+                    "maximum": 366
+                  },
+                  "rentals_per_year": {
+                    "type": "integer",
+                    "description": "Optional number of separate rentals per year (for delivery charges).",
+                    "minimum": 0,
+                    "maximum": 366
+                  },
+                  "delivery_cost_per_rental": {
+                    "type": "number",
+                    "description": "Optional delivery and pickup charge per rental.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "tie_band_pct": {
+                    "type": "number",
+                    "description": "Percent band reported as indifferent (default 2).",
+                    "minimum": 0,
+                    "maximum": 50
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "purchase_price",
+                  "life_years",
+                  "rental_rate_per_day",
+                  "days_used_per_year"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_reorder_decision": {
+      "post": {
+        "operationId": "tool_logic_reorder_decision",
+        "summary": "Reorder now decision",
+        "description": "Reorder-now decision for one SKU under a reorder-point policy. Inventory position is on hand plus on order minus backorders; the reorder point is average daily demand times lead time plus safety stock. Returns reorder true or false, the order quantity (fixed quantity, or order-up-to a target level), rounded up to the minimum order quantity and case pack, days of cover, and the reasons. Uses the demand and lead time supplied.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "on_hand": {
+                    "type": "number",
+                    "description": "Units on hand.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "on_order": {
+                    "type": "number",
+                    "description": "Units already ordered and not yet received (default 0).",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "backorders": {
+                    "type": "number",
+                    "description": "Units owed to customers (default 0).",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "avg_daily_demand": {
+                    "type": "number",
+                    "description": "Average units used or sold per day.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "lead_time_days": {
+                    "type": "number",
+                    "description": "Supplier lead time in days.",
+                    "minimum": 0,
+                    "maximum": 3650
+                  },
+                  "safety_stock": {
+                    "type": "number",
+                    "description": "Safety stock in units (default 0).",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "policy": {
+                    "type": "string",
+                    "enum": [
+                      "fixed_quantity",
+                      "order_up_to"
+                    ],
+                    "description": "fixed_quantity orders order_quantity; order_up_to orders up to target_level (default fixed_quantity)."
+                  },
+                  "order_quantity": {
+                    "type": "number",
+                    "description": "Order quantity for fixed_quantity (for example an EOQ).",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "target_level": {
+                    "type": "number",
+                    "description": "Order-up-to level for order_up_to.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "min_order_qty": {
+                    "type": "number",
+                    "description": "Optional minimum order quantity.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "case_pack": {
+                    "type": "integer",
+                    "description": "Optional case pack; the order is rounded up to a multiple.",
+                    "minimum": 1,
+                    "maximum": 1000000000
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "on_hand",
+                  "avg_daily_demand",
+                  "lead_time_days"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_repair_vs_replace_decision": {
+      "post": {
+        "operationId": "tool_logic_repair_vs_replace_decision",
+        "summary": "Repair vs replace by equivalent annual cost",
+        "description": "Repair-or-replace decision for an asset using equivalent annual cost (EAC) at a discount rate. Repair: the repair cost spread over the remaining life after repair plus the old asset's annual operating cost. Replace: the replacement price net of trade-in or salvage of the old asset and end-of-life value of the new one, spread over the new life, plus the new annual operating cost. Returns repair, replace or indifferent, both EACs, the largest repair cost at which repairing still wins and the reasons.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "repair_cost": {
+                    "type": "number",
+                    "description": "Cost to repair the current asset.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "remaining_life_years_after_repair": {
+                    "type": "number",
+                    "description": "Years the repaired asset will last.",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "exclusiveMinimum": 0
+                  },
+                  "annual_operating_cost_current": {
+                    "type": "number",
+                    "description": "Annual operating and maintenance cost of the current asset.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "replacement_cost": {
+                    "type": "number",
+                    "description": "Price of the replacement.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "new_life_years": {
+                    "type": "number",
+                    "description": "Life of the replacement in years.",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "exclusiveMinimum": 0
+                  },
+                  "annual_operating_cost_new": {
+                    "type": "number",
+                    "description": "Annual operating and maintenance cost of the replacement.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "current_asset_salvage_now": {
+                    "type": "number",
+                    "description": "Optional trade-in or sale value of the current asset if replaced now.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "new_asset_salvage_end": {
+                    "type": "number",
+                    "description": "Optional value of the replacement at the end of its life.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "discount_rate_pct": {
+                    "type": "number",
+                    "description": "Annual discount rate in percent (default 0).",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "tie_band_pct": {
+                    "type": "number",
+                    "description": "Percent band reported as indifferent (default 2).",
+                    "minimum": 0,
+                    "maximum": 50
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "repair_cost",
+                  "remaining_life_years_after_repair",
+                  "annual_operating_cost_current",
+                  "replacement_cost",
+                  "new_life_years",
+                  "annual_operating_cost_new"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_sedol_validate": {
+      "post": {
+        "operationId": "tool_logic_sedol_validate",
+        "summary": "SEDOL check digit",
+        "description": "Checks 1 to 100 7-character SEDOL codes: six characters from digits and consonants (vowels are not used) and a check digit from the weights 1, 3, 1, 7, 3, 9 (letters count 10-35), check = (10 - weighted sum mod 10) mod 10. Returns valid, the expected check digit and the reasons. Format only; it does not confirm the security exists.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "SEDOL, for example 0263494.",
+                      "maxLength": 64
+                    },
+                    "description": "1 to 100 values to check.",
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "values"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_shipment_volume_dim_weight": {
+      "post": {
+        "operationId": "tool_logic_shipment_volume_dim_weight",
+        "summary": "Shipment volume and dimensional weight",
+        "description": "Shipment cube and billable weight from package dimensions: volume per package and in total in cubic inches, cubic feet, liters and cubic meters, actual weight, and, when a dimensional-weight divisor is given (the carrier's own figure, for example 139 in3/lb or 5000 cm3/kg), the dimensional weight rounded up per the chosen rule and the billable weight as the greater of actual and dimensional. Units: inches and pounds, or centimeters and kilograms.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "unit_system": {
+                    "type": "string",
+                    "enum": [
+                      "in_lb",
+                      "cm_kg"
+                    ],
+                    "description": "in_lb (inches, pounds) or cm_kg (centimeters, kilograms)."
+                  },
+                  "packages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "length": {
+                          "type": "number",
+                          "description": "Length.",
+                          "minimum": 0,
+                          "maximum": 10000,
+                          "exclusiveMinimum": 0
+                        },
+                        "width": {
+                          "type": "number",
+                          "description": "Width.",
+                          "minimum": 0,
+                          "maximum": 10000,
+                          "exclusiveMinimum": 0
+                        },
+                        "height": {
+                          "type": "number",
+                          "description": "Height.",
+                          "minimum": 0,
+                          "maximum": 10000,
+                          "exclusiveMinimum": 0
+                        },
+                        "weight": {
+                          "type": "number",
+                          "description": "Actual weight per package.",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "description": "Identical packages (default 1).",
+                          "minimum": 1,
+                          "maximum": 100000
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "length",
+                        "width",
+                        "height",
+                        "weight"
+                      ]
+                    },
+                    "description": "Packages.",
+                    "minItems": 1,
+                    "maxItems": 200
+                  },
+                  "dim_divisor": {
+                    "type": "number",
+                    "description": "Carrier dimensional divisor (in3 per lb or cm3 per kg).",
+                    "minimum": 0,
+                    "maximum": 1000000,
+                    "exclusiveMinimum": 0
+                  },
+                  "round_dims_up": {
+                    "type": "boolean",
+                    "description": "Round each dimension up to a whole unit first (default false)."
+                  },
+                  "round_weight_up": {
+                    "type": "boolean",
+                    "description": "Round dimensional and actual weight up to a whole unit per package (default true)."
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "unit_system",
+                  "packages"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_shipping_mode_choice": {
+      "post": {
+        "operationId": "tool_logic_shipping_mode_choice",
+        "summary": "Parcel, LTL or FTL mode choice",
+        "description": "Chooses a freight mode (parcel, LTL, FTL or multiple FTL) from piece dimensions and weights. Parcel applies when every piece is within the parcel weight and length-plus-girth limits (defaults are the USPS Domestic Mail Manual 101 maximums of 70 lb and 108 in; carrier limits can be supplied instead). LTL and FTL boundaries are caller-adjustable planning thresholds (defaults 15,000 lb and 6 pallets for LTL, 45,000 lb per truck), not carrier rules. Returns the mode, totals, cubic feet, density, each piece's length plus girth and the reasons.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "pieces": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "length_in": {
+                          "type": "number",
+                          "description": "Longest side in inches.",
+                          "minimum": 0,
+                          "maximum": 2000,
+                          "exclusiveMinimum": 0
+                        },
+                        "width_in": {
+                          "type": "number",
+                          "description": "Width in inches.",
+                          "minimum": 0,
+                          "maximum": 2000,
+                          "exclusiveMinimum": 0
+                        },
+                        "height_in": {
+                          "type": "number",
+                          "description": "Height in inches.",
+                          "minimum": 0,
+                          "maximum": 2000,
+                          "exclusiveMinimum": 0
+                        },
+                        "weight_lb": {
+                          "type": "number",
+                          "description": "Weight per piece in pounds.",
+                          "minimum": 0,
+                          "maximum": 100000,
+                          "exclusiveMinimum": 0
+                        },
+                        "quantity": {
+                          "type": "integer",
+                          "description": "Identical pieces (default 1).",
+                          "minimum": 1,
+                          "maximum": 10000
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "length_in",
+                        "width_in",
+                        "height_in",
+                        "weight_lb"
+                      ]
+                    },
+                    "description": "Pieces in the shipment.",
+                    "minItems": 1,
+                    "maxItems": 200
+                  },
+                  "palletized": {
+                    "type": "boolean",
+                    "description": "True when the pieces are pallets (counted as pallets for the LTL pallet limit)."
+                  },
+                  "parcel_max_weight_lb": {
+                    "type": "number",
+                    "description": "Parcel weight limit per piece (default 70, USPS DMM 101 3.2.2).",
+                    "minimum": 1,
+                    "maximum": 1000
+                  },
+                  "parcel_max_length_plus_girth_in": {
+                    "type": "number",
+                    "description": "Parcel length plus girth limit (default 108, USPS DMM 101 3.2.1).",
+                    "minimum": 1,
+                    "maximum": 1000
+                  },
+                  "ltl_max_weight_lb": {
+                    "type": "number",
+                    "description": "Planning threshold: heaviest total for LTL (default 15000).",
+                    "minimum": 1,
+                    "maximum": 200000
+                  },
+                  "ltl_max_pallets": {
+                    "type": "integer",
+                    "description": "Planning threshold: most pallets for LTL (default 6).",
+                    "minimum": 1,
+                    "maximum": 60
+                  },
+                  "ftl_max_weight_lb": {
+                    "type": "number",
+                    "description": "Planning threshold: payload per truck (default 45000).",
+                    "minimum": 1,
+                    "maximum": 200000
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "pieces"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_stripe_error_recovery": {
+      "post": {
+        "operationId": "tool_logic_stripe_error_recovery",
+        "summary": "Stripe error and decline code recovery",
+        "description": "Maps a Stripe API error to documented next steps. Accepts the HTTP status, the error type (api_error, card_error, idempotency_error, invalid_request_error), the error code and, for card declines, the decline_code. Returns Stripe's own description and next-steps text for each part found (from the Stripe error-code, decline-code and API-error pages), a machine-readable action class for decline codes derived from that text, whether Stripe's text says to attempt the payment again, and the documentation URL. Unknown codes return found false.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "http_status": {
+                    "type": "integer",
+                    "description": "HTTP status returned by Stripe.",
+                    "minimum": 100,
+                    "maximum": 599
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "api_error",
+                      "card_error",
+                      "idempotency_error",
+                      "invalid_request_error"
+                    ],
+                    "description": "Stripe error type."
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "Stripe error code, for example card_declined.",
+                    "maxLength": 80,
+                    "pattern": "^[a-z0-9_]+$"
+                  },
+                  "decline_code": {
+                    "type": "string",
+                    "description": "Stripe decline code, for example insufficient_funds.",
+                    "maxLength": 80,
+                    "pattern": "^[a-z0-9_]+$"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_supplier_selection_score": {
+      "post": {
+        "operationId": "tool_logic_supplier_selection_score",
+        "summary": "Supplier selection scoring",
+        "description": "Weighted supplier selection with knockout thresholds. Each criterion has a weight, a direction (higher or lower is better) and optional hard limits; each supplier gives a value per criterion. Values are min-max normalised to 0-100 across the suppliers that pass every limit, then weighted. Returns the ranking, the selected supplier, the lead over the runner-up, each supplier's per-criterion points, and the suppliers excluded with the limit they failed.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "criteria": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "string",
+                          "description": "Criterion key, for example price or on_time_pct.",
+                          "maxLength": 40,
+                          "minLength": 1,
+                          "pattern": "^[A-Za-z0-9_\\-]+$"
+                        },
+                        "weight": {
+                          "type": "number",
+                          "description": "Relative weight (any positive scale).",
+                          "minimum": 0,
+                          "maximum": 1000000,
+                          "exclusiveMinimum": 0
+                        },
+                        "direction": {
+                          "type": "string",
+                          "enum": [
+                            "higher_better",
+                            "lower_better"
+                          ],
+                          "description": "Whether a higher or a lower value is better."
+                        },
+                        "min": {
+                          "type": "number",
+                          "description": "Optional hard minimum; a supplier below it is excluded.",
+                          "minimum": -1000000000000000,
+                          "maximum": 1000000000000000
+                        },
+                        "max": {
+                          "type": "number",
+                          "description": "Optional hard maximum; a supplier above it is excluded.",
+                          "minimum": -1000000000000000,
+                          "maximum": 1000000000000000
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "key",
+                        "weight",
+                        "direction"
+                      ]
+                    },
+                    "description": "Scoring criteria.",
+                    "minItems": 1,
+                    "maxItems": 20
+                  },
+                  "suppliers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "Supplier name or id.",
+                          "maxLength": 100,
+                          "minLength": 1
+                        },
+                        "values": {
+                          "type": "object",
+                          "description": "Criterion key to numeric value.",
+                          "additionalProperties": {
+                            "type": "number"
+                          },
+                          "maxProperties": 20
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "name",
+                        "values"
+                      ]
+                    },
+                    "description": "Suppliers to compare.",
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "criteria",
+                  "suppliers"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_text_encoding_diagnose": {
+      "post": {
+        "operationId": "tool_logic_text_encoding_diagnose",
+        "summary": "Text encoding problem diagnosis and repair",
+        "description": "Diagnoses common character-encoding problems. For bytes (hex or base64): byte order marks (UTF-8, UTF-16 LE/BE, UTF-32 LE/BE), strict UTF-8 validity per RFC 3629 with the first bad byte offset, NUL bytes and a declared-charset mismatch. For text: U+FFFD replacement characters (data already lost), C1 control characters, and UTF-8 read as Windows-1252 or ISO-8859-1 ('mojibake' such as Ã© for é), with a repaired string when re-encoding as Windows-1252 and decoding as UTF-8 succeeds. Returns findings with codes and next steps.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "description": "Text to inspect (up to 20,000 characters).",
+                    "maxLength": 20000
+                  },
+                  "hex": {
+                    "type": "string",
+                    "description": "Bytes as hex (up to 40,000 hex digits).",
+                    "maxLength": 40000,
+                    "pattern": "^[0-9A-Fa-f\\s]*$"
+                  },
+                  "base64": {
+                    "type": "string",
+                    "description": "Bytes as base64 (up to 30,000 characters).",
+                    "maxLength": 30000,
+                    "pattern": "^[A-Za-z0-9+/=\\s]*$"
+                  },
+                  "declared_charset": {
+                    "type": "string",
+                    "description": "Charset the data was labelled with, for example utf-8 or iso-8859-1.",
+                    "maxLength": 40,
+                    "pattern": "^[A-Za-z0-9._:-]+$"
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_us_ein_format_validate": {
+      "post": {
+        "operationId": "tool_logic_us_ein_format_validate",
+        "summary": "US EIN format and prefix check",
+        "description": "Checks 1 to 100 US Employer Identification Numbers by format: 9 digits written as NN-NNNNNNN (or without the hyphen), and whether the first two digits are on the IRS list of valid EIN prefixes, with the IRS campus or channel that uses the prefix. EINs have no check digit, so this cannot confirm an EIN was issued; it catches typing errors and impossible prefixes only.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "values": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "description": "EIN, for example 12-3456789.",
+                      "maxLength": 64
+                    },
+                    "description": "1 to 100 values to check.",
+                    "minItems": 1,
+                    "maxItems": 100
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "values"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_water_cost_tiered": {
+      "post": {
+        "operationId": "tool_logic_water_cost_tiered",
+        "summary": "Water cost with tiered rates",
+        "description": "Water bill estimate from usage in gallons, liters, cubic meters, CCF (hundred cubic feet, 748.052 gallons) or thousand gallons, converted to the rate unit, priced through ascending rate tiers plus a fixed charge and an optional sewer charge as a percent of the water charge or a rate per unit. Returns the usage in each unit, the tier breakdown, the total and the effective cost per gallon and per cubic meter.",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "usage": {
+                    "type": "number",
+                    "description": "Water used in the period.",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "usage_unit": {
+                    "type": "string",
+                    "enum": [
+                      "gallon",
+                      "liter",
+                      "cubic_meter",
+                      "ccf",
+                      "kgal"
+                    ],
+                    "description": "Unit of usage."
+                  },
+                  "rate_unit": {
+                    "type": "string",
+                    "enum": [
+                      "gallon",
+                      "liter",
+                      "cubic_meter",
+                      "ccf",
+                      "kgal"
+                    ],
+                    "description": "Unit the tiers are priced in (default usage_unit)."
+                  },
+                  "tiers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "up_to": {
+                          "type": "number",
+                          "description": "Upper usage for this tier in rate units; omit on the last tier.",
+                          "minimum": 0,
+                          "maximum": 1000000000000
+                        },
+                        "rate": {
+                          "type": "number",
+                          "description": "Price per rate unit.",
+                          "minimum": 0,
+                          "maximum": 1000000
+                        }
+                      },
+                      "additionalProperties": false,
+                      "required": [
+                        "rate"
+                      ]
+                    },
+                    "description": "Ascending tiers.",
+                    "minItems": 1,
+                    "maxItems": 20
+                  },
+                  "fixed_charge": {
+                    "type": "number",
+                    "description": "Fixed charge per period (default 0).",
+                    "minimum": 0,
+                    "maximum": 1000000000000
+                  },
+                  "sewer_pct_of_water": {
+                    "type": "number",
+                    "description": "Sewer charge as a percent of the water usage charge.",
+                    "minimum": 0,
+                    "maximum": 1000
+                  },
+                  "sewer_rate_per_unit": {
+                    "type": "number",
+                    "description": "Sewer charge per rate unit.",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "usage",
+                  "usage_unit",
+                  "tiers"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
+      }
+    },
+    "/v1/tools/logic_worker_classification_indicators": {
+      "post": {
+        "operationId": "tool_logic_worker_classification_indicators",
+        "summary": "Employee vs contractor indicator checklist (IRS common-law factors)",
+        "description": "Organises answers about a working relationship under the three IRS common-law categories (behavioral control, financial control, type of relationship) and lists which answers point toward employee status and which toward independent-contractor status. Returns the indicators by category, a tally and the related IRS forms (W-2 for employees, 1099-NEC for nonemployee compensation, SS-8 to request an IRS determination). Informational checklist; it does not determine status (the IRS states there is no set number of factors that decides it).",
+        "tags": [
+          "logic"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          },
+          {}
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "business_controls_how_work_is_done": {
+                    "type": "boolean",
+                    "description": "Behavioral: the business directs when, where and how the work is done (instructions)."
+                  },
+                  "business_provides_training": {
+                    "type": "boolean",
+                    "description": "Behavioral: the business trains the worker in its own methods."
+                  },
+                  "worker_has_unreimbursed_expenses": {
+                    "type": "boolean",
+                    "description": "Financial: the worker bears significant unreimbursed business expenses."
+                  },
+                  "worker_has_significant_investment": {
+                    "type": "boolean",
+                    "description": "Financial: the worker has a significant investment in the tools or facilities used."
+                  },
+                  "worker_offers_services_to_market": {
+                    "type": "boolean",
+                    "description": "Financial: the worker makes the services available to the relevant market."
+                  },
+                  "payment_method": {
+                    "type": "string",
+                    "enum": [
+                      "hourly_weekly_or_other_period",
+                      "flat_fee_per_job",
+                      "commission",
+                      "mixed"
+                    ],
+                    "description": "Financial: how the worker is paid."
+                  },
+                  "worker_can_realize_profit_or_loss": {
+                    "type": "boolean",
+                    "description": "Financial: the worker can make a profit or a loss."
+                  },
+                  "written_contract_says_contractor": {
+                    "type": "boolean",
+                    "description": "Relationship: a written contract describes an independent-contractor relationship."
+                  },
+                  "employee_type_benefits": {
+                    "type": "boolean",
+                    "description": "Relationship: the worker gets benefits such as insurance, pension or paid leave."
+                  },
+                  "relationship_expected_to_continue": {
+                    "type": "boolean",
+                    "description": "Relationship: the relationship is expected to continue indefinitely."
+                  },
+                  "services_are_key_activity": {
+                    "type": "boolean",
+                    "description": "Relationship: the services are a key aspect of the regular business."
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Result. billing shows the credits charged (0 for trial, free or empty results).",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ToolResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Invalid or missing key",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Credits required or insufficient; includes pay_url",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentRequired"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid arguments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "x-payment-info": {
+          "price": {
+            "mode": "fixed",
+            "currency": "USD",
+            "amount": "0.030000"
+          },
+          "protocols": [
+            {
+              "x402": {}
+            }
+          ]
+        },
+        "x-credits": 30
       }
     }
   },

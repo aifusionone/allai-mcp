@@ -1156,6 +1156,1384 @@
      }
     }
    ]
+  },
+  {
+   "name": "logic",
+   "description": "All AI Logic pack (all-ai-logic 1.0.0, live since allai-api 0.1.68): 41 tools at MCP https://allai-api.allaihq.workers.dev/mcp/logic. 30 credits ($0.03) per successful call. Free catalog: https://allai-api.allaihq.workers.dev/v1/logic/catalog",
+   "item": [
+    {
+     "name": "logic_make_vs_buy_decision",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_make_vs_buy_decision",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_make_vs_buy_decision"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"quantity\": 10000,\n  \"make\": {\n    \"fixed_cost\": 20000,\n    \"variable_cost_per_unit\": 3\n  },\n  \"buy\": {\n    \"unit_price\": 5.5\n  }\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Make vs buy decision. Asset id ALL-LOGIC-000001, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_reorder_decision",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_reorder_decision",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_reorder_decision"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"on_hand\": 120,\n  \"on_order\": 0,\n  \"avg_daily_demand\": 20,\n  \"lead_time_days\": 5,\n  \"safety_stock\": 40,\n  \"order_quantity\": 300,\n  \"case_pack\": 24\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Reorder now decision. Asset id ALL-LOGIC-000002, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_supplier_selection_score",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_supplier_selection_score",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_supplier_selection_score"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"criteria\": [\n    {\n      \"key\": \"price\",\n      \"weight\": 40,\n      \"direction\": \"lower_better\"\n    },\n    {\n      \"key\": \"on_time_pct\",\n      \"weight\": 35,\n      \"direction\": \"higher_better\",\n      \"min\": 90\n    },\n    {\n      \"key\": \"quality_ppm\",\n      \"weight\": 25,\n      \"direction\": \"lower_better\"\n    }\n  ],\n  \"suppliers\": [\n    {\n      \"name\": \"Acme\",\n      \"values\": {\n        \"price\": 10,\n        \"on_time_pct\": 96,\n        \"quality_ppm\": 300\n      }\n    },\n    {\n      \"name\": \"Bolt\",\n      \"values\": {\n        \"price\": 9,\n        \"on_time_pct\": 92,\n        \"quality_ppm\": 800\n      }\n    },\n    {\n      \"name\": \"Core\",\n      \"values\": {\n        \"price\": 8.5,\n        \"on_time_pct\": 85,\n        \"quality_ppm\": 100\n      }\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Supplier selection scoring. Asset id ALL-LOGIC-000003, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_shipping_mode_choice",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_shipping_mode_choice",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_shipping_mode_choice"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"pieces\": [\n    {\n      \"length_in\": 20,\n      \"width_in\": 16,\n      \"height_in\": 12,\n      \"weight_lb\": 30,\n      \"quantity\": 4\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Parcel, LTL or FTL mode choice. Asset id ALL-LOGIC-000004, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_invoice_match_routing",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_invoice_match_routing",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_invoice_match_routing"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"invoice\": {\n    \"quantity\": 100,\n    \"unit_price\": 10.1\n  },\n  \"po\": {\n    \"quantity\": 100,\n    \"unit_price\": 10\n  },\n  \"receipt_quantity\": 100,\n  \"price_tolerance_pct\": 2,\n  \"auto_approve_max_amount\": 5000\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Invoice 2-way/3-way match routing. Asset id ALL-LOGIC-000005, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_worker_classification_indicators",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_worker_classification_indicators",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_worker_classification_indicators"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"business_controls_how_work_is_done\": true,\n  \"business_provides_training\": true,\n  \"worker_has_significant_investment\": false,\n  \"payment_method\": \"hourly_weekly_or_other_period\",\n  \"employee_type_benefits\": true\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Employee vs contractor indicator checklist (IRS common-law factors). Asset id ALL-LOGIC-000006, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_rent_vs_own_equipment",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_rent_vs_own_equipment",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_rent_vs_own_equipment"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"purchase_price\": 50000,\n  \"salvage_value\": 10000,\n  \"life_years\": 5,\n  \"cost_of_capital_pct\": 0,\n  \"annual_fixed_owning_cost\": 2000,\n  \"rental_rate_per_day\": 250,\n  \"days_used_per_year\": 60\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Rent vs own equipment by utilization. Asset id ALL-LOGIC-000007, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_bid_no_bid_decision",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_bid_no_bid_decision",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_bid_no_bid_decision"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"criteria\": [\n    {\n      \"name\": \"fit\",\n      \"weight\": 3,\n      \"score\": 4\n    },\n    {\n      \"name\": \"margin\",\n      \"weight\": 2,\n      \"score\": 4\n    },\n    {\n      \"name\": \"relationship\",\n      \"weight\": 1,\n      \"score\": 3\n    }\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Bid / no-bid decision. Asset id ALL-LOGIC-000008, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_repair_vs_replace_decision",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_repair_vs_replace_decision",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_repair_vs_replace_decision"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"repair_cost\": 4000,\n  \"remaining_life_years_after_repair\": 2,\n  \"annual_operating_cost_current\": 3000,\n  \"replacement_cost\": 20000,\n  \"new_life_years\": 10,\n  \"annual_operating_cost_new\": 1000\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Repair vs replace by equivalent annual cost. Asset id ALL-LOGIC-000009, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_overtime_vs_hire_decision",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_overtime_vs_hire_decision",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_overtime_vs_hire_decision"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"extra_hours_per_week\": 40,\n  \"regular_rate\": 25,\n  \"horizon_weeks\": 52,\n  \"new_hire_hourly_rate\": 25,\n  \"burden_pct\": 20,\n  \"hiring_one_time_cost\": 5000\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Overtime vs new hire cost decision. Asset id ALL-LOGIC-000010, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_aba_routing_validate",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_aba_routing_validate",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_aba_routing_validate"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    \"011000015\",\n    \"021000021\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "ABA routing number check. Asset id ALL-LOGIC-000011, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_npi_validate",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_npi_validate",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_npi_validate"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    \"1234567893\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "NPI (National Provider Identifier) check. Asset id ALL-LOGIC-000012, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_imo_ship_number_validate",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_imo_ship_number_validate",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_imo_ship_number_validate"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    \"IMO 9074729\",\n    \"9176187\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "IMO ship identification number check. Asset id ALL-LOGIC-000013, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_cusip_validate",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_cusip_validate",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_cusip_validate"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    \"037833100\",\n    \"594918104\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "CUSIP check digit. Asset id ALL-LOGIC-000014, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_isin_validate",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_isin_validate",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_isin_validate"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    \"US0378331005\",\n    \"GB0002634946\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "ISIN check digit. Asset id ALL-LOGIC-000015, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_sedol_validate",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_sedol_validate",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_sedol_validate"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    \"0263494\",\n    \"B0YBKJ7\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "SEDOL check digit. Asset id ALL-LOGIC-000016, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_us_ein_format_validate",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_us_ein_format_validate",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_us_ein_format_validate"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    \"12-3456789\",\n    \"461234567\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "US EIN format and prefix check. Asset id ALL-LOGIC-000017, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_isbn_validate_convert",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_isbn_validate_convert",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_isbn_validate_convert"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    \"0-306-40615-2\",\n    \"978-0-306-40615-7\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "ISBN-10 / ISBN-13 check and convert. Asset id ALL-LOGIC-000018, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_gtin_validate_normalize",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_gtin_validate_normalize",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_gtin_validate_normalize"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    \"036000291452\",\n    \"4006381333931\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "GTIN / UPC / EAN check, normalise and prefix lookup. Asset id ALL-LOGIC-000019, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_container_number_validate",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_container_number_validate",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_container_number_validate"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    \"CSQU3054383\",\n    \"MSKU 907032-3\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Shipping container number check (ISO 6346). Asset id ALL-LOGIC-000020, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_bic_format_validate",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_bic_format_validate",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_bic_format_validate"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    \"DEUTDEFF\",\n    \"DEUTDEFF500\"\n  ]\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "BIC / SWIFT code format check. Asset id ALL-LOGIC-000021, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_date_sanity_check",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_date_sanity_check",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_date_sanity_check"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    {\n      \"label\": \"start\",\n      \"value\": \"2026-03-02\"\n    },\n    {\n      \"label\": \"end\",\n      \"value\": \"2026-03-31T17:00:00-05:00\"\n    }\n  ],\n  \"pairs\": [\n    {\n      \"start\": \"start\",\n      \"end\": \"end\"\n    }\n  ],\n  \"disallow_weekends\": true\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Date and date-range sanity check. Asset id ALL-LOGIC-000022, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_numeric_range_check",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_numeric_range_check",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_numeric_range_check"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"values\": [\n    {\n      \"label\": \"qty\",\n      \"value\": 12\n    },\n    {\n      \"label\": \"price\",\n      \"value\": 0.3\n    }\n  ],\n  \"min\": 0,\n  \"max\": 100,\n  \"multiple_of\": 0.1,\n  \"max_decimals\": 2\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Numeric range and precision check. Asset id ALL-LOGIC-000023, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_faa_part107_limits_lookup",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_faa_part107_limits_lookup",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_faa_part107_limits_lookup"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"planned_altitude_ft_agl\": 350,\n  \"groundspeed_knots\": 40,\n  \"flight_visibility_sm\": 5,\n  \"takeoff_weight_lb\": 2\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "FAA Part 107 operating limits lookup. Asset id ALL-LOGIC-000024, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_osha_fall_protection_thresholds",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_osha_fall_protection_thresholds",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_osha_fall_protection_thresholds"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"industry\": \"construction\",\n  \"situation\": \"unprotected_side_or_edge\",\n  \"height_ft\": 7\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "OSHA fall protection height thresholds lookup. Asset id ALL-LOGIC-000025, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_osha_guardrail_dimensions_lookup",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_osha_guardrail_dimensions_lookup",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_osha_guardrail_dimensions_lookup"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"industry\": \"general_industry\",\n  \"top_rail_height_in\": 42\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "OSHA guardrail dimension figures lookup. Asset id ALL-LOGIC-000026, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_osha_severe_injury_report_timing",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_osha_severe_injury_report_timing",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_osha_severe_injury_report_timing"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"event\": \"amputation\",\n  \"incident_at\": \"2026-12-07T14:00:00-06:00\",\n  \"learned_at\": \"2026-12-07T15:30:00-06:00\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "OSHA severe injury report timing lookup. Asset id ALL-LOGIC-000027, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_flsa_overtime_reference",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_flsa_overtime_reference",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_flsa_overtime_reference"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"hours_worked_in_workweek\": 46,\n  \"regular_rate\": 20\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "FLSA federal overtime and minimum wage figures lookup. Asset id ALL-LOGIC-000028, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_flsa_child_labor_hours_lookup",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_flsa_child_labor_hours_lookup",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_flsa_child_labor_hours_lookup"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"age\": 15,\n  \"date\": \"2026-03-10\",\n  \"school_day\": true,\n  \"school_week\": true,\n  \"hours_that_day\": 3,\n  \"hours_that_week\": 20,\n  \"start_time\": \"16:00\",\n  \"end_time\": \"19:00\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "FLSA hours figures for 14- and 15-year-olds lookup. Asset id ALL-LOGIC-000029, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_fmcsa_hos_property_lookup",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_fmcsa_hos_property_lookup",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_fmcsa_hos_property_lookup"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"driving_hours_since_10h_off\": 7.5,\n  \"hours_since_coming_on_duty\": 10,\n  \"driving_hours_since_30min_break\": 6,\n  \"on_duty_hours_in_period\": 52\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "FMCSA hours-of-service figures lookup (property carriers). Asset id ALL-LOGIC-000030, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_stripe_error_recovery",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_stripe_error_recovery",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_stripe_error_recovery"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"http_status\": 402,\n  \"type\": \"card_error\",\n  \"code\": \"card_declined\",\n  \"decline_code\": \"insufficient_funds\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Stripe error and decline code recovery. Asset id ALL-LOGIC-000031, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_oauth_error_recovery",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_oauth_error_recovery",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_oauth_error_recovery"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"error\": \"invalid_grant\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "OAuth 2.0 error code recovery. Asset id ALL-LOGIC-000032, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_postgres_sqlstate_recovery",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_postgres_sqlstate_recovery",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_postgres_sqlstate_recovery"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"sqlstate\": \"40001\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "PostgreSQL SQLSTATE recovery lookup. Asset id ALL-LOGIC-000033, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_text_encoding_diagnose",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_text_encoding_diagnose",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_text_encoding_diagnose"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"text\": \"CafÃ© â€“ naÃ¯ve\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Text encoding problem diagnosis and repair. Asset id ALL-LOGIC-000034, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_dns_rcode_recovery",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_dns_rcode_recovery",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_dns_rcode_recovery"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"name\": \"NXDomain\"\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "DNS RCODE recovery lookup. Asset id ALL-LOGIC-000035, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_energy_consumption_cost",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_energy_consumption_cost",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_energy_consumption_cost"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"loads\": [\n    {\n      \"name\": \"server\",\n      \"watts\": 500,\n      \"hours_per_day\": 24\n    },\n    {\n      \"name\": \"lights\",\n      \"watts\": 60,\n      \"quantity\": 10,\n      \"hours_per_day\": 10\n    }\n  ],\n  \"rate_per_kwh\": 0.15,\n  \"fixed_charge_per_period\": 10\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Energy consumption and electricity cost. Asset id ALL-LOGIC-000036, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_water_cost_tiered",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_water_cost_tiered",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_water_cost_tiered"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"usage\": 12,\n  \"usage_unit\": \"ccf\",\n  \"tiers\": [\n    {\n      \"up_to\": 5,\n      \"rate\": 3\n    },\n    {\n      \"up_to\": 15,\n      \"rate\": 4.5\n    },\n    {\n      \"rate\": 6\n    }\n  ],\n  \"fixed_charge\": 20,\n  \"sewer_pct_of_water\": 50\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Water cost with tiered rates. Asset id ALL-LOGIC-000037, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_shipment_volume_dim_weight",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_shipment_volume_dim_weight",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_shipment_volume_dim_weight"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"unit_system\": \"in_lb\",\n  \"packages\": [\n    {\n      \"length\": 24,\n      \"width\": 18,\n      \"height\": 12,\n      \"weight\": 20,\n      \"quantity\": 2\n    }\n  ],\n  \"dim_divisor\": 139\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Shipment volume and dimensional weight. Asset id ALL-LOGIC-000038, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_inventory_days_on_hand",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_inventory_days_on_hand",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_inventory_days_on_hand"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"on_hand_units\": 450,\n  \"avg_daily_usage\": 30,\n  \"as_of\": \"2026-12-08\",\n  \"beginning_inventory_value\": 100000,\n  \"ending_inventory_value\": 140000,\n  \"cogs\": 730000\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Inventory days on hand and turnover. Asset id ALL-LOGIC-000039, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_capacity_utilization",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_capacity_utilization",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_capacity_utilization"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"actual_output\": 36,\n  \"design_capacity\": 50,\n  \"effective_capacity\": 40,\n  \"steps\": [\n    {\n      \"name\": \"cut\",\n      \"capacity_per_hour\": 12\n    },\n    {\n      \"name\": \"weld\",\n      \"capacity_per_hour\": 8\n    },\n    {\n      \"name\": \"paint\",\n      \"capacity_per_hour\": 10\n    }\n  ],\n  \"demand_per_hour\": 9\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Capacity utilization, efficiency and bottleneck. Asset id ALL-LOGIC-000040, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic_defect_rate_dpmo",
+     "request": {
+      "method": "POST",
+      "header": [
+       {
+        "key": "Content-Type",
+        "value": "application/json"
+       }
+      ],
+      "url": {
+       "raw": "{{baseUrl}}/v1/tools/logic_defect_rate_dpmo",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "tools",
+        "logic_defect_rate_dpmo"
+       ]
+      },
+      "body": {
+       "mode": "raw",
+       "raw": "{\n  \"units\": 1000,\n  \"defects\": 25,\n  \"opportunities_per_unit\": 5,\n  \"defective_units\": 20\n}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      },
+      "description": "Defect rate, DPMO and process sigma. Asset id ALL-LOGIC-000041, version 1.0.0.\n\nPrice: 30 credits ($0.03). Free trial: 3 calls a day per network, no key. Edit the example body before sending."
+     }
+    },
+    {
+     "name": "logic catalog (free)",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/v1/logic/catalog",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "logic",
+        "catalog"
+       ]
+      },
+      "description": "Free machine-readable catalog of the 41 All AI Logic assets: ids ALL-LOGIC-000001 to ALL-LOGIC-000041, versions, input and output schemas, prices, sources and example inputs."
+     }
+    }
+   ]
   }
  ]
 }

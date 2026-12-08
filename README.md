@@ -7,7 +7,7 @@ Remote MCP server and REST API for agents that need finished files: **PDF invoic
 | Endpoint | What `tools/list` returns |
 |---|---|
 | `https://allai-api.allaihq.workers.dev/mcp` (default) | 30 buyer-focused tools: `invoice_quote_pdf`, `fill_template`, `markdown_to_pdf`, `pdf_merge`, `pdf_split`, `pdf_fill_form`, `generate_job_hazard_analysis`, `qr_code`, `csv_to_xlsx` and more |
-| `https://allai-api.allaihq.workers.dev/mcp/all` | the full catalog, 1,192 tools (about 2.5 MB). The live count is always in `/v1/tools` (`count`). |
+| `https://allai-api.allaihq.workers.dev/mcp/all` | the full catalog, 1,233 tools (about 2.5 MB). The live count is always in `/v1/tools` (`count`). |
 
 Every tool is callable by name on either endpoint, with the same prices and billing. Use the free `list_paid_tools` and `search_catalog` to find tools that are not in the default list.
 
@@ -36,8 +36,13 @@ Single-purpose MCP servers on the same service, for marketplaces and clients tha
 | ![](assets/plugins/calculators.png) | **All AI Loan & Financial Calculators** | `https://allai-api.allaihq.workers.dev/mcp/calculators` | 27 |
 | ![](assets/plugins/public-data.png) | **All AI Government & Public Data** | `https://allai-api.allaihq.workers.dev/mcp/public-data` | 29 |
 | ![](assets/plugins/converters.png) | **All AI Data Converters & Utilities** | `https://allai-api.allaihq.workers.dev/mcp/converters` | 30 |
+| | **All AI Logic** | `https://allai-api.allaihq.workers.dev/mcp/logic` | 41 |
 
 Tool lists per plugin: `tools/list` on each URL, or a GET on the URL for a JSON descriptor.
+
+## All AI Logic pack
+
+All AI Logic (pack `all-ai-logic` 1.0.0, live since allai-api 0.1.68) is a library of 41 reusable business-logic tools on `https://allai-api.allaihq.workers.dev/mcp/logic`, and all 41 are also on `/mcp/all`. Five groups: decision trees (10), identifier and format validation (13), cited rule lookups (7, informational, with the official source URL), error-recovery helpers (5) and business calculations (6). Each result carries a permanent asset id (`ALL-LOGIC-000001` to `ALL-LOGIC-000041`) and a version. Price: 30 credits ($0.03) per successful call; invalid input is rejected before any trial call or charge. Free machine-readable catalog with ids, input and output schemas, prices and examples: https://allai-api.allaihq.workers.dev/v1/logic/catalog
 
 ## Machine data servers (allai-machines)
 
@@ -56,7 +61,7 @@ Docs and price list: https://allai-machines.allaihq.workers.dev/ . Pricing is $0
 
 ## OpenAPI and Postman
 
-- [openapi/allai-api-lite.json](openapi/allai-api-lite.json): documents, invoices and calculators (the full 1,192-tool spec is at `/openapi.json` on the API host)
+- [openapi/allai-api-lite.json](openapi/allai-api-lite.json): documents, invoices and calculators (the full 1,233-tool spec is at `/openapi.json` on the API host)
 - [openapi/allai-machines.json](openapi/allai-machines.json): all 113 machine-data tools
 - [postman/](postman/): Postman collections for both (leave `api_key` empty for the free trial)
 
@@ -130,7 +135,7 @@ console.log(await paid.callTool("amount_to_words", { amount: "1234.56", currency
 
 Runnable copies: [`examples/x402-rest.mjs`](examples/x402-rest.mjs), [`examples/x402-mcp.mjs`](examples/x402-mcp.mjs).
 
-## Tools (1,192 live)
+## Tools (1,233 live)
 
 | Group | Credits per successful call |
 |---|---|

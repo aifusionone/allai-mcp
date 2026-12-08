@@ -3,7 +3,7 @@
   "name": "com.allaiforms/allai-api",
   "title": "All AI LLC API: documents, PDFs, calculators and data",
   "description": "Pay-per-call MCP: PDF/Word docs, invoices, calculators, converters. 3 free calls a day.",
-  "version": "0.1.65",
+  "version": "0.1.68",
   "repository": {
     "url": "https://github.com/aifusionone/allai-mcp",
     "source": "github"
@@ -46,6 +46,10 @@
     {
       "type": "streamable-http",
       "url": "https://allai-api.allaihq.workers.dev/mcp/converters"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/logic"
     }
   ]
 }
