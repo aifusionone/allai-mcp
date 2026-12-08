@@ -25,6 +25,20 @@ Example PDFs and a page for each of the 10 most-used tools: https://allaiforms.c
 
 **Client configs + docs (MIT).** This repository holds client configuration and documentation only. The server is hosted; there is nothing to install.
 
+## Focused plugin endpoints
+
+Single-purpose MCP servers on the same service, for marketplaces and clients that prefer a small tool list. Same prices, trial and billing as `/mcp`.
+
+| | Plugin | MCP URL (streamable HTTP) | Tools |
+|---|---|---|---:|
+| ![](assets/plugins/banking.png) | **All AI Banking & Payment Files** | `https://allai-api.allaihq.workers.dev/mcp/banking` | 20 |
+| ![](assets/plugins/documents.png) | **All AI Invoices & PDF Documents** | `https://allai-api.allaihq.workers.dev/mcp/documents` | 27 |
+| ![](assets/plugins/calculators.png) | **All AI Loan & Financial Calculators** | `https://allai-api.allaihq.workers.dev/mcp/calculators` | 27 |
+| ![](assets/plugins/public-data.png) | **All AI Government & Public Data** | `https://allai-api.allaihq.workers.dev/mcp/public-data` | 29 |
+| ![](assets/plugins/converters.png) | **All AI Data Converters & Utilities** | `https://allai-api.allaihq.workers.dev/mcp/converters` | 30 |
+
+Tool lists per plugin: `tools/list` on each URL, or a GET on the URL for a JSON descriptor.
+
 ## Connect
 
 Start with the free trial: no key and no header.
