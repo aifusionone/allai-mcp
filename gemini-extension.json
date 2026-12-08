@@ -1,0 +1,10 @@
+{
+  "name": "allai-api",
+  "version": "0.1.70",
+  "description": "All AI LLC remote MCP server: invoice and PDF tools, calculators, converters and public data. 3 free calls a day, then prepaid credits.",
+  "mcpServers": {
+    "allai-api": {
+      "httpUrl": "https://allai-api.allaihq.workers.dev/mcp"
+    }
+  }
+}
