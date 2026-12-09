@@ -3,7 +3,7 @@
   "name": "com.allaiforms/allai-api",
   "title": "All AI LLC API: documents, PDFs, calculators and data",
   "description": "Pay-per-call MCP: PDF/Word docs, invoices, calculators, converters. 3 free calls a day.",
-  "version": "0.1.73",
+  "version": "0.1.74",
   "repository": {
     "url": "https://github.com/aifusionone/allai-mcp",
     "source": "github"
@@ -33,35 +33,111 @@
     },
     {
       "type": "streamable-http",
-      "url": "https://allai-api.allaihq.workers.dev/mcp/documents"
+      "url": "https://allai-api.allaihq.workers.dev/mcp/documents-invoices"
     },
     {
       "type": "streamable-http",
-      "url": "https://allai-api.allaihq.workers.dev/mcp/calculators"
+      "url": "https://allai-api.allaihq.workers.dev/mcp/documents-pdf"
     },
     {
       "type": "streamable-http",
-      "url": "https://allai-api.allaihq.workers.dev/mcp/public-data"
+      "url": "https://allai-api.allaihq.workers.dev/mcp/calculators-loans"
     },
     {
       "type": "streamable-http",
-      "url": "https://allai-api.allaihq.workers.dev/mcp/converters"
+      "url": "https://allai-api.allaihq.workers.dev/mcp/calculators-business"
     },
     {
       "type": "streamable-http",
-      "url": "https://allai-api.allaihq.workers.dev/mcp/logic"
+      "url": "https://allai-api.allaihq.workers.dev/mcp/public-data-us"
     },
     {
       "type": "streamable-http",
-      "url": "https://allai-api.allaihq.workers.dev/mcp/govdata"
+      "url": "https://allai-api.allaihq.workers.dev/mcp/public-data-world"
     },
     {
       "type": "streamable-http",
-      "url": "https://allai-api.allaihq.workers.dev/mcp/intldata"
+      "url": "https://allai-api.allaihq.workers.dev/mcp/public-data-software"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/converters-data"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/converters-text"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/logic-decisions"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/logic-identifiers"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/logic-intl-ids"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/logic-compliance"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/logic-operations"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/logic-errors"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/govdata-finance"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/govdata-spending"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/govdata-health-safety"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/intldata-nordic"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/intldata-europe"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/intldata-americas-pacific"
     },
     {
       "type": "streamable-http",
       "url": "https://allai-api.allaihq.workers.dev/mcp/research"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/netsec"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/fintech"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/devices"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/compute"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://allai-api.allaihq.workers.dev/mcp/inspect"
     }
   ]
 }
