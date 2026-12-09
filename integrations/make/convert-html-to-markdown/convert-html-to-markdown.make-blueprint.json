@@ -1,0 +1,99 @@
+{
+  "name": "Convert HTML to Markdown (All AI Data API)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://allai-api.allaihq.workers.dev/v1/tools/html_to_markdown?ref=make",
+        "method": "post",
+        "headers": [
+          {
+            "name": "X-Api-Key",
+            "value": ""
+          },
+          {
+            "name": "X-Allai-Source",
+            "value": "make"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"html\": \"<h1>Release notes</h1><p>Fixed <strong>3 bugs</strong>. See <a href=\\\"/docs\\\">the docs</a>.</p><ul><li>Faster</li><li>Safer</li></ul>\",\n  \"base_url\": \"https://example.com\"\n}",
+        "parseResponse": true,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "timeout": "60"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "expect": []
+      }
+    },
+    {
+      "id": 2,
+      "module": "util:SetVariables",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "variables": [
+          {
+            "name": "markdown",
+            "value": "{{1.data.result.markdown}}"
+          },
+          {
+            "name": "characters",
+            "value": "{{1.data.result.characters}}"
+          },
+          {
+            "name": "billing_mode",
+            "value": "{{1.data.billing.mode}}"
+          },
+          {
+            "name": "credits_remaining",
+            "value": "{{1.data.billing.credits_remaining}}"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com"
+  }
+}

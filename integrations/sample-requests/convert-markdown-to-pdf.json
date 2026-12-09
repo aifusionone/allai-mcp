@@ -1,0 +1,5 @@
+{
+  "content": "# Weekly report\n\n**Status:** on track\n\n- Shipped the new signup flow\n- Fixed 3 billing bugs\n\n| Metric | Value |\n|---|---|\n| Signups | 42 |\n| Churn | 1.2% |",
+  "title": "Weekly report",
+  "format": "pdf"
+}

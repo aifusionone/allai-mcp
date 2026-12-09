@@ -67,7 +67,7 @@ Docs and price list: https://allai-machines.allaihq.workers.dev/ . Pricing is $0
 
 ## n8n, LangChain and Make
 
-Ready-to-import integrations that create an invoice PDF with `invoice_quote_pdf` (free trial, then 20 credits per document): [integrations/](integrations/) has an n8n workflow, a LangChain tool and a Make scenario blueprint.
+Ready-to-import n8n workflows, Make blueprints and LangChain tools for ten task APIs (invoice PDF, Markdown to PDF, email, IBAN and phone validation, CSV to Excel, QR codes, barcodes, HTML to Markdown, YAML to JSON). Free trial, then 5 to 20 credits per call: [integrations/](integrations/).
 
 ## Connect
 

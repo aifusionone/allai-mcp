@@ -1,0 +1,4 @@
+{
+  "html": "<h1>Release notes</h1><p>Fixed <strong>3 bugs</strong>. See <a href=\"/docs\">the docs</a>.</p><ul><li>Faster</li><li>Safer</li></ul>",
+  "base_url": "https://example.com"
+}

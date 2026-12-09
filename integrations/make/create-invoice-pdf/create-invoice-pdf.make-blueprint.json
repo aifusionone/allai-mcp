@@ -1,0 +1,107 @@
+{
+  "name": "Create an invoice PDF (All AI Data API)",
+  "flow": [
+    {
+      "id": 1,
+      "module": "http:ActionSendData",
+      "version": 3,
+      "parameters": {
+        "handleErrors": true,
+        "useNewZLibDeCompress": true
+      },
+      "mapper": {
+        "url": "https://allai-api.allaihq.workers.dev/v1/tools/invoice_quote_pdf?ref=make",
+        "method": "post",
+        "headers": [
+          {
+            "name": "X-Api-Key",
+            "value": ""
+          },
+          {
+            "name": "X-Allai-Source",
+            "value": "make"
+          }
+        ],
+        "qs": [],
+        "bodyType": "raw",
+        "contentType": "application/json",
+        "data": "{\n  \"kind\": \"invoice\",\n  \"number\": \"INV-1001\",\n  \"issue_date\": \"2026-12-08\",\n  \"due_date\": \"2027-01-07\",\n  \"currency\": \"USD\",\n  \"seller\": {\n    \"name\": \"Example Studio LLC\",\n    \"address\": \"100 Main St, Springfield, USA\",\n    \"email\": \"billing@example.com\"\n  },\n  \"buyer\": {\n    \"name\": \"Acme Co\",\n    \"address\": \"200 Market St, Springfield, USA\"\n  },\n  \"items\": [\n    {\n      \"description\": \"Website design\",\n      \"quantity\": 1,\n      \"unit_price\": 1200\n    },\n    {\n      \"description\": \"Hosting (12 months)\",\n      \"quantity\": 12,\n      \"unit_price\": 15\n    }\n  ],\n  \"tax_rate\": 8.25,\n  \"expected_total\": 1493.85,\n  \"notes\": \"Thank you for your business.\",\n  \"format\": \"pdf\"\n}",
+        "parseResponse": true,
+        "serializeUrl": false,
+        "shareCookies": false,
+        "rejectUnauthorized": true,
+        "followRedirect": true,
+        "useQuerystring": false,
+        "gzip": true,
+        "timeout": "60"
+      },
+      "metadata": {
+        "designer": {
+          "x": 0,
+          "y": 0
+        },
+        "expect": []
+      }
+    },
+    {
+      "id": 2,
+      "module": "util:SetVariables",
+      "version": 1,
+      "parameters": {},
+      "mapper": {
+        "variables": [
+          {
+            "name": "file_name",
+            "value": "{{1.data.files[1].name}}"
+          },
+          {
+            "name": "file",
+            "value": "{{toBinary(1.data.files[1].base64; \"base64\")}}"
+          },
+          {
+            "name": "total",
+            "value": "{{1.data.result.total}}"
+          },
+          {
+            "name": "balance_due",
+            "value": "{{1.data.result.balance_due}}"
+          },
+          {
+            "name": "billing_mode",
+            "value": "{{1.data.billing.mode}}"
+          },
+          {
+            "name": "credits_remaining",
+            "value": "{{1.data.billing.credits_remaining}}"
+          }
+        ],
+        "scope": "roundtrip"
+      },
+      "metadata": {
+        "designer": {
+          "x": 300,
+          "y": 0
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "instant": false,
+    "version": 1,
+    "scenario": {
+      "roundtrips": 1,
+      "maxErrors": 3,
+      "autoCommit": true,
+      "autoCommitTriggerLast": true,
+      "sequential": false,
+      "confidential": false,
+      "dataloss": false,
+      "dlq": false,
+      "freshVariables": false
+    },
+    "designer": {
+      "orphans": []
+    },
+    "zone": "us1.make.com"
+  }
+}
