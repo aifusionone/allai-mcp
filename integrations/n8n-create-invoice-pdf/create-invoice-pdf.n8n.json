@@ -1,0 +1,124 @@
+{
+  "name": "Create an invoice PDF (All AI Data API)",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"api_key\": \"\",\n  \"invoice\": {\n    \"kind\": \"invoice\",\n    \"number\": \"INV-1001\",\n    \"issue_date\": \"2026-12-08\",\n    \"due_date\": \"2027-01-07\",\n    \"currency\": \"USD\",\n    \"seller\": {\n      \"name\": \"Example Studio LLC\",\n      \"address\": \"100 Main St, Springfield, USA\",\n      \"email\": \"billing@example.com\"\n    },\n    \"buyer\": {\n      \"name\": \"Acme Co\",\n      \"address\": \"200 Market St, Springfield, USA\"\n    },\n    \"items\": [\n      {\n        \"description\": \"Website design\",\n        \"quantity\": 1,\n        \"unit_price\": 1200\n      },\n      {\n        \"description\": \"Hosting (12 months)\",\n        \"quantity\": 12,\n        \"unit_price\": 15\n      }\n    ],\n    \"tax_rate\": 8.25,\n    \"expected_total\": 1493.85,\n    \"notes\": \"Thank you for your business.\",\n    \"format\": \"pdf\"\n  }\n}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000002",
+      "name": "Invoice data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ],
+      "notes": "Put your line items here. Leave api_key empty to use the free trial (3 calls per day). Paste an ak_live_ key from a credit pack for more."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://allai-api.allaihq.workers.dev/v1/tools/invoice_quote_pdf?ref=n8n",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ $json.api_key ? 'Bearer ' + $json.api_key : '' }}"
+            },
+            {
+              "name": "X-Allai-Source",
+              "value": "n8n"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.invoice) }}",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": false
+            }
+          }
+        }
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000003",
+      "name": "All AI: invoice_quote_pdf",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turn the API's base64 files into n8n binary data (one item per file).\nconst out = [];\nfor (const item of $input.all()) {\n  const r = item.json;\n  if (!r || !Array.isArray(r.files)) {\n    throw new Error('All AI API returned no files: ' + JSON.stringify(r).slice(0, 300));\n  }\n  for (const f of r.files) {\n    if (!f || !f.base64) continue;\n    const binary = await this.helpers.prepareBinaryData(Buffer.from(f.base64, 'base64'), f.name || 'invoice.pdf', f.mime || 'application/pdf');\n    out.push({ json: { name: f.name, mime: f.mime, bytes: f.bytes, total: r.result && r.result.total, balance_due: r.result && r.result.balance_due, billing_mode: r.billing && r.billing.mode, credits_charged: r.billing && r.billing.credits_charged, credits_remaining: r.billing && r.billing.credits_remaining, trial_left_today: r.billing && r.billing.trial_left_today }, binary: { data: binary } });\n  }\n}\nreturn out;"
+      },
+      "id": "a1b2c3d4-0001-4000-8000-000000000004",
+      "name": "Files to binary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Invoice data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Invoice data": {
+      "main": [
+        [
+          {
+            "node": "All AI: invoice_quote_pdf",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "All AI: invoice_quote_pdf": {
+      "main": [
+        [
+          {
+            "node": "Files to binary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": true
+  }
+}

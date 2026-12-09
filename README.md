@@ -65,6 +65,10 @@ Docs and price list: https://allai-machines.allaihq.workers.dev/ . Pricing is $0
 - [openapi/allai-machines.json](openapi/allai-machines.json): all 113 machine-data tools
 - [postman/](postman/): Postman collections for both (leave `api_key` empty for the free trial)
 
+## n8n, LangChain and Make
+
+Ready-to-import integrations that create an invoice PDF with `invoice_quote_pdf` (free trial, then 20 credits per document): [integrations/](integrations/) has an n8n workflow, a LangChain tool and a Make scenario blueprint.
+
 ## Connect
 
 Start with the free trial: no key and no header.
