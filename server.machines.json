@@ -3,7 +3,7 @@
   "name": "com.allaiforms/allai-machines",
   "title": "All AI LLC Machine Data: water, grid, drones, mobility, robots",
   "description": "Pay-per-call MCP: live water, energy, drone, mobility and robotics data. 3 free calls a day.",
-  "version": "1.10.2",
+  "version": "1.10.3",
   "websiteUrl": "https://allai-machines.allaihq.workers.dev/",
   "remotes": [
     {
