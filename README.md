@@ -7,7 +7,7 @@ Remote MCP server and REST API for agents that need finished files: **PDF invoic
 | Endpoint | What `tools/list` returns |
 |---|---|
 | `https://allai-api.allaihq.workers.dev/mcp` (default) | 30 buyer-focused tools: `invoice_quote_pdf`, `fill_template`, `markdown_to_pdf`, `pdf_merge`, `pdf_split`, `pdf_fill_form`, `generate_job_hazard_analysis`, `qr_code`, `csv_to_xlsx` and more |
-| `https://allai-api.allaihq.workers.dev/mcp/all` | the full catalog, 1,233 tools (about 2.5 MB). The live count is always in `/v1/tools` (`count`). |
+| `https://allai-api.allaihq.workers.dev/mcp/all` | catalog search endpoint: `search_tools`, `describe_tool` and `call_tool`, which reach every tool in the catalog (1,387 tools in `/v1/tools` `count`, checked Dec 22, 2026). |
 
 Every tool is callable by name on either endpoint, with the same prices and billing. Use the free `list_paid_tools` and `search_catalog` to find tools that are not in the default list.
 
@@ -139,7 +139,7 @@ console.log(await paid.callTool("amount_to_words", { amount: "1234.56", currency
 
 Runnable copies: [`examples/x402-rest.mjs`](examples/x402-rest.mjs), [`examples/x402-mcp.mjs`](examples/x402-mcp.mjs).
 
-## Tools (1,233 live)
+## Tools (1,387 live)
 
 | Group | Credits per successful call |
 |---|---|
