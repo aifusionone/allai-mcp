@@ -61,7 +61,7 @@ Docs and price list: https://allai-machines.allaihq.workers.dev/ . Pricing is $0
 
 ## OpenAPI and Postman
 
-- [openapi/allai-api-lite.json](openapi/allai-api-lite.json): documents, invoices and calculators (the full 1,233-tool spec is at `/openapi.json` on the API host)
+- [openapi/allai-api-lite.json](openapi/allai-api-lite.json): documents, invoices and calculators (the full catalog spec is at `/openapi.json` on the API host)
 - [openapi/allai-machines.json](openapi/allai-machines.json): all 113 machine-data tools
 - [postman/](postman/): Postman collections for both (leave `api_key` empty for the free trial)
 
