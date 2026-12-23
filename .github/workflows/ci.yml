@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install Python test dependencies
+        run: python -m pip install --upgrade pip && pip install "pydantic>=2" "requests>=2.31"
+      - name: Validate repository structure, JSON, OpenAPI, Postman, links, and hygiene
+        run: node scripts/validate-repo.mjs
+      - name: Run Node tests
+        run: node --test tests/repo.test.mjs
+      - name: Run Python LangChain tool tests
+        run: python -m unittest discover -s integrations/langchain -p "test_*.py" -v
