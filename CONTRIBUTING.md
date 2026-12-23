@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve the All AI Data API client configuration and documentation in this repository. This repository holds client configs and docs only; the server itself is hosted, so there is no local build step.
+Thanks for helping improve the All AI Data API client configuration and documentation in this repository. This repository holds client configs, specs, integrations, and docs; the server itself is hosted, so there is no server build step.
 
 ## Report an issue
 
@@ -18,9 +18,18 @@ Open an issue titled `Tool request: <short name>` and describe the input, the ou
 ## Propose a fix
 
 1. Fork the repository and create a branch.
-2. Make a focused change to the README, `TOOLS.md`, client configs, OpenAPI or Postman files.
-3. Check that links and JSON files are valid.
-4. Open a pull request describing what changed and why.
+2. Make a focused change to the README, `TOOLS.md`, client configs, integrations, OpenAPI or Postman files.
+3. Run the local validation and test checks:
+   ```bash
+   node scripts/validate-repo.mjs
+   node --test tests/repo.test.mjs
+   python3 -m unittest discover -s integrations/langchain -p "test_*.py"
+   ```
+4. To refresh `TOOLS.md`, `openapi/allai-machines.json`, and `postman/allai-machines.postman_collection.json` from the live catalog, run:
+   ```bash
+   node scripts/sync-live-catalog.mjs
+   ```
+5. Open a pull request describing what changed and why.
 
 Small fixes (typos, broken links, outdated counts) are welcome.
 
