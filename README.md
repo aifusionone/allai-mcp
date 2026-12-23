@@ -2,6 +2,11 @@
 
 Remote MCP server and REST API for agents that need finished files: **PDF invoice and quote**, **fill a PDF form** from JSON, **merge PDF** and split PDF, **Markdown to PDF**, **job hazard analysis (JHA) PDF**, **CSV to Excel**, fill-your-own-template documents, QR codes and barcodes, validators and small-business calculators. Paid per successful call with **one-time prepaid credits** (from $0.005 per call; Starter pack $0.99). No subscription. Nothing to install.
 
+> **All AI LLC MCP Ecosystem**
+> - **All AI Data API:** [MCP endpoint](https://allai-api.allaihq.workers.dev/mcp) · [docs](https://allai-api.allaihq.workers.dev/)
+> - **AI Fusion One:** [MCP endpoint](https://theaiworldnetwork.com/mcp) · [docs](https://theaiworldnetwork.com/docs) · [repo](https://github.com/aifusionone/aifusionone-mcp)
+> - **ALL AI FORMS Catalog:** [MCP endpoint](https://allaiforms.com/mcp) · [site](https://allaiforms.com)
+
 ## Two endpoints
 
 | Endpoint | What `tools/list` returns |
